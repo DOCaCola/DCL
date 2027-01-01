@@ -9,9 +9,30 @@ protected:
 		return Demo<TTrayIcon>("Icon").BalloonFlags == TBalloonFlags::Warning;
 	}
 
+	// The check runs on a private desktop. Explorer on Windows Server refuses icons whose window belongs to another desktop, so the
+	// check accepts the requests itself.
+	struct TAcceptedIcons
+	{
+		TAcceptedIcons()
+		{
+			Dcl::Detail::TTrayIconTestAccess::SetShellCalls(
+				[](DWORD, PNOTIFYICONDATAW) -> BOOL
+				{
+					return TRUE;
+				},
+				nullptr);
+		}
+
+		~TAcceptedIcons()
+		{
+			Dcl::Detail::TTrayIconTestAccess::SetShellCalls(nullptr, nullptr);
+		}
+	};
+
 	// The icon is shown briefly for the upload: each animation step raises OnAnimate, and the last one stops the animation.
 	void VerifyExample() override
 	{
+		const TAcceptedIcons accepted;
 		auto& icon = Demo<TTrayIcon>("Icon");
 		const auto toggle = Demo<TButton>("Toggle").GetHandle();
 		const auto upload = Demo<TButton>("Upload").GetHandle();

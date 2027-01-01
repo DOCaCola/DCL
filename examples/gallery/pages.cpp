@@ -116,6 +116,7 @@
 #include "PageIndex/Web.hpp"
 #include "PageIndex/AppSamples.hpp"
 #include "../../src/platform/windows/command_glyphs.hpp"
+#include "../../src/platform/windows/tray_icon_test_access.hpp"
 #include <dcl/windows_checked_items.hpp>
 #include <dcl/windows_color_mode.hpp>
 #include <dcl/windows_pickers.hpp>
