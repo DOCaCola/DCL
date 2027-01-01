@@ -1,0 +1,254 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "StudioSettings",
+    "properties": {
+      "Caption": "Studio settings",
+      "Geometry": {
+        "clientWidth": 502,
+        "clientHeight": 352
+      },
+      "Placement": "CenterOwner",
+      "MinWidth": 502,
+      "MinHeight": 352,
+      "BorderStyle": "Dialog",
+      "DefaultButton": {
+        "$ref": "Accept"
+      },
+      "CancelButton": {
+        "$ref": "Dismiss"
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Footer",
+        "parent": "StudioSettings",
+        "properties": {
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 500,
+            "height": 56
+          },
+          "Align": "Bottom"
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "Accept",
+        "parent": "Footer",
+        "properties": {
+          "Anchors": [
+            "Right",
+            "Top"
+          ],
+          "Geometry": {
+            "x": 298,
+            "y": 14,
+            "width": 86,
+            "height": 30
+          },
+          "Caption": "OK"
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "Dismiss",
+        "parent": "Footer",
+        "properties": {
+          "ModalResult": "Cancelled",
+          "Anchors": [
+            "Right",
+            "Top"
+          ],
+          "Geometry": {
+            "x": 394,
+            "y": 14,
+            "width": 86,
+            "height": 30
+          },
+          "Caption": "Cancel"
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Pages",
+        "parent": "StudioSettings",
+        "properties": {
+          "Align": "Client",
+          "TabOrder": 0,
+          "Images": {
+            "$ref": "PageIcons"
+          }
+        },
+        "components": [
+          {
+            "name": "General",
+            "class": "TTabSheet",
+            "parent": "Pages",
+            "properties": {
+              "Caption": "General",
+              "ImageIndex": 0
+            },
+            "components": [
+              {
+                "class": "TGroupBox",
+                "name": "Profile",
+                "parent": "Pages.General",
+                "properties": {
+                  "Geometry": {
+                    "x": 18,
+                    "y": 18,
+                    "width": 450,
+                    "height": 154
+                  },
+                  "Caption": "Operator profile"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "NameLabel",
+                    "parent": "Pages.General.Profile",
+                    "properties": {
+                      "FocusControl": {
+                        "$ref": "Pages.General.Profile.UserName"
+                      },
+                      "Geometry": {
+                        "x": 18,
+                        "y": 30,
+                        "width": 406,
+                        "height": 22
+                      },
+                      "Caption": "&Display name"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "UserName",
+                    "parent": "Pages.General.Profile",
+                    "properties": {
+                      "Geometry": {
+                        "x": 18,
+                        "y": 55,
+                        "width": 405,
+                        "height": 28
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Remember",
+                    "parent": "Pages.General.Profile",
+                    "properties": {
+                      "Geometry": {
+                        "x": 18,
+                        "y": 100,
+                        "width": 405,
+                        "height": 26
+                      },
+                      "Caption": "Show job totals in the dashboard"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TLabel",
+                "name": "Validation",
+                "parent": "Pages.General",
+                "properties": {
+                  "Geometry": {
+                    "x": 22,
+                    "y": 186,
+                    "width": 435,
+                    "height": 30
+                  },
+                  "WordWrap": true,
+                  "AutoSize": true
+                }
+              }
+            ]
+          },
+          {
+            "name": "Alerts",
+            "class": "TTabSheet",
+            "parent": "Pages",
+            "properties": {
+              "Caption": "Notifications",
+              "ImageIndex": 1
+            },
+            "components": [
+              {
+                "class": "TGroupBox",
+                "name": "NotificationGroup",
+                "parent": "Pages.Alerts",
+                "properties": {
+                  "Geometry": {
+                    "x": 18,
+                    "y": 18,
+                    "width": 450,
+                    "height": 146
+                  },
+                  "Caption": "Production alerts"
+                },
+                "components": [
+                  {
+                    "class": "TCheckBox",
+                    "name": "Alert",
+                    "parent": "Pages.Alerts.NotificationGroup",
+                    "properties": {
+                      "Geometry": {
+                        "x": 18,
+                        "y": 40,
+                        "width": 405,
+                        "height": 30
+                      },
+                      "Caption": "Notify when a press reaches capacity"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "TImageList",
+        "name": "PageIcons",
+        "properties": {
+          "Images": [
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACN0lEQVR42q1STWsTURQ9972ZyUySTtNiUPBjIUXSpESwQpfuXbgQJn9BcOOiC1tFplHpB3bjQsS9q8xWEJeuXGjQQNPWD6goqC0VoYlNmjfvXReN0qRZdOGBt7n3nsO95zxgEEIWR6oBsA5VmAlEZiysnXL9oavMwlGN7WcfyrTe7fHB8R7VIKhIEPH4fH3K9f13wkk/lAn3geNn3+aXPl4BEQdBRR7k0KE158CFpfVX0stM6d1fewCRSKQc3dn96rWauWp5stWlcu8J3dXPYyOjXB437YYByAERTLvJJOXpPSd9BqB1hCxQBveeQAQwU231dQMkvpDjCQAdAIpsF2Dzs90R3wAQ5sCDPOAgigSikmZDN2E0W0PHEjI16ohEkhg8+6l8bieosOg3sgeXQrYAIB9WxyaWP9+ZWN64l7tfuwAAk0/e2P3zot/El2WKi9MvUsLPnjQ63mStvtvu8Eg+XBmtXruoEIZiYApBhWVUIp1fqAdke4vSSpwly9m/TccwqvWD487d+kzu8d/ZfwJBUJFRVNKF+dXrMjXyyKgWjNrToK5ZDBLSljI5jM7O1uLarcLsfhJkqEs2hYX3RbLtKhsN1jGISPZ9UcMQ2vLStmo1Lq/N5J4HFZZiK58lAAzoG2S5YK0UiJiBuPeRIdaGDZRgngaAqA6mfcdXHHjWpuMfzxjVAkgMjogZJCR0uwF0fp9YuV3ctADASse2jq2nqrmdZB0zmGiggCSG1gQhYTxf4H/gD63/BugplRDgAAAAAElFTkSuQmCC"
+                },
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADU0lEQVR42s1VQYhbVRQ9572XnyaZdlLBFMFVG2ecCYPUboWMIC4EEcREwYW4EamCgpR2qvCTjUURXBQFXQnuMju7UBDpDLhrwVlMYisDKuhiSp0WJ8lP/n/vXRcZhumYZBJw4YO3+I//z3nn3Hv+BSZZIiyHYtAQjUpDl0MxCEOF/2SNAwrlSBJzJHi97p8If8q74/k3xdunQGql9I3o7+0vt+r8A6Eo1OlHQXDs7er0Sx/9PC86fU2nZx7zNgYgoAkgcbTtkt5LrUuP/ziOZASBEGGNxYdeTQWRvWEyJ5dc934sgN77wKl0LnBJtB3YztLG5bN3B2iUw0hDPaw0oFCv+3QXz5pMfsl27ycgA5Iagx24fjsx2fypWGVeASnlGvQwrKEEd5oDZUL/JKg8OEQpFeGcUKmzg4M1TExwwKk2REbZCCglgHQGz8uTE6wDg4I5/CC2R0IBIvJgkegBURR+BwCFEmRyBXX6SqWhWx/Mb/ik91nqRMGAgIg4EXGAiDlRCGz73rXNaO5bhKJWq3TTtSmECMFKCWz9+svH1MHbKjgWAISPuwLxX/t2761WrdQZ1UFH1IAC1HCnucbmxfn3dC8+Lf3ecy7uPc8kKW5eKL7WQqmLGjgKfLyChmjsyT73xs2UnS8UEhc9LI5kJvdXzM721jtz/UFbi57OokpDY7XqTocbhczM8fMEquLsnErnNAj4fhdUZkuAb6ztX729svDbqDT/i6AcXjfr9aft4pVbFZrgqk5nT/k4gtgYgPf7ITABVCoDn0S74uyl5sW5z4cp4YMXb+jVatWVPmy9q3P5T33chbeJHfQpeeB9ASAi4qm0Mdk8kvbdT1orixcOk/Aw+MKV28+YY9nvfRw5iCPAI8IoIlTW5PIp2955vbWy8NVBEh4cKou1ZooZ3VSpbNHFXUdSTzY0xFMHEJ/sOufP3Lq8uAMRgBwMjHJ43YAUZs3LOjNbdHFnCvBBTbyNvc7kZ5VS5wFIubam93NQaC3LXrZeFIEjlQPET7cpYmMH4AUAWK8t71tEAHLui5upaGfmd5OdfcQnEcgpR64IoDRc3LHKBY9uvn9mGyI0e14B905mgf6frtfehXciHPcbGZ58gSdBMGNzAIDatBj/x/UPOsOx6mE7UGoAAAAASUVORK5CYII="
+                },
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEiklEQVR42s1XW29UVRhda+9zZjr0Bq0xJkYCoRZouSSCWqOk8A8wMjVG30z0TUNiBELimRGVICISNcpf6GDQB59pjdGYqBilU6XURtRgQJFeKHM5ey8fZiiXlukUqvFLJjkz2fOttb/b+g5wJyYREvHfmtgbnQhuANYcv/072DcCdBw53bLx8NjSG85EMgtxyQWBk+qNTgQXmpc/T+lJeddJwID2Z1r7SfmP39/76eBjk4hkkKVfPAJRZJDN+q43x+4x9MdsQ/OjvlyAXAkQwCCECVNwxam8L06n83vX5eslwXpyjgjsaBsJk9N+IGhq64mn/iqBtFA13IQgxDbVmnDFqTEFpc35idwlZDICqVre581XbzRgkaVPFvyzQfMMeAKABUmQBGhAJtyV8VLQuGwlSsEeZLO+NzNg5/M/L4FBDHgAkNczvlz0AmyNeAauMCkQOzYdVTiY3RbPF+WgjsLzqw9caIb+7FC5aAjUCCmpuExI9xXGR5YDGEUkInvrNNTVMk2aMBRsne0CAsbGcV3naxMgBYnf7F41LnKMYcKDNStbtKEEnRsvps4CQK3b11eEmas350cmTBlI7tYZ8840NJEwn/6SXVnojU4EqJmyeoowA4coMqUU348vXzxtl7QmIJUA+KpzQZKksk02hv7KxEWEdh8kDmKrv+MuqPRxBmde7JyAStt9uTgSNLUnGCRMtQXJIMGgsS2UdN650uNDL93/KzJgPYOovrmdpUckM7R7/bCfPNfjipMHIT8qIAbhIX/WlaaP+ompB4f3dH+GdL+tdxQvyCo55cxz1zujyzceHlvRceR08uqZTc99HS6+CkaRSffL3jwjeg59keo5dDY1SwEjmXpVcX4t6JdFHx0AbHhrtFPgdnm3RVKn5O8GCJIXCZ6RMV9K8cf5l1d/BwDpftlc9b+3ReCqg9XRyRVBc+srlH/KJJsa5GMoLgO+6tsY0IagDeGKU560x1GcfPXU3g3fz0eCtfI9mN0Wd+8ffoJh8qhJLGl305cgKIYqMlQZejMDSyJEILCpVvhyoQAX7zy1q/PDWiRMLfCu/fmdNtVyDN63x5f/jivazICkrSpgVQ1hQFqCAUDEV8ZjuXKDSbV+0LU/fzDXR1cdSvNHIN3fb3N9fW7t60Pbw8alx11xykG+IrkLW98k0oWNbUF56vwL+T3r3p0rEpxVvRlo/YGRe73BKdI2y5WwYPDrSMAGjsYydoWHftzVdTKd7je5XJ+bMwXpbhCkvNxrtqGl1cdFf9vgldqgXJkmSFrj9TYA5brSmjsC1R2ue98Pq5BIDgOy1S14EVZteROmjCsXtuR3r/n8+lTM3K63+qxEuMOmWkLJ+8UBBwR4BkkBeBoAzg8NcNZGNJjPqXp6i1ysKrYWgwAFKi4B0CMAMJjdOkcN5Poc0v0W0hr4mJRsNQJ3/iGtXJkQVq5547d2oLLoXCNQ/bL+gYdbSC6Tixf/ncrHINkc2sm7AACZSoiDa5oP/PDtVxNrN3f3BEqYSu1r0XXNTbuxGYn/P9jsKl/gy+WC7aab/wOf20XPcUXt3gAAAABJRU5ErkJggg=="
+                }
+              ]
+            },
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACH0lEQVR42o1STWsTURQ9986bSRyTNE0aLbWtlKBYsVhw04obkepSEAtu9E/4uZExi/qFLv0RpksVwQ+qYrAblzF7UbDERExpknkz866LOKUprebCg/t479x7OOcAO1R5EZZ44PguAiqXYWHAoripLOXPrN7Lnh/oc7yJCPLx7vC8IlxLZ5IXHEVo/Oq8EdDDuU7z7R0ApRJMjNmkteJBTZ2G+fQgf7WQdZ6OHRiezhWyks6mZCjlFB2OLteCRPbK7c7L8iKs5S+QPgYCEDxQJZmrzRwdPbxnr6u1Dh0AUIpD7WurWvvRikQmTt1srMdsGQDKZVgEyHvOnMikEofYdozv98AAEARGWbZt9uWSQ6EfLgAAlnsiMwAUqj0mzLywP58kZbHZLhYTSXYoKcqicwDwLsb0KcriKMW7Kq6URQAl+gb3u0DyP48FkB0HeB540KBsDdlmUyrBSGQiY0SIWAAIEUA9n4SIxRgRE4nQlhyQeGAqQSqPRmYd4PnkRG4snXERRgbylywRoCzGxkYX3742Wl0dXZy/1XwtHpgEoKoHe90d+ZxMYCqMuAsIC+AA5BIAgnQM4DOREMQOAtOJWM2cvL5WZwLkWAlaBzgLCcbrP9vTXa2LURg9ySSEXEcoDKJnvtbFdr19pPVbTyqbZr8fXGsQILSbUKuPC8dtwgsmcf3AXJq70Xz1b2UFFJ/YkQ9Lo4WV+7nx2KXt7wDwB0ih5RisG9ZwAAAAAElFTkSuQmCC"
+                },
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADYUlEQVR42rWVzWtcZRTGf+d9770zc81MmWSapGOEiqCQiFIEoQshXbgQdFWDi4II/gEVLHZTvR1oQa1FtCtBdOVmwD/AVVNcaETFRf2i0IDaaBjzMekkM5l573tcZPLZSZxQPXDhcrj3Oed5zpfQpykIVQwAU3gRlP/IRKvYvc7rCYGC3Bfy9YRg8/3bj54KZ94tvTlzZej9nz8eyvcb6F8zuFkdj9Z/r53puPT1fBxMGCOsNDqzNjAfFgL/yaNnF1cOpN9TEuDWB0SL60NnVfXlQmwn4oGYQjGfGiPUlxq21Vhl6a6btYF8tmrd1cnX6nWAvbUJeshipUL6dat0ZrRo3nEmS7FUSHO5SNSrBRgZLfpma0DDhbsPR37twp0lVIS3upK6AwNMggfUq77UcsaNHR9UayV0ziNdvs6pyUQB5QcH3W+zbVLXOa3KRYS0q8oWC7MTPEkwUsF/d+2hsqp/xmYygTEmcE63wLsy4L0CBGE2awMr4zNXj50Q0Gp1N6bZk70B6Kw3nz8S21w+n3OC9mwEEVBVCoVcms9ZNO2cBjj64+667gpQ+2mDmnf+hSAKiOOMeN2d/U7zXsnmQmPDEPX+ORGYrGzJdG+AqfFuAK8DYRhgA4MeMK+qYIwhikI8GnfbUvdlsOUUUjnEjHa/9T2xelLXw68A3ecfw/9splcmIodnIIp4fy/eLsc0GBFUVdqHqgGgghPBJ8k+c5AkmFMV3I1LpWNRwGNrLa+AiGwUcb8HkGbba2Sl/OXbxYlKBV+d2saVHbLoV5eHR8JM+oW15onh0WInn88Z7xUEEfbcBCFVjxoDzVbH//nHgk1TP5c6ffbp8wu/JgmmUsELIEmCvALRfDx0c6xkH1leg2xkSb1HAOeh0dpuE1WIM0IUbDS9NUK7o+QiZX4pbWZNcPzJc/O1zWWnFyswneCyIp/WljVed7peb3QMYgRFraEsRl5NPYKgoUFWVrWqyi9GEK9eRayuhWpBwnlYFUEV+ivlN++VTjyQMd+vNH0b8IMDJrvY0BdPvlH7vJ8G2G7RKnZ6x7LKl5Hbc8gYhQETRzdKR8zjXmF5Nf0r7biT4WD9zu055OieKT5V2b4J0s+EiqA/XBkZ9jY9J0K23uba5Pm/b20W8r6nsddR1z7XyT9Z5WuF9HaIsQAAAABJRU5ErkJggg=="
+                },
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEfElEQVR42u1XTW9bRRQ9Z+Y9f8Wx3fi5booroRbaRcWGDzV8LOgKNlUlQvMH+AEVakCVWNiRQEKqqqo7WLPC7QaxKLSqKJuyaBFCiAp1gRCgCtI2jRMntvPe3MvCfmlw4mD3AzZcaaTR88ycc8+dufcaeDijAsR/YVqFief1Ouy/CrwRsH6sO6/2fR9awlE95hwEAK6f3jkF6ocQLSjMOy/Mzl+KiRw8CM7MwD1KAgSgMbChzDrBtGcUogBJKHBJxJyKifTvexgCBKDfntn5IlVOOMF0wipC9VAqjYu1BvPzSzASGgUhwCUac+qze/OX57pqbUtiWwKq4JUabDITnM8meVREEMFDEGTdRDFrfa8bcucE9+6tuNt3lkkXGmsNVjt6NVJ9/eV37zYBoCvSZjODwOt1WBKaGi9N5TM8uhpCCkEhOnBgF8rlvDUkokgQRQIACIJxu//pXSYoT7h2iKg4zpd84ggJvVIbfDkHEij92FXHA6ZFRAr5tJucLHjsAfe8AnsaRpFAFSiX87ZYzGK1LULyTQC4fWP0EJCAXvsYfrhY/Mm32Lu7EkihkDHO6TroFiGDMcTKakd/+XmeTrHkm/a+52ebd1TjuzqEAvU6jALAculQyudeNVay2ZRRHQy+zloVmXSCXsJ32SRyziVfA7p3aegQxPIrMO1ZRXYsJb5vITJEvlDAWoN8LqUiqjScBqCDwsBBjvxQRaKZCW54VvftrgSyY8eYiSLZVoH7BIjmSi8MgqVk1H7q2feat7cKg9nqAAWAXC6rREBjkE4nKfLP4DF7EUU6lYD1LAjNaSYRAABqmx0e+ApkjQpVR3Io4K2IGEM4hVrPuJGf4ai1YpsDuBYpH5TAY7f/CQwkYNr6yFot4zDaHVAFwwIFCuVD0OhmRsB4dKpbk9hE4Nw5GBK6vOp8a5GIIlURHb11U0UUqSY8YqXFDAm9sgWe6fd8ZgbuyxPlsUwy9alnmKU16nmGcT4YdhhD+r5VQDWT1E++fj+YPDyHaGMz+zcCqiAIXK9OZoqT7vN0kodDMW7PniIB6Nqa0zAUDUPRuA/oH/HvYSgaOdVKZYK0nviWz2TTuPjNBzvLnINUN5BYj0u1CnNkN2y0GFycGDev3l0WJBMGxhAiut5XkYCTbmz7zTO9Nb218d7OmiA/RjRW5GYk0dQrJxuLcZfkxZtrc9ALZ2EmqPlmW5ogOp01Z3RzOhQAOZJ+TKJXhl2kaHR17Kna20tQV9rqARwbk7RHNtYd2LiYBPTq6Ur6iURrx6/NqGUTymyaigbQ7M2bLZuh4zXfcjKMuq+EBFXRVphDY9nOb61FMWkaQb57dqMBVMYTyT+dW506vrAUYz1Qrr95FsmFdnDLs8iH9wukArAQ2TN1cuH3YVv8QeWY1SqMKtg/vqrC238cHRDnizlj0fteyhkL1S8utBZuaR12q73x6G/ROdrbBms18FiplGm19CNDvKGEBXgZ1Leee/vOH7Ua2Ps/8Pjt+7MTle/OlJ98lOV7OCUAbkwoG+Qd2f4C0OI14LrIwhgAAAAASUVORK5CYII="
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

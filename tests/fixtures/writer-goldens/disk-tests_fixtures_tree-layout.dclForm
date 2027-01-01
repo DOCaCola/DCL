@@ -1,0 +1,62 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "TreeOracle",
+    "properties": {
+      "Geometry": {
+        "clientWidth": 600,
+        "clientHeight": 400
+      },
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TTreeView",
+        "name": "Tree",
+        "parent": "TreeOracle",
+        "properties": {
+          "Align": "Client",
+          "SelectedNode": {
+            "$ref": "Tree.Child"
+          }
+        },
+        "events": {
+          "OnActivate": "Activated",
+          "OnSelectionChange": "TreeChanged"
+        },
+        "components": [
+          {
+            "class": "TTreeNode",
+            "name": "Child",
+            "properties": {
+              "ParentNode": {
+                "$ref": "Tree.Branch"
+              },
+              "Text": "Child"
+            }
+          },
+          {
+            "class": "TTreeNode",
+            "name": "Branch",
+            "properties": {
+              "NodeOrder": 20,
+              "Text": "Collapsed configuration"
+            },
+            "events": {
+              "OnExpandedChange": "Expanded"
+            }
+          },
+          {
+            "class": "TTreeNode",
+            "name": "Other",
+            "properties": {
+              "NodeOrder": -1,
+              "Text": "Other"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

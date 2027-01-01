@@ -1,0 +1,40 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "ActionForm",
+    "properties": {
+      "ActionList": {
+        "$ref": "Actions"
+      }
+    },
+    "components": [
+      {
+        "class": "TActionList",
+        "name": "Actions",
+        "components": [
+          {
+            "class": "TAction",
+            "name": "FirstAction",
+            "properties": {
+              "Caption": "Run",
+              "Shortcut": "Ctrl+Shift+S"
+            },
+            "events": {
+              "OnExecute": "Run",
+              "OnUpdate": "Update"
+            }
+          },
+          {
+            "class": "TAction",
+            "name": "SecondAction",
+            "properties": {
+              "Caption": "Run",
+              "Shortcut": "Ctrl+Num +"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

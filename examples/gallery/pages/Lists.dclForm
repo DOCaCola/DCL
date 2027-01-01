@@ -1,0 +1,857 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Lists",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Lists",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 164,
+            "height": 32
+          },
+          "Caption": "Lists and combos",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 136,
+            "height": 32
+          },
+          "Caption": "<a id=\"Lists\">#Lists</a>   <a id=\"Choice\">#Choice</a>   <a id=\"Input\">#Input</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Lists",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Choose a collection and explore single or multiple selection.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Lists",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Reading list"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Allow multiple selection"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "LongDropDown",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 76,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show 20 destinations"
+                    },
+                    "events": {
+                      "OnClick": "LongDropDownClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ScrollTitles",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 110,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Scroll long titles"
+                    },
+                    "events": {
+                      "OnClick": "ScrollTitlesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "WideShipList",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 144,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Widen the Ship to list"
+                    },
+                    "events": {
+                      "OnClick": "WideShipListClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "CollectionLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 14,
+                        "width": 260,
+                        "height": 20
+                      },
+                      "Caption": "Collection"
+                    }
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Collection",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 40,
+                        "width": 245
+                      },
+                      "Items": [
+                        "Reading now",
+                        "Saved for later",
+                        "Finished"
+                      ],
+                      "SelectedIndex": 0
+                    },
+                    "events": {
+                      "OnSelectionChange": "CollectionChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "EditionLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 280,
+                        "y": 14,
+                        "width": 220,
+                        "height": 20
+                      },
+                      "Caption": "Edition"
+                    }
+                  },
+                  {
+                    "class": "TComboBoxEx",
+                    "name": "Edition",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 280,
+                        "y": 40,
+                        "width": 210
+                      },
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      },
+                      "Items": [
+                        {
+                          "caption": "Hardcover",
+                          "imageIndex": 0
+                        },
+                        {
+                          "caption": "E-book",
+                          "imageIndex": 1
+                        },
+                        {
+                          "caption": "Audiobook",
+                          "imageIndex": 2
+                        },
+                        {
+                          "caption": "Print on demand",
+                          "imageIndex": 3
+                        }
+                      ],
+                      "Style": "DropDownList",
+                      "ItemIndex": 0
+                    },
+                    "events": {
+                      "OnSelectionChange": "EditionChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "BooksLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 84,
+                        "width": 240,
+                        "height": 20
+                      },
+                      "Caption": "Titles"
+                    }
+                  },
+                  {
+                    "class": "TListBox",
+                    "name": "Books",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 110,
+                        "width": 320,
+                        "height": 72
+                      },
+                      "Items": [
+                        "The Art of Seeing",
+                        "A Field Guide to Type",
+                        "Colour and Light",
+                        "Maps and Measures: Charting the Northern Coast from Lighthouse to Harbour"
+                      ]
+                    },
+                    "events": {
+                      "OnSelectionChange": "BooksChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ShipLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 352,
+                        "y": 84,
+                        "width": 144,
+                        "height": 20
+                      },
+                      "Caption": "Ship to"
+                    }
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Ship",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 352,
+                        "y": 108,
+                        "width": 144
+                      },
+                      "Style": "DropDown",
+                      "Caption": "Lisbon, Portugal",
+                      "MaxLength": 40
+                    },
+                    "events": {
+                      "OnEditChange": "ShipEdited",
+                      "OnDropDown": "ShipDropDown",
+                      "OnCloseUp": "ShipCloseUp"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "RegionLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 352,
+                        "y": 138,
+                        "width": 144,
+                        "height": 20
+                      },
+                      "Caption": "Region"
+                    }
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Region",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 352,
+                        "y": 162,
+                        "width": 144
+                      },
+                      "Style": "DropDown",
+                      "Items": [
+                        "Europe"
+                      ],
+                      "Caption": "Europe",
+                      "Enabled": false
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CourierLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 352,
+                        "y": 192,
+                        "width": 144,
+                        "height": 20
+                      },
+                      "Caption": "Courier"
+                    }
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Courier",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 352,
+                        "y": 216,
+                        "width": 144
+                      },
+                      "Items": [
+                        "Parcel express"
+                      ],
+                      "SelectedIndex": 0,
+                      "Enabled": false
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "DestinationLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 192,
+                        "width": 320,
+                        "height": 20
+                      },
+                      "Caption": "Destination"
+                    }
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Destination",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 216,
+                        "width": 320
+                      },
+                      "Items": [
+                        "Afghanistan",
+                        "Åland Islands",
+                        "Albania",
+                        "Algeria",
+                        "American Samoa",
+                        "Andorra",
+                        "Angola",
+                        "Anguilla",
+                        "Antarctica",
+                        "Antigua and Barbuda",
+                        "Argentina",
+                        "Armenia",
+                        "Aruba",
+                        "Australia",
+                        "Austria",
+                        "Azerbaijan",
+                        "Bahamas",
+                        "Bahrain",
+                        "Bangladesh",
+                        "Barbados",
+                        "Belarus",
+                        "Belgium",
+                        "Belize",
+                        "Benin",
+                        "Bermuda",
+                        "Bhutan",
+                        "Bolivia",
+                        "Bonaire, Sint Eustatius and Saba",
+                        "Bosnia and Herzegovina",
+                        "Botswana",
+                        "Bouvet Island",
+                        "Brazil",
+                        "British Indian Ocean Territory",
+                        "British Virgin Islands",
+                        "Brunei",
+                        "Bulgaria",
+                        "Burkina Faso",
+                        "Burundi",
+                        "Cabo Verde",
+                        "Cambodia",
+                        "Cameroon",
+                        "Canada",
+                        "Cayman Islands",
+                        "Central African Republic",
+                        "Chad",
+                        "Chile",
+                        "China",
+                        "Christmas Island",
+                        "Cocos (Keeling) Islands",
+                        "Colombia",
+                        "Comoros",
+                        "Congo",
+                        "Cook Islands",
+                        "Costa Rica",
+                        "Côte d'Ivoire",
+                        "Croatia",
+                        "Cuba",
+                        "Curaçao",
+                        "Cyprus",
+                        "Czechia",
+                        "Democratic Republic of the Congo",
+                        "Denmark",
+                        "Djibouti",
+                        "Dominica",
+                        "Dominican Republic",
+                        "Ecuador",
+                        "Egypt",
+                        "El Salvador",
+                        "Equatorial Guinea",
+                        "Eritrea",
+                        "Estonia",
+                        "Eswatini",
+                        "Ethiopia",
+                        "Falkland Islands",
+                        "Faroe Islands",
+                        "Fiji",
+                        "Finland",
+                        "France",
+                        "French Guiana",
+                        "French Polynesia",
+                        "French Southern Territories",
+                        "Gabon",
+                        "Gambia",
+                        "Georgia",
+                        "Germany",
+                        "Ghana",
+                        "Gibraltar",
+                        "Greece",
+                        "Greenland",
+                        "Grenada",
+                        "Guadeloupe",
+                        "Guam",
+                        "Guatemala",
+                        "Guernsey",
+                        "Guinea",
+                        "Guinea-Bissau",
+                        "Guyana",
+                        "Haiti",
+                        "Heard Island and McDonald Islands",
+                        "Holy See",
+                        "Honduras",
+                        "Hong Kong",
+                        "Hungary",
+                        "Iceland",
+                        "India",
+                        "Indonesia",
+                        "Iran",
+                        "Iraq",
+                        "Ireland",
+                        "Isle of Man",
+                        "Israel",
+                        "Italy",
+                        "Jamaica",
+                        "Japan",
+                        "Jersey",
+                        "Jordan",
+                        "Kazakhstan",
+                        "Kenya",
+                        "Kiribati",
+                        "Kuwait",
+                        "Kyrgyzstan",
+                        "Laos",
+                        "Latvia",
+                        "Lebanon",
+                        "Lesotho",
+                        "Liberia",
+                        "Libya",
+                        "Liechtenstein",
+                        "Lithuania",
+                        "Luxembourg",
+                        "Macao",
+                        "Madagascar",
+                        "Malawi",
+                        "Malaysia",
+                        "Maldives",
+                        "Mali",
+                        "Malta",
+                        "Marshall Islands",
+                        "Martinique",
+                        "Mauritania",
+                        "Mauritius",
+                        "Mayotte",
+                        "Mexico",
+                        "Micronesia",
+                        "Moldova",
+                        "Monaco",
+                        "Mongolia",
+                        "Montenegro",
+                        "Montserrat",
+                        "Morocco",
+                        "Mozambique",
+                        "Myanmar",
+                        "Namibia",
+                        "Nauru",
+                        "Nepal",
+                        "Netherlands",
+                        "New Caledonia",
+                        "New Zealand",
+                        "Nicaragua",
+                        "Niger",
+                        "Nigeria",
+                        "Niue",
+                        "Norfolk Island",
+                        "North Korea",
+                        "North Macedonia",
+                        "Northern Mariana Islands",
+                        "Norway",
+                        "Oman",
+                        "Pakistan",
+                        "Palau",
+                        "Palestine",
+                        "Panama",
+                        "Papua New Guinea",
+                        "Paraguay",
+                        "Peru",
+                        "Philippines",
+                        "Pitcairn Islands",
+                        "Poland",
+                        "Portugal",
+                        "Puerto Rico",
+                        "Qatar",
+                        "Réunion",
+                        "Romania",
+                        "Russia",
+                        "Rwanda",
+                        "Saint Barthélemy",
+                        "Saint Helena, Ascension and Tristan da Cunha",
+                        "Saint Kitts and Nevis",
+                        "Saint Lucia",
+                        "Saint Martin",
+                        "Saint Pierre and Miquelon",
+                        "Saint Vincent and the Grenadines",
+                        "Samoa",
+                        "San Marino",
+                        "São Tomé and Príncipe",
+                        "Saudi Arabia",
+                        "Senegal",
+                        "Serbia",
+                        "Seychelles",
+                        "Sierra Leone",
+                        "Singapore",
+                        "Sint Maarten",
+                        "Slovakia",
+                        "Slovenia",
+                        "Solomon Islands",
+                        "Somalia",
+                        "South Africa",
+                        "South Georgia and the South Sandwich Islands",
+                        "South Korea",
+                        "South Sudan",
+                        "Spain",
+                        "Sri Lanka",
+                        "Sudan",
+                        "Suriname",
+                        "Svalbard and Jan Mayen",
+                        "Sweden",
+                        "Switzerland",
+                        "Syria",
+                        "Taiwan",
+                        "Tajikistan",
+                        "Tanzania",
+                        "Thailand",
+                        "Timor-Leste",
+                        "Togo",
+                        "Tokelau",
+                        "Tonga",
+                        "Trinidad and Tobago",
+                        "Tunisia",
+                        "Türkiye",
+                        "Turkmenistan",
+                        "Turks and Caicos Islands",
+                        "Tuvalu",
+                        "Uganda",
+                        "Ukraine",
+                        "United Arab Emirates",
+                        "United Kingdom",
+                        "United States",
+                        "United States Minor Outlying Islands",
+                        "United States Virgin Islands",
+                        "Uruguay",
+                        "Uzbekistan",
+                        "Vanuatu",
+                        "Venezuela",
+                        "Vietnam",
+                        "Wallis and Futuna",
+                        "Western Sahara",
+                        "Yemen",
+                        "Zambia",
+                        "Zimbabwe"
+                      ],
+                      "SelectedIndex": 178
+                    },
+                    "events": {
+                      "OnSelectionChange": "DestinationChanged"
+                    }
+                  },
+                  {
+                    "class": "TImageList",
+                    "name": "Icons",
+                    "properties": {
+                      "Images": [
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABk0lEQVR42qWSsW5TYQyFP/v3zS0RiFBg7MDKyorEwoMgkFLxFmzMsBGJpRIb4hnKgARD98ygTIVKVCVVb/zbDEnbNFWzxF7t7xwfGTYsgRSQfP30071pzZdo9iFwd1R1aTQApWjjUX1v7/uLSZJiwycjGx0wm9Zud+fh47en3V+8VgZ3tqm1zjUAyLliGr8Ox4+A4Ztn+8XO+bPZrN/2GvdU7+LUtgcDxCoqslhNrPT86M+xefjW+d4FQFVrpFsQZE1TC56/2uFW36g1EUnMjM/vxla7rNcAmSmXdkFVuPugpX+7odZYAArFlHluK4DVaN2T8Y8jem0hIhESKw3d1JFyKXQdkCAieBd8+zJBFsYyE9OGLhwrynoHCxdt35DFWUliasxOzq6M2bonycglY/NeLd30E290kHlVMUkycz1ARV1FHQErDZDIwmQSWGlc5YYMSinpjrmnFVpO/k2JcJZ/AzmzcAGRi9Ptw8HQR+zSa5uPPw/H9zOjD8Hv44noUkQpkkRm02zVYuU9AF/3Y9MM+Q/sP7vlHhl2igAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACFElEQVR42u2WvWpUQRTHf+fM7N1N0uQDA+IbpLBQKxGCIuIL7AOokDewlHVLG0sLCzstkkJ8g2wjEsEyaCrBQGw2EZM1N3dn5liYYHaTWZeIVvnDhbkM9/zmfNxzRhhSs7nsFhaaxhm0uvpYO5124H9Kfi9NAO7dePlQcXdjqpKoV7OIpdEOmZBqWmi08L63U3+0st7sgxiAB2i1TNttSfevv7pW+Kkn9aIOwH7Zo1FM4H0NsMHzDCnGQEpyU2a670BeLy62fKfTDh5gfX1FAMQz049VujR9MSKqG5+/Mj87z9z0BfoxQMqEQZQqlGFz64sHmz2+54+/ODQkUDMDkiKCYcQYUWf4hgOzUwBCtWuG4BQJWUCyJOAGPlYVqoPE5VtzXLk9T9kLqMoJD948+0jYNExFsoB8FsHVhMakw8xOBUgmPX7schNB3eFzAiDZ/PvxjEO5F9jeKin3I0NRQERJwU714o+AlIyi4fi0ts3G2k62ig6qPs4JoRosNf3Xf/I54Bzw9/Ij+8PRygzDRveSzP4AQMzUsKjq7MiwiOKdhwSS6QciSlCXMCJmmvdA9EfNNVz3WxcEGsUku73vVFVFspQdOCJCCFXhfZ0y6n52ZC5dfe7DxNRTTO8k6ycVp8kSyeKIWQZmkpyrKdgHsXLpxdsHe4emTXInwsCwX2GR8RJqNsZlpNlcdmetmFbLdDiOPwEhBdxulXNm9gAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACi0lEQVR42u2XwWsTQRTGv292tonRWtEKIlop6MX/QTwK3nMQFJQKHj0Jnkz2P/CsUhHppf4B9SoWj961xQaViBZrqzXZze7O5yGpLWk2SdMEPfTBXGaGeb/53pu3+4hsoyAQwzKq762lUslgyFYsznsdsTLmVCwWvTMbMxNh7bv25XliCivv3tZeLt+NALFdCbbfPAgCd/PS3JUx+g8TF5+UHMHWPrc3FpEyMPI8/1fqGg9mF68/3/LRCYCAULr4wv94PHqft+PnEoUgDJxLAQDGmAzRumKAsIiTeihGU08XZ1Z3KmF3bgSoz0fnj8DpWOIiN336PATxQ3UJLk1w9tQF5Pw8BNd/6oFaqS7DweU9U5gEsFpCmUHT4U6Apo3ZWKGQkjSe5wkgmxEgrLGw1oecg+szHDQESQIQXS5tX7eZqgGQ1DYtSIIg5AoGIFv3yLY4+uuTziXsDyBbT8gJY3mDq3emkS9YuFRd02LhSQVpRWhqsHvdDlZTgFzBIn+4NwB75Kwd9Hm7VEhT9QToZQMDkNtjPwBDL7mjVUDNZxVHDguPK2Af+Js/YngeEcedhRooBBKw/i1q1S50fYqeZdcQDZwD1mffsCNJQmk4OfDPk/AA4ADgAOA/BSA1Al8yxqonQD7xCclou9ZpnwOtsygTeV1KMQGAa7nfNZPayMBypbok0lDOgSQ+fa3A0EDQnoq2UpCkPCXrABCgLCDYpYCKxXnz7NWtkOA9ya3FcezCRl1bDhtxiHqjhrBR73coakRO4ibA+49e3/jSbPu2Q5zZml27PDd5AuOTtXhjx3VzQG4Pl48iWP8Qk3j95+yb29XeH+8RNqdZZzL750csl8rD6c4DIEDQsZ36A+4uTrHmK+OkAAAAAElFTkSuQmCC"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACSklEQVR42o2SO2tUURCAv/O45969m41RBMFXIdEiSBqJohhsFQTFIo2gVhaC/gJhyT+ws7G2CaKCixJUXN8gFgZ8ZokSElExyW7IbnbvayyuCdHEx1SHmTMf38w5it/i0LHTPb07Nuj5+V/z3cCXxbZUrl6eW5lXAJTLmuHhbODQ0YtxHJ1bbC0qpdHIz7pSSCZZUAhwzl17UQ0vwIgAmfoJkcMnz3d/rr39uvfAYLC7v492O0XpvJ9McIFhovaRJ9X7uLC08/noSI1yWdsllVJgbafTbvb19/unzhyXhRbKmJyeJBAWkduVp+renYqUetYv9y0fPOcLSuk06qhLd+u8n5pVBWfRCuqtmKF9WyBpK0EprbWsAiwtRFAM7elmZofDs3k5SRI2bQx4PA5LU60JEPILN8aajE/PkRso6q2IEwObCawmk78AVL4vjvUXmd1msNaSpEKaJGzd5PHobfZ/BjfHmtSm53CepeApzu7fSMFBlrEq/mjwbbPGGIOzmkyENAOl/gHIn1xY54PpthhjEBGiKCFNU2QNhV9HEMH5PmGoiVMfrXMrF3iUSuAXCojI2oBGo4FzXjYx/kFuVx6w2IpFaZ2PlWUUQidvxl5jPU86nWg1YGr6jQRBV9eL58/U04dV4ijiwOAgYbHI/dFRjLHKWkMYFlXcXFjW0IBQLutX1WojQ64o6DjndfzAxY16PZ6Z+R57zsbO9zra6CiOo+vN2a5PgGJ4WFbtdeDgkV0xYh1Qm5yEKGJ7by8AxtjsZfXWu5Uf9wfDvfQ40rTB+wAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADEklEQVR42rWWz2tcVRTHP+fe++ZNJk5sa00GEiFUurGgtVYFUTPRhQV16cKNuHJpdyK0NGSjCK5c+Re4K7ooRnCTQgUrBAS3RV+rdKGlkNrOr3fuPS4mExvezIQEvZsH7953v+d8zrnfd6E6hEOPNbffZgLYMy++sZw38ncEcrB9BMUEi2VXr2z9uPHLaI8xAmsO1u25l86dkFq45p1v9Xs9kD3rq/GYUavlgHWixte2rn3709ramqyvryeAMFq6srLprl5FXebedc635prN3vLpZ0OKaTI0Ax8cf9z6Xe/c+avhPB8A1zc3Nz2wV2A0nPOh1+3a06fPhEufXAq93oTYBVKCZhO++PxLrnx92WYb9UoNQvVDMRGRGBXtG1YqmfcVMikaSZVeL0NVEZGxeYZxL5NBoxb4+XbJZ98VHH+kRnqoDMHB3Y5yZmmGC28tYlMaL0xKX6Mx3/S88mQTEVdptUE0TrVyppVosgAwiInlo56PXm8RvIzN8kE/0o87jXYQgSEiz/WbAz7dKHi8me1GakBwwt2OcvaJGS6+vbgH34EQLcx52if3IpKd+UE0Ti38D4hiArXhsz/Q/xZRcMKf90vee+E4bz51hHu9xJH6dCOZiKiMRmvOs3qyiTi3i0FTnROP5SQzvNvf/iYiKlNi8VHPh+0FBDdyBkSgO0j01aaimSrwrwhsd7RyDpwIMvS5wwsMQzacjCuiYQZmhplNcdtpGThPngvJarsCIsPMRn2fUiDPwTl/0CIL/W6Hm8Vt+v0SkWGRy1IxjCzLhnmkRGM248Hf93HOjT1wFQFVJa/X7dcbN/j4/PldwRgji0tLhCzjVlHwsHkaMDPTsEG/6u2uit0EQcxMbXimVKNqY7ahL7dXdGV1VY8eO6alqiLDecx0GIe4iQLtdjsB4px8o1p2DaunFENKMQCh0+mE4rciFEURtu9tBxFCiimkFEOyVI9JEeQrgPn5eZv003dAOvvqueedz95PMdYSJmKIWSJq3GkAwfuACAZiIj4m1ctbP2x8P9pj6jXh8NeWKvJ/ADoUawsnVf2LAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADgElEQVR42tWXz2tcVRTHP+fe+97rdObZNgZDEM3SBuzaiMKAW1cuZuVScVk3LgQLIYiKS93oP+FGsaCBliKEbqSgLtRaxUpAYgwmmcnM+3HvcTGT6SSdTN6YpOCByxveO3PO95zzPefeC0eLtFotywllYEOOdHKcgWazec77Rm17SscXgJ1ann+3utqZpCdHvJNms2k62njXGHk1qNYBQVUqeRdRQAXJQL+ICvvW2trnHUAHayhmTMoMENrUV+IkeVtVn9IQZjSES6p6sdIK4ZKGMKMa5qM4eSN35SdAoG97YgYE0KWlVq2IO78ZkdnIxdTT1Ej/0xRFEPY6be1lXVVVosgs3L7x5fog6LCv5cb/ebsmRHEIwTbSVK+996E00hRflohIZQgfLF/j3i8/mSiKyIw+BqzDMrDCRADORVqOhNtIU9K0TlkqTAAgIz8EDoC13oexvqoQNPgSJ4AErDkaQBhAzn1AK1bLHaegCpE1fHxrg+/X21ysWfwY41ZguxdYnDvH1eYcWRkqMcZNwSn+6ZbkXoeRHmgngW4Rph5U7viWhtIrV5tP8PpzM8eSMLZC7hURQU41AwqJE6wxEzigqDJVw1bigLPCR7c2+GG9zYWaPbIE2z3P4lyNN8+CA1KRA0YeMQdkRE+B2BryMjw6DoRBw+e+X/9eEZhiWJ6MA0Zgp+e5PFcb9L6efgkOkOwQBw7XXeCM58DSDOZQfg/W/QwA7DvpFf1yjJt109Z94oFkUib+y7dTA3BW8v8GICJTnZBONojGbT4hDIGcOgAlYKyl2+3y/vI7GGMebHECvvQ45xARiqLAOvvQFrj51wbOReiE49FYAGVZCLEdRrn+x/3hNosIwXvqaYPnX3iRKIq4vbbG1uYm1jlGz2IuihARVBXvvanMgTTVDAioetWgcZxokiQaJ/2nMUafubyoTy8s6Nz8vD575Ypaa4c6+wtQ1eABxcZ7VQBoq9Wyq6urHZTPojixeZ5Jr9cdWXtSlIX8eu+ubG1tSafdlrs//yh5kR/S60qWdSWKEwv69Z2b1++zvGxgJVS8mrXOd+h8Ksgrqlo7rOvLkvP1OsZYdnd3cO6haqqIyUFvhFC+9u03X/05sBGmupwuvfTyk16iOlmGhjDUj5OEv3d3Ict4fHaWPMseGDVGSRLKkGd3bl7/ffTWNVWb91N2YpFJgf4LtEvc9iocOGsAAAAASUVORK5CYII="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACdElEQVR42q2STUhUURzFz/14b97Mm3HKr9SsTRQI1UIIyhajEK6i3SvKIUHLUUpEEjQIrncRWOFCoYIgKrIIJmph7oISaRkFEUitwgpS08F0jHnv3tuiHGbGaNVZ/jn3x+HcA2wWSQjBhRC08CaE4IAh+KdMsaG/fzScvHDNLbyVgEGKHhNiPM9jzrbdKYCchVZ7DcAopbMAmVj/tjyeTt9YFUJQKaUGAJqnEmK89oGaSM2emYgbu260NtpgzBhc1VovOeHwZbe2/PWJzr4GKaXeSMI3UniesMMx/wll/ODaSubYxM0rk4VRT6UGDttOZNJxy6ba+0QjgBVjDOFCCCalDJLdg52R6NZDmaWFo49ujU4lhOCFgIdSvjqe6m+Jx8rfZtfWLkk5MvAS4PlS2nqG3iW7h94ABJ4n7KJ+AHhC2ADQlhp8muy5mOnq6rIAgEopdW9vb4hYqoGE/eeAQfqxzAEwhYD0sPQBgEdzz2yXx3+6pHqjA/izB+K0bD6nf7LWjqYHy5rR+3dnTs79/ncCAObckXvlq020Q73PtLK4MTyorAbwhQNAdlWfrkKjY4fIPlYZ2T+3MLsTQHciMcya8QJyuiX4kTVn6it2jYD4CJYN5lc+dQI4TwFAq8B1YxFSX7djPRRigdYqXLoxrXWEWzSoq92eLdsShYZy8zsAoUorDd/PUaUVp4SoTfsmRGmteODnqFIaIFTlAQaGUMoCm4cCRllg/rL5Us/G7DkAUEphNOXfM0tRFVAQQmgpoNjDgD8eDgAhm9/5uvihSmnlMGYpbjnjANA8DS3RbADAttjtz4sfK4xWDmWWtqzQGP6HfgG+eAbWDTFYYgAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEOklEQVR42q1WW4iVVRT+vvX//7mNMx2vMdiUIhKNZhhRUNJYlAWB0cMxchyGFEYn0VCytIR/DgSGBEGKeQ4UWJl2DpYPXUDQmhfpgiGBJ3swJMoBH8a8nZn//Hvv1cPM0XFmTiq0njZ7r7W/ddvr28TtiCoBACQAKP4PyeVyXi5X8ibulybdv2UJw1C07vGodL8aZlf2bp06fj8MQ2l0Dxt5XS6XLQCsWr/taRG+qKqLoXqXKoTCAYp3kg5f7Nv99uHxNv8JUFd8ae2W+UEQvE+RZ1OpDFQVxsRQVfhBABFBLRqGNeZ4HJtNBwo7f8rlSl65vMI2BAjDUPL5vOvq3dIhfuJQkExNj6MIztkjDvotHCqgtaLefJDLQDyfTGUkrkVDtbi2+sDenQfHR8IbLu/r05WvbJsrwhPJZDJbi6IzUN34yZ53vpkslas2vPUo1e0K/MSDxhhrTbxk/96dP4wF8W9MGJW9rxdS6ebs8FD1rJjhjo8L7/2dy+W88+3tnFWpKACMrBfop7tWHF++esvSlpQeS6UzDw0Z81FPT88DhULBkLwx7wCwat0bT3Zv3K7dG7e7zt7Xlo2chYlGHdLT0xMAQOfabe1d69+srt7Up53rt3YDQEcY+gAgdY8AQMmuVLoJcRwf2//Bu0dypZJXLudrjQCKxWIchqG/v7Cj4qw9GCQSSocuAFgKuDoA+/N5AygBLlbnICpfhh2hj/Kpmz6kgYEBhh3f+QAPm1pMAAs7N4Qt+XzeQZU+VAESuTWbp8ILZluNoJmrp/P9O8zofCDABmNBWSwyBorofHjd73ENULEzEVdbAVwK+/roo16MZ/66KF8vvCq1KTOCC3c8te6JQ3rBnf/j836ebQBCgPrykg9nJoPs/dHpgXvd9EsQGNaaL5m6kpRyJQGA5l3LN2fOLJwd/zrLeudatzqrR5td9sSax/fdBxAhxo6DkVGx5pHP7iRSP6rDURmctoe/tdnMmQXMnFy0GQAqlQWUU+05BQBr7AvpTNqf0zYPba336IypM2pJv2kajDwGQL/vgFzvurIAUPhmUeCl5mZbWkxb6xyde/c8pjMZOKvPkUS5vML6131iVShozmQBOEZRJIMXBxV0caMCe17CGGdcU3KKNDW1kKBeqVah0KG6zjUA6oiHzhkACqcOBKlKNgJw6kh44tQ55+woZSioKhMAbjJgb0E4qaU/5lxHaEpHyer2CEuhk5r4YzRI0PoSOMDRiHFQWIwJd4LPqqJQK+KpLz5IugkAlUqZAEChs47eufN/ehSBMXHC95MYtjLUOCtSDbyUN3hxEJerl6GqYoxCxKOqAlBei8CjhFeG/2kxdrhZ1alI4AH6CzX6ClD29/PajB8hFSWrxZ+jtN0dxbLMuppVkkk/HZFe35h2Hv9xUJIEydsqL0mM52pMJO7xZK5ys7Zq9OOor/8FN1wD8J5XXYMAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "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"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACkUlEQVR42q1TTUhUYRQ9975v3qhj2oyG/YmTgUEaFFgry2oXUbSKCNpEIAXRIoh2j4EoatPPplokEUQLDUoCFxXlIoRalP1hpmZFNU3OTNOY+t77vu+28ZdqVXd14cC595x7LvCPRdON53mcSqXs/iPeJj8MW7PfvlliYgAQK7YyHudYqdvXfv5EFzyPkUpZAFBzyBiALRZ/bN+6eeOxumU18yZlsgV0373XCaCrFeAeYB4BjQDK8zz0vvo03rCiVm9tadZzcP2yf0jdvH2n6HmeGgFUj4gBkfymadvutmPd9x+JiIRBqCUMtYhI+PjpK9m17/ClP3qw9+DxuIhuM9pGCWitqkpsKXFdCwITAAhsoDVnRkeficEtp0TZiFHt1y6f/KQAQIw5sLyu/pQbcaB1CN/3oa1lzC7ITsRFMlm/VkXUWhHG8PDbJQAOKQAIrSmLRl29uGaRDnzfZSIGzRwIAoErLgacQdsfexFsSK9X0LZ0xkQGGbFWhUEAay2zUqA5BABgYVGuY7x0okaRgQKTmSGw1gIQYWb8KBSQy+WhjYGITBlFYIdQvbAKG6qbkZGsmClQAQA5FCUiUspBNptDoqIMa1Y3QERAAIgZQ+8+YOjjFyRqEhACMdGsBJdVXzqdDjJf006xWJR1TS1Ul0wiDDWYCcYKAm3R93oAz/tegpgMK+fJdPpw/fKZzsL3fGM+l20c+/nzQixWpuOVC/x4Rbkujbq6sSHpr1qZ1IXiWOf3fLYpnx1tvHHx9Pl5Sey4cnYQAPYcODr2OZNXow96lRVBGGo0NaxQ436AkkhEd7Sfe/O3Z1IA7PtcuMNx1M7J8QkjJA4zY3Ji0kSiZU6pqx7VJpyrDwHuSaU0/kf9AgErNOn58d/aAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAD8ElEQVR42sVVz29UVRT+vnvve9N2SmHaAo4tFAoJMkYjO3bGhEQTdybDQiMkJuqGLnQB6er1mZga1BgjiS7EQGJiQhPd6j/gyoUYOg1CaCGWoTW0TNv58X7ce1xMawdnBnCjZ3d/nHvOuef7vkN0NwZBQDyBhWEoAAT/h7VlGASBCsPQvTVx7pjyej5dq6yLc65jJZq0O3M5HcW185e/+OjHYrGoZ2ZmbOsd80+nUqm0+Rh3G+2/9FzhCLLZPkAE4OaRNFOLGhEWl+4jiurfAcByodCWiOlWmjG9SXVjw77+2ik3fmBUdbpTWVtPz33wmWEqcdd3uh04cQSpa/UG09QqJw6KzTgiApKo1uoCUItSfGyAIAhUqVRiLpdTQRDI3QqUCJDt64UxGoBuc+7PZpsBSQZBoEqAKhaLulAoSBiG7qEAWxsALAC8/X5Q84zGL1ev4e69ZYg4cKsCCAiisr4BktBEY9M/7oR1FYahO31m8hmh+jCJ410CEQoGtTHHarV6VxSRlGy2j6lN55y4slZGfM+r2zSZ/vbL8z8HQaBMqfQsASBJ3Se7BnOvKgIkIeKQJgkGBgbY7YMFoHUWvskc9ekfTZAgFYfKysoYgOenpqbEFAqzAgDO2X6taA8fOmSttRoQAlCPI5KCwgarblEtyrgad/fmy+q+TXtIgqSYbcbRAtDWWjhn9ZOw1MHBFx+/Zq6qa2YOddfgU7JHgeLaUCTNjP+lDBACwYgdwTqryEseKWIItn/VdPcmVLNMsEsXRAQigoN2DPvTUXjGwzwXoFoUyHRyIolatYpyuYw4TuCc69RgaKXgeQa79+7BwI4BpJJ2J5oIBIBorUE21WZ1ZQVHDh/Ejv7sZuBWKSKiOMa1uRsYGh6G7/uyBV0B2nugFHustfxzeQmgYhQ1oLTCKydexL6RPLRS4KYiiAicE6w+qODmrTvYWF8HAAogURRRkX1/B9jigdHqYrW68cLqyv2MiIhWip7xMHdzAb9dvw3ZBgZIIk0t+nsz8DyD5eVl3FtaEpLiZzKx0fprEUGxWNQPde+NibOjvt87wNRaijqe2PTSe+++6cb2jygCoGrSIo4T9Gd7sfqgYsOPv9JRHE9qzR9S+oZiq5c/Dxc6il0Yhn9srU+fmRz2PM+Vbtx2s7cWW3BBxHGCU8WXMZjbaQUkU3fnmwvT11uQQpDSNtGCIFDlclnn83k7vxKd6M1kf9r39F4ICCcCtqAnv2cIjUYDs78voFpde+fAkH+xBJgCkLYIZ/vI3Bp7pyfOHje653K1VnOqg2REcQIFprmhQRNH9clLF6a/L165omdOnrSPnMkdFPOR+5048p/aX/8d3cq13YMnAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEw0lEQVR42tVXy2tcVRj/feecO4876dyxSSuF0octrbSKxYV16U78A0ZQkO6E4qJWaCkKvTMSXxQxUqm7QhFFyB+g4MatLurKpElsQmmNxaSx00nv85zzubgzk0mbeaUg+MHdnHvud7/H7/c9CEMJExijC9F2vvpvhYbx/tSZmucmMcHzhtPaaKABIF29+WB6etr0u6r6hh3Ep86865F2r0dKVnTjPmfnfX1iIQTliFDce+wlAH/4vi/q9bod0YBM0qRIjqQJpdSOklsASAwMQBjGsGyh02Sg/oEXPM/DeuN+mi+57J87zcVigZgBol64I/7w0td0e/kuyuUd/MQGtNNBRDRWclEoFAbiRghBw4JQjYJYbQyYGcwM6hGCXuc9jd2SGcyUMYQpiXPUrXzQ0y3WGAKYZmaOd+nsY4Dv+wIAZwWELEC8U+l0uxzPC5UCxNPTr5tWUeJqtSp71QFqX5g49GJ5dSUiJxezkLKi2F6XSlUmdnpMQhLA/UoIr95bozTVUEQnQ2MXpIAY2+HZpYfLwY+XL8ftf3UMaPP0rXfOvyplfkprvYvZEsDETEQEDwClqR7Kc0cpUGZmA2ALZN47jtNMtL743ZVPv2n/s5OXqu87+b+j+XzR3W90uimf1tqRAMacsY8EQUDAggFmkJBIkihKpNg3ffmTFTCTQkZqxh2McQ4VoxN75MhRSCmpo2hUaLcBxoJjipHnHJjAN+ZugC0Xyo6cALDi12rUoaGTixmAIRJCSsmO43QMGFUYDMUKs84czTpzOKgP4IXkuXZ9YJLS9KgDWZ1vc327BhAIEUWYUTeQcoo5uYCDtB+CBQCmjJ6968ATi4VFjnM4qA8AAPaZvRjjEizZx9ijhpsraOQIAIwT6fM4pA+gxKXW2TZLsda6ZciQGGhlTkiBMpdhYMA9Rio1yHOtNW4uLEBrDcu8UYP6wEPKLLPPHD4MKgrADt2Mtp7htNYwxsAtFrIw9AJnK0RRFMFa7qTjEe9ZSMmPGZAW8uSEoeAN6HNLJ1lmlNwiJj84A7dYAPXAhWUGAbj42Ve4/eddiOwOdxUoBkBsjNwwILtE7hoC41JMQtD8/Dx393SjDZSS+OW3WawHERyltnQ+ihPs2T2evWdgcXER3II9M7MxhoiII7L3AaBeq2XErFar4tq1ekRE56y1a3Ec2yAIOAgChGHYCaE2Bg/WA/zTaG75NNcDGGM6GQrDEEEQIAgCjqLIMrBOEBe+nfr4L9/3BYj4sW74xtvvTXheZbzZTJDPAySkl4ThT5WKV/5i8jxLqQZxgd+fnKJbd5ZRdN3X2JolYwzJYpGDe83m91cvLXfDuDuW3OpQqwBW24dnz35eXEGkpRT44edfEYQJHCU3MSWMY+zZPY5XXj6xeR5w1eyVj+q3Hp05uifkTcms1+sWzOTXajQzc5yOHfudV+PYRcDUnscfBiF3j3xEhDTVm5jRIis4Zbc15AgAtlarMRHZIReTbC948/SFp3KCFpXjVJ7etbOD9I1PucV9Ca2zHrNybw1pqiGVfPbql5NzT7QXtHc8YwyWbt3pPY1uDEnsKDV0B1f9Nhy01qvcnqMniSDKXnkopUmSAACaFbnUSe3/eDntTMsjyzCe/wtzFmEt2q5v3wAAAABJRU5ErkJggg=="
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

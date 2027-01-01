@@ -1,0 +1,617 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "DragDrop",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "DragDrop",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 152,
+            "height": 32
+          },
+          "Caption": "Drag and drop",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 80,
+            "height": 32
+          },
+          "Caption": "<a id=\"Lists\">#Lists</a>   <a id=\"Text\">#Text</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "DragDrop",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Drop files from Explorer or text from another program (OLE drag and drop), and drag tasks between two lists of the same window.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "DragDrop",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Example"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Turn AllowDrop off"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "FilesLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 10,
+                        "width": 440,
+                        "height": 20
+                      },
+                      "Caption": "Drop files or folders here",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TextLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 472,
+                        "y": 10,
+                        "width": 246,
+                        "height": 20
+                      },
+                      "Caption": "Drop text here",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      },
+                      "Anchors": [
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TListView",
+                    "name": "Files",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 32,
+                        "width": 440,
+                        "height": 146
+                      },
+                      "Columns": [
+                        {
+                          "text": "Name",
+                          "width": 160
+                        },
+                        {
+                          "text": "Folder",
+                          "width": 258
+                        }
+                      ],
+                      "AllowDrop": true,
+                      "DropMode": "Whole",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ]
+                    },
+                    "events": {
+                      "OnDragEnter": "FilesDragEnter",
+                      "OnDragLeave": "DragLeave",
+                      "OnDragDrop": "FilesDrop"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Text",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 472,
+                        "y": 32,
+                        "width": 246,
+                        "height": 146
+                      },
+                      "Multiline": true,
+                      "VerticalScroll": true,
+                      "AllowDrop": true,
+                      "Anchors": [
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ]
+                    },
+                    "events": {
+                      "OnDragEnter": "TextDragEnter",
+                      "OnDragLeave": "DragLeave",
+                      "OnDragDrop": "TextDrop"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Elevated",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 184,
+                        "width": 706,
+                        "height": 20
+                      },
+                      "Caption": "Windows blocks drops from other programs while the Gallery runs as administrator.",
+                      "EllipsisPosition": "End",
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "OpenLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 216,
+                        "width": 440,
+                        "height": 20
+                      },
+                      "Caption": "Open tasks: drag one to Done",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "DoneLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 472,
+                        "y": 216,
+                        "width": 246,
+                        "height": 20
+                      },
+                      "Caption": "Done",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      },
+                      "Anchors": [
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TListBox",
+                    "name": "OpenTasks",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 238,
+                        "width": 440,
+                        "height": 94
+                      },
+                      "Items": [
+                        "Proofread chapter 4",
+                        "Choose the cover photo",
+                        "Send the index to the printer",
+                        "Book the launch room"
+                      ],
+                      "DragMode": "Automatic",
+                      "AllowDrop": true,
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ]
+                    },
+                    "events": {
+                      "OnStartDrag": "TaskDragStart",
+                      "OnEndDrag": "TaskDragEnd",
+                      "OnDragEnter": "TaskDragEnter",
+                      "OnDragLeave": "DragLeave",
+                      "OnDragDrop": "TaskDrop"
+                    }
+                  },
+                  {
+                    "class": "TListBox",
+                    "name": "DoneTasks",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 472,
+                        "y": 238,
+                        "width": 246,
+                        "height": 94
+                      },
+                      "Items": [
+                        "Draw the harbour map"
+                      ],
+                      "DragMode": "Automatic",
+                      "AllowDrop": true,
+                      "Anchors": [
+                        "Right",
+                        "Bottom"
+                      ]
+                    },
+                    "events": {
+                      "OnStartDrag": "TaskDragStart",
+                      "OnEndDrag": "TaskDragEnd",
+                      "OnDragEnter": "TaskDragEnter",
+                      "OnDragLeave": "DragLeave",
+                      "OnDragDrop": "TaskDrop"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "StateLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 346,
+                        "width": 440,
+                        "height": 20
+                      },
+                      "Caption": "Current drag",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "OfferedLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 370,
+                        "width": 100,
+                        "height": 20
+                      },
+                      "Caption": "Offered",
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Offered",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 120,
+                        "y": 370,
+                        "width": 602,
+                        "height": 20
+                      },
+                      "Caption": "Nothing",
+                      "EllipsisPosition": "End",
+                      "ShowAccelChar": false,
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "AnswerLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 394,
+                        "width": 100,
+                        "height": 20
+                      },
+                      "Caption": "Answer",
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Answer",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 120,
+                        "y": 394,
+                        "width": 602,
+                        "height": 20
+                      },
+                      "Caption": "No control under the pointer",
+                      "EllipsisPosition": "End",
+                      "ShowAccelChar": false,
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ResultLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 418,
+                        "width": 100,
+                        "height": 20
+                      },
+                      "Caption": "Last result",
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Result",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 120,
+                        "y": 418,
+                        "width": 602,
+                        "height": 20
+                      },
+                      "Caption": "None yet",
+                      "EllipsisPosition": "End",
+                      "ShowAccelChar": false,
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

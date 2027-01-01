@@ -1,0 +1,393 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Keyboard",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Keyboard",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 152,
+            "height": 32
+          },
+          "Caption": "Touch keyboard",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 81,
+            "height": 32
+          },
+          "Caption": "<a id=\"Input\">#Input</a>   <a id=\"Text\">#Text</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Keyboard",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "The keys type into the focused field and never take the focus themselves. Click a field, then type with the keys.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Keyboard",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Keyboard layouts"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 36,
+                        "width": 170,
+                        "height": 24
+                      },
+                      "Caption": "Numeric keypad"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FocusTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 84,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Typing into",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FocusField",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 108,
+                        "width": 166,
+                        "height": 20
+                      },
+                      "Caption": "Proof label"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Entry",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 458,
+                        "height": 64
+                      },
+                      "ShowCaption": false,
+                      "Align": "Top"
+                    },
+                    "components": [
+                      {
+                        "class": "TLabel",
+                        "name": "InputLabel",
+                        "parent": "Views.Example.Demo.Entry",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 290,
+                            "height": 18
+                          },
+                          "Caption": "Proof label",
+                          "Anchors": [
+                            "Left",
+                            "Top",
+                            "Right"
+                          ]
+                        }
+                      },
+                      {
+                        "class": "TTextEdit",
+                        "name": "Input",
+                        "parent": "Views.Example.Demo.Entry",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 20,
+                            "width": 290,
+                            "height": 28
+                          },
+                          "Caption": "Proof 12",
+                          "Anchors": [
+                            "Left",
+                            "Top",
+                            "Right"
+                          ]
+                        },
+                        "events": {
+                          "OnEnter": "FieldEntered",
+                          "OnEditChange": "InputEdited"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "CopiesLabel",
+                        "parent": "Views.Example.Demo.Entry",
+                        "properties": {
+                          "Geometry": {
+                            "x": 306,
+                            "y": 0,
+                            "width": 152,
+                            "height": 18
+                          },
+                          "Caption": "Copies",
+                          "Anchors": [
+                            "Top",
+                            "Right"
+                          ]
+                        }
+                      },
+                      {
+                        "class": "TNumericUpDown",
+                        "name": "Copies",
+                        "parent": "Views.Example.Demo.Entry",
+                        "properties": {
+                          "Geometry": {
+                            "x": 306,
+                            "y": 20,
+                            "width": 152,
+                            "height": 28
+                          },
+                          "Minimum": 1,
+                          "Maximum": 999,
+                          "Value": 250,
+                          "Anchors": [
+                            "Top",
+                            "Right"
+                          ]
+                        },
+                        "events": {
+                          "OnEnter": "FieldEntered",
+                          "OnValueChanged": "CopiesChanged"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TTouchKeyboard",
+                    "name": "Keys",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Align": "Client"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

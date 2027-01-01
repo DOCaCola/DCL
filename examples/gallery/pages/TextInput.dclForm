@@ -1,0 +1,737 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "TextInput",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "TextInput",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 102,
+            "height": 32
+          },
+          "Caption": "Text input",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 147,
+            "height": 32
+          },
+          "Caption": "<a id=\"Text\">#Text</a>   <a id=\"Input\">#Input</a>   <a id=\"Numbers\">#Numbers</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "TextInput",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Edit a project record with plain, formatted, numeric and multiline fields.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "TextInput",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Project details"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Read-only fields"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "WrapNotes",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Wrap long lines",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "WrapNotesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "NotesScrollBar",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 98,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Horizontal scroll bar",
+                      "Enabled": false
+                    },
+                    "events": {
+                      "OnClick": "NotesScrollBarClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "GroupDigits",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 126,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Group digits",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "GroupDigitsClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "TitleLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 140,
+                        "height": 18
+                      },
+                      "Caption": "Project name"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "ProjectName",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 28,
+                        "width": 140,
+                        "height": 26
+                      },
+                      "Caption": "Autumn field guide",
+                      "MaxLength": 40
+                    },
+                    "events": {
+                      "OnEditChange": "NameEdit"
+                    }
+                  },
+                  {
+                    "class": "TLabeledEdit",
+                    "name": "OwnerName",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 168,
+                        "y": 8,
+                        "width": 146,
+                        "height": 46
+                      },
+                      "LabelCaption": "Owner",
+                      "Caption": "Mara Lindqvist"
+                    },
+                    "events": {
+                      "OnChange": "FieldEdited"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CodeLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 58,
+                        "width": 92,
+                        "height": 18
+                      },
+                      "Caption": "Reference code"
+                    }
+                  },
+                  {
+                    "class": "TMaskEdit",
+                    "name": "Code",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 78,
+                        "width": 92,
+                        "height": 26
+                      },
+                      "EditMask": "0000",
+                      "Caption": "2026"
+                    },
+                    "events": {
+                      "OnChange": "FieldEdited"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CopiesLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 120,
+                        "y": 58,
+                        "width": 92,
+                        "height": 18
+                      },
+                      "Caption": "Copies"
+                    }
+                  },
+                  {
+                    "class": "TNumericUpDown",
+                    "name": "Copies",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 120,
+                        "y": 78,
+                        "width": 92,
+                        "height": 26
+                      },
+                      "Minimum": 0,
+                      "Maximum": 1000000,
+                      "Value": 12500,
+                      "Increment": 500,
+                      "ThousandsSeparator": true
+                    },
+                    "events": {
+                      "OnValueChanged": "QuantityChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "RateLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 224,
+                        "y": 58,
+                        "width": 92,
+                        "height": 18
+                      },
+                      "Caption": "Rate per copy"
+                    }
+                  },
+                  {
+                    "class": "TNumberBox",
+                    "name": "Rate",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 224,
+                        "y": 78,
+                        "width": 92,
+                        "height": 26
+                      },
+                      "Value": 12
+                    },
+                    "events": {
+                      "OnChangeValue": "RateChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ShortcutLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 328,
+                        "y": 58,
+                        "width": 146,
+                        "height": 18
+                      },
+                      "Caption": "Shortcut"
+                    }
+                  },
+                  {
+                    "class": "THotKey",
+                    "name": "Shortcut",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 328,
+                        "y": 78,
+                        "width": 146,
+                        "height": 26
+                      },
+                      "HotKey": "Ctrl+Shift+P"
+                    },
+                    "events": {
+                      "OnChange": "ShortcutChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ApproverLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 108,
+                        "width": 140,
+                        "height": 18
+                      },
+                      "Caption": "Approved by"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Approver",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 128,
+                        "width": 140,
+                        "height": 26
+                      },
+                      "Caption": "Jonas Berg",
+                      "Enabled": false
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ServerLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 168,
+                        "y": 108,
+                        "width": 146,
+                        "height": 18
+                      },
+                      "Caption": "Proof server"
+                    }
+                  },
+                  {
+                    "class": "TIPAddress",
+                    "name": "Server",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 168,
+                        "y": 128,
+                        "width": 146,
+                        "height": 26
+                      },
+                      "Address": "192.0.2.24"
+                    },
+                    "events": {
+                      "OnChange": "AddressChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "PasswordLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 326,
+                        "y": 108,
+                        "width": 148,
+                        "height": 18
+                      },
+                      "Caption": "Server password"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "ServerPassword",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 326,
+                        "y": 128,
+                        "width": 148,
+                        "height": 26
+                      },
+                      "Caption": "harbour-proof-26",
+                      "PasswordChar": "●"
+                    },
+                    "events": {
+                      "OnEditChange": "PasswordEdited"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "OrderLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 326,
+                        "y": 8,
+                        "width": 148,
+                        "height": 18
+                      },
+                      "Caption": "Order number"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Order",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 326,
+                        "y": 28,
+                        "width": 148,
+                        "height": 26
+                      },
+                      "Caption": "PR-2026-0418",
+                      "ReadOnly": true
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "RecipientLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 158,
+                        "width": 298,
+                        "height": 18
+                      },
+                      "Caption": "Send notes to"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TButtonedEdit",
+                    "name": "Recipient",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 178,
+                        "width": 298,
+                        "height": 26
+                      },
+                      "TextHint": "e-mail address",
+                      "CharCase": "LowerCase",
+                      "MaxLength": 60,
+                      "LeftButtonVisible": true,
+                      "LeftButtonCaption": "To",
+                      "LeftButtonDropDownMenu": {
+                        "$ref": "Views.Example.Demo.Contacts"
+                      },
+                      "RightButtonVisible": true,
+                      "RightButtonCaption": "×",
+                      "RightButtonEnabled": false
+                    },
+                    "events": {
+                      "OnChange": "RecipientChanged",
+                      "OnRightButtonClick": "ClearRecipientClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FindLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 326,
+                        "y": 158,
+                        "width": 148,
+                        "height": 18
+                      },
+                      "Caption": "Find in notes"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TSearchBox",
+                    "name": "Find",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 326,
+                        "y": 178,
+                        "width": 148,
+                        "height": 26
+                      },
+                      "TextHint": "Word or phrase"
+                    },
+                    "events": {
+                      "OnInvokeSearch": "SearchInvoked"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Notes",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 210,
+                        "width": 706,
+                        "height": 232
+                      },
+                      "Multiline": true,
+                      "VerticalScroll": true,
+                      "Caption": "Shoot the cover in the beech forest before the leaves turn.\r\nRoute for the cover shoot: north gate car park, the beech path past the old sawmill, the ridge above the lake, and back along the stream to the visitor centre.\r\nConfirm paper stock with the printer by Friday.\r\nSend the index proofs to the copy desk.",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ]
+                    },
+                    "events": {
+                      "OnEditChange": "NotesEdited"
+                    }
+                  },
+                  {
+                    "class": "TContextMenu",
+                    "name": "Contacts",
+                    "properties": {},
+                    "components": [
+                      {
+                        "class": "TMenuItem",
+                        "name": "Owner",
+                        "properties": {
+                          "Caption": "Mara Lindqvist",
+                          "Hint": "mara.lindqvist@harbour-notes.example"
+                        },
+                        "events": {
+                          "OnClick": "ContactClick"
+                        }
+                      },
+                      {
+                        "class": "TMenuItem",
+                        "name": "Approver",
+                        "properties": {
+                          "Caption": "Jonas Berg",
+                          "Hint": "jonas.berg@harbour-notes.example"
+                        },
+                        "events": {
+                          "OnClick": "ContactClick"
+                        }
+                      },
+                      {
+                        "class": "TMenuItem",
+                        "name": "PrintShop",
+                        "properties": {
+                          "Caption": "Fjord print shop",
+                          "Hint": "proofs@fjord-print.example"
+                        },
+                        "events": {
+                          "OnClick": "ContactClick"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

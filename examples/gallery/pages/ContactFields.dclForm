@@ -1,0 +1,42 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "ContactFields",
+    "properties": {
+      "Geometry": {
+        "width": 360,
+        "height": 70
+      }
+    },
+    "components": [
+      {
+        "class": "TLabel",
+        "name": "FieldLabel",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 360,
+            "height": 22
+          },
+          "Caption": "Contact"
+        },
+        "parent": "ContactFields"
+      },
+      {
+        "class": "TTextEdit",
+        "name": "ContactName",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 24,
+            "width": 318,
+            "height": 27
+          }
+        },
+        "parent": "ContactFields"
+      }
+    ]
+  }
+}

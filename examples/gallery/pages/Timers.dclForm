@@ -1,0 +1,588 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Timers",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Timers",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 148,
+            "height": 32
+          },
+          "Caption": "Timers and idle",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 53,
+            "height": 32
+          },
+          "Caption": "<a id=\"System\">#System</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Timers",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "A timer ticks at a fixed interval, an idle timer fires once the input has been quiet for its interval.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Timers",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Timer counters"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Half-second interval"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "Clock",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 300,
+                        "height": 40
+                      },
+                      "Caption": "00:00:00",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 20,
+                        "weight": 300
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ClockNote",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 50,
+                        "width": 468,
+                        "height": 18
+                      },
+                      "Caption": "Updated by the timer on every tick.",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TShape",
+                    "name": "TimerMark",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 84,
+                        "width": 4,
+                        "height": 62
+                      },
+                      "Shape": "Rectangle",
+                      "Brush": {
+                        "color": "#2A9D8F"
+                      },
+                      "Pen": {
+                        "color": "#2A9D8F"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TimerTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 28,
+                        "y": 82,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": "TTimer",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Ticks",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 28,
+                        "y": 102,
+                        "width": 200,
+                        "height": 28
+                      },
+                      "Caption": "0 ticks",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 14,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TimerNote",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 28,
+                        "y": 130,
+                        "width": 210,
+                        "height": 18
+                      },
+                      "Caption": "Every 1000 ms",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TShape",
+                    "name": "IdleMark",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 252,
+                        "y": 84,
+                        "width": 4,
+                        "height": 62
+                      },
+                      "Shape": "Rectangle",
+                      "Brush": {
+                        "color": "#E9A23B"
+                      },
+                      "Pen": {
+                        "color": "#E9A23B"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "IdleTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 264,
+                        "y": 82,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": "TIdleTimer",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Idles",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 264,
+                        "y": 102,
+                        "width": 200,
+                        "height": 28
+                      },
+                      "Caption": "0 idle periods",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 14,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "IdleNote",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 264,
+                        "y": 130,
+                        "width": 220,
+                        "height": 18
+                      },
+                      "Caption": "After 1000 ms without input",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Run",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 166,
+                        "width": 120,
+                        "height": 28
+                      },
+                      "Caption": "Pause"
+                    },
+                    "events": {
+                      "OnClick": "PauseResumeClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Hint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 148,
+                        "y": 171,
+                        "width": 574,
+                        "height": 36
+                      },
+                      "Caption": "Moving the mouse over the Gallery or typing restarts the idle interval, so the idle count waits while the timer keeps counting.",
+                      "TextColor": "GrayText",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ],
+                      "WordWrap": true,
+                      "AutoSize": true
+                    }
+                  },
+                  {
+                    "class": "TShape",
+                    "name": "IndexMark",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 220,
+                        "width": 4,
+                        "height": 52
+                      },
+                      "Shape": "Rectangle",
+                      "Brush": {
+                        "color": "#E76F51"
+                      },
+                      "Pen": {
+                        "color": "#E76F51"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "IndexTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 28,
+                        "y": 218,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": "TIdleTimer.FireOnIdle",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Index",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 28,
+                        "y": 244,
+                        "width": 140,
+                        "height": 28
+                      },
+                      "Caption": "Index the archive"
+                    },
+                    "events": {
+                      "OnClick": "IndexClick"
+                    }
+                  },
+                  {
+                    "class": "TProgressBar",
+                    "name": "IndexProgress",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 222,
+                        "width": 542,
+                        "height": 14
+                      },
+                      "Max": 1200,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "IndexState",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 244,
+                        "width": 542,
+                        "height": 36
+                      },
+                      "Caption": "1,200 archive pages wait to be indexed.",
+                      "TextColor": "GrayText",
+                      "WordWrap": true,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TTimer",
+                    "name": "Ticker",
+                    "properties": {
+                      "Enabled": false,
+                      "Interval": 1000
+                    }
+                  },
+                  {
+                    "class": "TIdleTimer",
+                    "name": "Idle",
+                    "properties": {
+                      "Enabled": false,
+                      "AutoEnabled": true,
+                      "Interval": 1000
+                    }
+                  },
+                  {
+                    "class": "TIdleTimer",
+                    "name": "Indexer",
+                    "properties": {
+                      "AutoEnabled": true,
+                      "Interval": 0
+                    },
+                    "events": {
+                      "OnTimer": "IndexArchiveChunk"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+    "version": 10,
+    "modules": {"Shared": "../Shared.dclForm"},
+    "root": {
+        "class": "TFrame",
+        "name": "Section",
+        "components": [
+            {"class": "TTreeView", "name": "Items", "parent": "Section", "properties": {"Images": {"$ref": "Icons", "module": "Shared"}}}
+        ]
+    }
+}

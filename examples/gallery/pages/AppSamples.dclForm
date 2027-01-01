@@ -1,0 +1,286 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "AppSamples",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "AppSamples",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 216,
+            "height": 32
+          },
+          "Caption": "App samples",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 150,
+            "height": 32
+          },
+          "Caption": "<a id=\"Dialogs\">#Dialogs</a>   <a id=\"Data\">#Data</a>   <a id=\"Layout\">#Layout</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "AppSamples",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Five small applications built with the library. Each button opens one in its own window.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "AppSamples",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Samples"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TButton",
+                    "name": "StudioEditor",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 12,
+                        "y": 12,
+                        "width": 560,
+                        "height": 54
+                      },
+                      "Caption": "Text editor",
+                      "Style": "CommandLink",
+                      "CommandLinkHint": "Open, edit and save text, with find and replace and a choice of font."
+                    },
+                    "events": {
+                      "OnClick": "SampleClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "PressDashboard",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 12,
+                        "y": 72,
+                        "width": 560,
+                        "height": 54
+                      },
+                      "Caption": "Live dashboard",
+                      "Style": "CommandLink",
+                      "CommandLinkHint": "Follow the load of two simulated presses in live graphs and a report."
+                    },
+                    "events": {
+                      "OnClick": "SampleClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "StudioSettings",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 12,
+                        "y": 132,
+                        "width": 560,
+                        "height": 54
+                      },
+                      "Caption": "Settings dialog",
+                      "Style": "CommandLink",
+                      "CommandLinkHint": "Change the operator name, totals and alerts that the dashboard uses."
+                    },
+                    "events": {
+                      "OnClick": "SampleClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "FileExplorer",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 12,
+                        "y": 192,
+                        "width": 560,
+                        "height": 54
+                      },
+                      "Caption": "File browser",
+                      "Style": "CommandLink",
+                      "CommandLinkHint": "Browse the folders on this computer beside a list of their files."
+                    },
+                    "events": {
+                      "OnClick": "SampleClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "DockWorkspace",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 12,
+                        "y": 252,
+                        "width": 560,
+                        "height": 54
+                      },
+                      "Caption": "Docking layout",
+                      "Style": "CommandLink",
+                      "CommandLinkHint": "Rearrange, tab, pin and float tool panes, then save the arrangement."
+                    },
+                    "events": {
+                      "OnClick": "SampleClick"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

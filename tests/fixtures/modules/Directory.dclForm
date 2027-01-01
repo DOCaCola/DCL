@@ -1,0 +1,12 @@
+{
+    "version": 10,
+    "modules": {"Shared": "Shared.dclForm"},
+    "root": {
+        "class": "TForm",
+        "name": "Directory",
+        "components": [
+            {"class": "TTreeView", "name": "People", "parent": "Directory", "properties": {"Images": {"$ref": "Icons", "module": "Shared"}}},
+            {"class": "TFrame", "name": "Details", "parent": "Directory", "frame": "frames/Section.dclForm"}
+        ]
+    }
+}

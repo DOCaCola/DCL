@@ -1,0 +1,66 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "ListOracle",
+    "properties": {
+      "Geometry": {
+        "clientWidth": 600,
+        "clientHeight": 400
+      },
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TListView",
+        "name": "List",
+        "parent": "ListOracle",
+        "properties": {
+          "Align": "Client",
+          "Columns": [
+            {
+              "text": "Name",
+              "width": 100
+            },
+            {
+              "text": "Details"
+            }
+          ],
+          "FocusedKey": "b",
+          "Groups": [
+            {
+              "key": "one",
+              "text": "Group"
+            }
+          ],
+          "IconSpacingHeight": 90,
+          "IconSpacingWidth": 80,
+          "Items": [
+            {
+              "key": "a",
+              "text": "Alpha",
+              "groupKey": "one",
+              "subItems": [
+                "First"
+              ]
+            },
+            {
+              "key": "b",
+              "text": "Beta",
+              "groupKey": "one",
+              "subItems": [
+                "Second"
+              ]
+            }
+          ],
+          "SelectedKey": "a"
+        },
+        "events": {
+          "OnActivate": "Activated",
+          "OnBackgroundClick": "Background",
+          "OnSelectionChange": "Changed"
+        }
+      }
+    ]
+  }
+}

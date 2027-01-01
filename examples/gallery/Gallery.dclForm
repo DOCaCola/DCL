@@ -1,0 +1,192 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Gallery",
+    "properties": {
+      "Caption": "DCL Gallery",
+      "Geometry": {
+        "clientWidth": 1170,
+        "clientHeight": 740
+      },
+      "Placement": "DefaultPosition",
+      "MinWidth": 1060,
+      "MinHeight": 680,
+      "ActiveControl": {
+        "$ref": "Navigation"
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "TopBar",
+        "parent": "Gallery",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 1170,
+            "height": 30
+          },
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TActionMainMenuBar",
+        "name": "MenuBar",
+        "parent": "TopBar",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 150,
+            "height": 30
+          },
+          "Align": "Left",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TToolBar",
+        "name": "Toolbar",
+        "parent": "TopBar",
+        "properties": {
+          "Geometry": {
+            "x": 150,
+            "y": 0,
+            "width": 1020,
+            "height": 30
+          },
+          "Align": "Client",
+          "DrawingStyle": "Flat",
+          "ShowCaptions": true
+        }
+      },
+      {
+        "class": "TStatusBar",
+        "name": "Status",
+        "parent": "Gallery",
+        "properties": {
+          "Align": "Bottom",
+          "Panels": [
+            {
+              "text": "Ready"
+            }
+          ]
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "Workspace",
+        "parent": "Gallery",
+        "properties": {
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "Align": "Client",
+          "DockSite": true,
+          "UseDockManager": true
+        }
+      },
+      {
+        "class": "TNotebook",
+        "name": "Pages",
+        "parent": "Workspace",
+        "properties": {
+          "Align": "Client",
+          "TabStop": false
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "NavigationPane",
+        "parent": "Workspace",
+        "properties": {
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "Caption": "Navigation",
+          "DragKind": "Dock",
+          "LRDockWidth": 220,
+          "TBDockHeight": 180,
+          "MinWidth": 200,
+          "Padding": {
+            "left": 4,
+            "right": 4,
+            "top": 4,
+            "bottom": 4
+          }
+        }
+      },
+      {
+        "class": "TSearchBox",
+        "name": "Search",
+        "parent": "NavigationPane",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 180,
+            "height": 28
+          },
+          "Align": "Top",
+          "LayoutOrder": 0,
+          "ClearButton": true,
+          "TextHint": "Search pages or #tags"
+        }
+      },
+      {
+        "class": "TTreeView",
+        "name": "Navigation",
+        "parent": "NavigationPane",
+        "properties": {
+          "Align": "Client",
+          "ReadOnly": true,
+          "ShowLines": false,
+          "BorderStyle": "None"
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "LogPane",
+        "parent": "Workspace",
+        "properties": {
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "Caption": "Event log",
+          "DragKind": "Dock",
+          "LRDockWidth": 300,
+          "TBDockHeight": 124
+        }
+      },
+      {
+        "class": "TListView",
+        "name": "Events",
+        "parent": "LogPane",
+        "properties": {
+          "Align": "Client",
+          "Style": "Report",
+          "BorderStyle": "None",
+          "Columns": [
+            {
+              "text": "Time",
+              "width": 90
+            },
+            {
+              "text": "Source",
+              "width": 145
+            },
+            {
+              "text": "Event",
+              "width": 185
+            },
+            {
+              "text": "Details"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

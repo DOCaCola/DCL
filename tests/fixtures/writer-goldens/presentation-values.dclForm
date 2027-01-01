@@ -1,0 +1,22 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Presentation",
+    "components": [
+      {
+        "class": "TStyleData",
+        "name": "Style",
+        "properties": {
+          "Ink": "#204080",
+          "Typeface": {
+            "family": "Segoe UI",
+            "pointSize": 9,
+            "italic": true,
+            "strikeOut": true
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,691 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Pickers",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Pickers",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 164,
+            "height": 32
+          },
+          "Caption": "Color and choice pickers",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 136,
+            "height": 32
+          },
+          "Caption": "<a id=\"Choice\">#Choice</a>   <a id=\"Lists\">#Lists</a>   <a id=\"Data\">#Data</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Pickers",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "A color box, a color list and a color grid pick paint colors, and three popup pickers choose the finish, the extra work and the notes.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Pickers",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Paint order"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "System wall colors"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "CustomColors",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 68,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Offer custom colors",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "CustomColorsClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ExtendedColors",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 94,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Extended wall colors",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "ExtendedColorsClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "StandardTrim",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 120,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Standard woodwork colors"
+                    },
+                    "events": {
+                      "OnClick": "StandardTrimClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "OneRow",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 146,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Frieze palette in one row"
+                    },
+                    "events": {
+                      "OnClick": "OneRowClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "FinishCodes",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 172,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show finish codes"
+                    },
+                    "events": {
+                      "OnClick": "FinishCodesClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OrderTitle",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 420,
+                        "height": 20
+                      },
+                      "Caption": "Paint order",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "WallLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 40,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "Wall"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TColorBox",
+                    "name": "Wall",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 62,
+                        "width": 328
+                      },
+                      "SystemColors": false,
+                      "ShowCustomColor": true,
+                      "Selected": "#C0DCC0",
+                      "DropDownCount": 12
+                    },
+                    "events": {
+                      "OnChange": "WallChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "WallResult",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 92,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "",
+                      "EllipsisPosition": "End"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TrimLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 124,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "Woodwork"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TColorListBox",
+                    "name": "Trim",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 146,
+                        "width": 328,
+                        "height": 148
+                      },
+                      "StandardColors": false,
+                      "ExtendedColors": false,
+                      "SystemColors": false,
+                      "CustomColors": [
+                        "Chalk=#F4F1EA",
+                        "Linen=#E9DFCC",
+                        "Sage=#A3B18A",
+                        "Harbor blue=#3E6A8A",
+                        "Terracotta=#C8693F",
+                        "Mustard=#D8A33A",
+                        "Plum=#6D3B5E",
+                        "Charcoal=#3A3D40"
+                      ],
+                      "Selected": "#3E6A8A"
+                    },
+                    "events": {
+                      "OnChange": "TrimChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TrimResult",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 298,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "",
+                      "EllipsisPosition": "End"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "NotesLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 330,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "Notes for the painter"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TPopupMemoEdit",
+                    "name": "Notes",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 352,
+                        "width": 328,
+                        "height": 26
+                      },
+                      "Text": "Dots at eye height.\r\nRadiator stays white."
+                    },
+                    "events": {
+                      "OnChange": "NotesChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "NotesResult",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 382,
+                        "width": 328,
+                        "height": 36
+                      },
+                      "Caption": "",
+                      "WordWrap": true
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "StencilLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 40,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "Stencil frieze"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TColorGrid",
+                    "name": "Stencil",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 62,
+                        "width": 328,
+                        "height": 64
+                      },
+                      "GridOrdering": "Grid8X2",
+                      "ForegroundIndex": 9,
+                      "BackgroundIndex": 15
+                    },
+                    "events": {
+                      "OnChange": "StencilChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "StencilHint",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 130,
+                        "width": 328,
+                        "height": 18
+                      },
+                      "Caption": "Left button or F: dots. Right button or B: ground.",
+                      "TextColor": "GrayText"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "StencilResult",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 152,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "",
+                      "EllipsisPosition": "End"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FinishLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 184,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "Finish"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLookupComboBox",
+                    "name": "Finish",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 206,
+                        "width": 328,
+                        "height": 26
+                      },
+                      "KeyValue": "EGG",
+                      "DropDownWidth": 328
+                    },
+                    "events": {
+                      "OnChange": "FinishChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FinishResult",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 236,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "",
+                      "EllipsisPosition": "End"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ExtrasLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 268,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "Paint also"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TCheckComboBox",
+                    "name": "Extras",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 290,
+                        "width": 328,
+                        "height": 26
+                      },
+                      "Items": [
+                        "Door and frame",
+                        "Window frame",
+                        "Skirting boards",
+                        "Cornice",
+                        "Second coat",
+                        "Ceiling (booked separately)"
+                      ],
+                      "CheckedIndices": [
+                        0,
+                        1,
+                        2,
+                        4
+                      ],
+                      "DisabledIndices": [
+                        5
+                      ]
+                    },
+                    "events": {
+                      "OnChange": "ExtrasChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ExtrasResult",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 320,
+                        "width": 328,
+                        "height": 36
+                      },
+                      "Caption": "",
+                      "WordWrap": true
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Estimate",
+                    "properties": {
+                      "Geometry": {
+                        "x": 376,
+                        "y": 366,
+                        "width": 328,
+                        "height": 20
+                      },
+                      "Caption": "",
+                      "EllipsisPosition": "End"
+                    },
+                    "parent": "Views.Example.Demo"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

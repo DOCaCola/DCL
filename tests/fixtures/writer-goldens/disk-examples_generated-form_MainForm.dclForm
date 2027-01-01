@@ -1,0 +1,458 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "GeneratedForm",
+    "properties": {
+      "ActionList": {
+        "$ref": "ApplicationActions"
+      },
+      "Caption": "DCL generated example",
+      "Geometry": {
+        "clientWidth": 440,
+        "clientHeight": 540
+      },
+      "MainMenu": {
+        "$ref": "MainMenu"
+      }
+    },
+    "components": [
+      {
+        "class": "TButton",
+        "name": "ApplyButton",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Caption": "Apply",
+          "Geometry": {
+            "x": 40,
+            "y": 55,
+            "width": 120,
+            "height": 34
+          }
+        },
+        "events": {
+          "OnClick": "OnApply"
+        }
+      },
+      {
+        "class": "TTextEdit",
+        "name": "InputText",
+        "parent": "GeneratedForm",
+        "properties": {
+          "AutoHideVerticalScroll": true,
+          "Caption": "Type here",
+          "ContextMenu": {
+            "$ref": "SharedPopup"
+          },
+          "Geometry": {
+            "x": 40,
+            "y": 120,
+            "width": 300,
+            "height": 26
+          }
+        },
+        "events": {
+          "OnAccept": "OnTextAccept",
+          "OnCancel": "OnTextCancel",
+          "OnEditChange": "OnTextChange"
+        }
+      },
+      {
+        "class": "TComboBox",
+        "name": "Choice",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Geometry": {
+            "x": 40,
+            "y": 170,
+            "width": 300
+          },
+          "Items": [
+            "First",
+            "Second",
+            ""
+          ],
+          "SelectedIndex": 1,
+          "Style": "DropDown"
+        },
+        "events": {
+          "OnEditChange": "OnComboEdit",
+          "OnSelectionChange": "OnComboSelection"
+        }
+      },
+      {
+        "class": "TListBox",
+        "name": "ListChoice",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Caption": "Independent list title",
+          "Geometry": {
+            "x": 40,
+            "y": 210,
+            "width": 300
+          },
+          "Items": [
+            "First",
+            "",
+            "Last",
+            "First"
+          ],
+          "SelectedIndices": [
+            2
+          ]
+        },
+        "events": {
+          "OnSelectionChange": "OnListSelection"
+        }
+      },
+      {
+        "class": "TActionList",
+        "name": "ApplicationActions",
+        "properties": {
+          "Images": {
+            "$ref": "ApplicationImages"
+          }
+        },
+        "components": [
+          {
+            "class": "TAction",
+            "name": "ApplyAction",
+            "properties": {
+              "Caption": "Apply",
+              "Hint": "Commit current choices",
+              "ImageIndex": 2,
+              "Shortcut": "Ctrl+Shift+A"
+            },
+            "events": {
+              "OnExecute": "OnActionExecute",
+              "OnUpdate": "OnActionUpdate"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TMainMenu",
+        "name": "MainMenu",
+        "events": {
+          "OnOpening": "OnMenuOpening"
+        },
+        "components": [
+          {
+            "class": "TMenuItem",
+            "name": "FileMenu",
+            "properties": {
+              "Caption": "&File",
+              "Kind": "Submenu"
+            },
+            "components": [
+              {
+                "class": "TMenuItem",
+                "name": "ApplyMenu",
+                "properties": {
+                  "Action": {
+                    "$ref": "ApplicationActions.ApplyAction"
+                  },
+                  "Caption": "Stored local Apply"
+                },
+                "events": {
+                  "OnClick": "OnBoundMenuClick"
+                }
+              },
+              {
+                "class": "TMenuItem",
+                "name": "MenuSeparator",
+                "properties": {
+                  "Kind": "Separator"
+                }
+              },
+              {
+                "class": "TMenuItem",
+                "name": "ToolsMenu",
+                "properties": {
+                  "Caption": "&Tools",
+                  "Kind": "Submenu"
+                },
+                "components": [
+                  {
+                    "class": "TMenuItem",
+                    "name": "LocalMenu",
+                    "properties": {
+                      "Caption": "Local command"
+                    },
+                    "events": {
+                      "OnClick": "OnLocalMenuClick"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TMenuItem",
+            "name": "EmptyMenu",
+            "properties": {
+              "Caption": "Empty",
+              "Kind": "Submenu",
+              "Visible": false
+            }
+          }
+        ]
+      },
+      {
+        "class": "TImageList",
+        "name": "ApplicationImages",
+        "properties": {
+          "Images": [
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            },
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAYagMeiWXwAAAPtpQ0NQRENMIGxpbmVhciBSR0IAAHicY2Bg/OPi7KPAJMDAkJtXUhTk7qQQERmlwP6KgYuBhwEMEpOLC3yD3UJAbJDaktTiEgYU8O0aAyOIvqwLkmcgDXCmpBYnA+kPQFyYXFAENJsxBcgWKy8pALFrgGyRIqCjgOwJIHY6hL0ExE6CsHeA1YQEOQPZZ4BsvnQI+w6InQRhvwGxoXaBgDjIrTmZeamJRQogb6dlVpSUFqWS6HoiQElqBTi8YGGnkJJYkgjkg8IZogIRfgix/MUMDBbfGBiYJyLEkqYwMGxvZWCQuIMQU1nIwMAPFNt2Jbm0qAxqJSPIOEJ8AABESjQPLdEAAAAAKnpUWHRDb21tZW50AAB4nHNx9lFIrUhMLlFIzEvOzMlJLKpUSKosSS0GAHAQCS938l1qAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            },
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "class": "TToolBar",
+        "name": "CommandsBar",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Geometry": {
+            "width": 440
+          },
+          "Images": {
+            "$ref": "ApplicationImages"
+          },
+          "ShowCaptions": true
+        },
+        "components": [
+          {
+            "class": "TToolBarButton",
+            "name": "LocalTool",
+            "properties": {
+              "Caption": "Local tool",
+              "DropDownMenu": {
+                "$ref": "SharedPopup"
+              },
+              "Hint": "Local toolbar hint",
+              "ImageIndex": 0,
+              "Style": "DropDown"
+            },
+            "events": {
+              "OnClick": "OnLocalToolbarClick"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "BoundTool",
+            "properties": {
+              "Action": {
+                "$ref": "ApplicationActions.ApplyAction"
+              },
+              "Caption": "Stored tool",
+              "Enabled": false,
+              "Hint": "Stored toolbar hint",
+              "ImageIndex": 1
+            },
+            "events": {
+              "OnClick": "OnBoundToolbarClick"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "ToolSeparator",
+            "properties": {
+              "Style": "Separator"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "CheckedTool",
+            "properties": {
+              "Caption": "Check",
+              "Checked": true,
+              "ImageIndex": 2,
+              "Style": "Check"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TButton",
+        "name": "BoundButton",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Action": {
+            "$ref": "ApplicationActions.ApplyAction"
+          },
+          "Caption": "Stored button",
+          "Enabled": false,
+          "Geometry": {
+            "x": 180,
+            "y": 55,
+            "width": 150,
+            "height": 34
+          },
+          "Hint": "Stored hint"
+        },
+        "events": {
+          "OnClick": "OnBoundButtonClick"
+        }
+      },
+      {
+        "class": "TContextMenu",
+        "name": "SharedPopup",
+        "events": {
+          "OnOpening": "OnPopupOpening"
+        },
+        "components": [
+          {
+            "class": "TMenuItem",
+            "name": "PopupLocal",
+            "properties": {
+              "Caption": "Local context"
+            },
+            "events": {
+              "OnClick": "OnPopupLocalClick"
+            }
+          },
+          {
+            "class": "TMenuItem",
+            "name": "PopupSeparator",
+            "properties": {
+              "Kind": "Separator"
+            }
+          },
+          {
+            "class": "TMenuItem",
+            "name": "PopupSubmenu",
+            "properties": {
+              "Caption": "More",
+              "Kind": "Submenu"
+            },
+            "components": [
+              {
+                "class": "TMenuItem",
+                "name": "PopupBound",
+                "properties": {
+                  "Action": {
+                    "$ref": "ApplicationActions.ApplyAction"
+                  },
+                  "Caption": "Dormant popup command"
+                },
+                "events": {
+                  "OnClick": "OnPopupBoundClick"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "TStatusBar",
+        "name": "ApplicationStatus",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Panels": [
+            {
+              "text": "Ready",
+              "width": 160
+            },
+            {
+              "text": "Information",
+              "width": 140,
+              "kind": "Information"
+            },
+            {
+              "text": "Warning",
+              "kind": "Warning"
+            }
+          ]
+        },
+        "events": {
+          "OnPanelDoubleClick": "OnStatusBarPanel"
+        }
+      },
+      {
+        "class": "TCheckBox",
+        "name": "Check",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Caption": "Check",
+          "Geometry": {
+            "x": 240,
+            "y": 330,
+            "width": 160,
+            "height": 26
+          },
+          "State": "Grayed"
+        }
+      },
+      {
+        "class": "TGroupBox",
+        "name": "Frame",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Caption": "Frame",
+          "Geometry": {
+            "x": 20,
+            "y": 330,
+            "width": 190,
+            "height": 110
+          }
+        }
+      },
+      {
+        "class": "TRadioButton",
+        "name": "Radio",
+        "parent": "Frame",
+        "properties": {
+          "Caption": "Radio",
+          "Checked": true,
+          "Geometry": {
+            "x": 10,
+            "y": 24,
+            "width": 150,
+            "height": 26
+          }
+        }
+      },
+      {
+        "class": "TRadioGroup",
+        "name": "Choices",
+        "parent": "GeneratedForm",
+        "properties": {
+          "Caption": "Choices",
+          "Columns": 2,
+          "Geometry": {
+            "x": 240,
+            "y": 370,
+            "width": 160,
+            "height": 130
+          },
+          "ItemIndex": 1,
+          "Items": [
+            "&First",
+            "&Second",
+            "&Third"
+          ]
+        }
+      }
+    ]
+  }
+}

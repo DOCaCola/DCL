@@ -1,0 +1,21 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "TextForm",
+    "components": [
+      {
+        "class": "TTextEdit",
+        "name": "TextEdit1",
+        "parent": "TextForm",
+        "properties": {
+          "Caption": "hello\nworld",
+          "Multiline": true
+        },
+        "events": {
+          "OnEditChange": "Changed"
+        }
+      }
+    ]
+  }
+}

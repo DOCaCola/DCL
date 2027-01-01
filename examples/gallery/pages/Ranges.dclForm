@@ -1,0 +1,603 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Ranges",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Ranges",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 79,
+            "height": 32
+          },
+          "Caption": "Ranges",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 131,
+            "height": 32
+          },
+          "Caption": "<a id=\"Numbers\">#Numbers</a>   <a id=\"Feedback\">#Feedback</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Ranges",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Adjust the transfer level and compare how each control displays it.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Ranges",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Transfer level"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Pause the progress bar"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TipTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 84,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Position tip",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "TipAbove",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 108,
+                        "width": 170,
+                        "height": 24
+                      },
+                      "Caption": "Above the thumb",
+                      "Checked": true
+                    },
+                    "events": {
+                      "OnClick": "TipClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "TipBelow",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 132,
+                        "width": 170,
+                        "height": 24
+                      },
+                      "Caption": "Below the thumb"
+                    },
+                    "events": {
+                      "OnClick": "TipClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "TipHidden",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 156,
+                        "width": 170,
+                        "height": 24
+                      },
+                      "Caption": "Hidden"
+                    },
+                    "events": {
+                      "OnClick": "TipClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "LevelLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 9,
+                        "width": 340,
+                        "height": 22
+                      },
+                      "Caption": "Transfer level"
+                    }
+                  },
+                  {
+                    "class": "TTrackBar",
+                    "name": "Level",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 32,
+                        "width": 260,
+                        "height": 36
+                      },
+                      "Max": 100,
+                      "Position": 40,
+                      "Frequency": 10,
+                      "PositionToolTip": "Top"
+                    },
+                    "events": {
+                      "OnChange": "TrackChanged"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Amount",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 292,
+                        "y": 36,
+                        "width": 52,
+                        "height": 26
+                      },
+                      "Caption": "40",
+                      "ReadOnly": true
+                    }
+                  },
+                  {
+                    "class": "TUpDown",
+                    "name": "Steps",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 344,
+                        "y": 36,
+                        "width": 22,
+                        "height": 26
+                      },
+                      "Max": 100,
+                      "Position": 40,
+                      "Associate": {
+                        "$ref": "Views.Example.Demo.Amount"
+                      }
+                    },
+                    "events": {
+                      "OnClick": "StepChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "NativeLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 78,
+                        "width": 340,
+                        "height": 22
+                      },
+                      "Caption": "Job status",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ProgressLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 101,
+                        "width": 64,
+                        "height": 18
+                      },
+                      "Caption": "Running"
+                    }
+                  },
+                  {
+                    "class": "TProgressBar",
+                    "name": "Progress",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 84,
+                        "y": 102,
+                        "width": 280,
+                        "height": 16
+                      },
+                      "Position": 40
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FailedLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 123,
+                        "width": 64,
+                        "height": 18
+                      },
+                      "Caption": "Failed"
+                    }
+                  },
+                  {
+                    "class": "TProgressBar",
+                    "name": "Failed",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 84,
+                        "y": 124,
+                        "width": 280,
+                        "height": 16
+                      },
+                      "Position": 65,
+                      "State": "Error"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "HaltedLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 145,
+                        "width": 64,
+                        "height": 18
+                      },
+                      "Caption": "Paused"
+                    }
+                  },
+                  {
+                    "class": "TProgressBar",
+                    "name": "Halted",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 84,
+                        "y": 146,
+                        "width": 280,
+                        "height": 16
+                      },
+                      "Position": 30,
+                      "State": "Paused"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "WaitingLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 167,
+                        "width": 64,
+                        "height": 18
+                      },
+                      "Caption": "Waiting"
+                    }
+                  },
+                  {
+                    "class": "TProgressBar",
+                    "name": "Waiting",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 84,
+                        "y": 168,
+                        "width": 280,
+                        "height": 16
+                      },
+                      "Marquee": true
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ScrollLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 192,
+                        "width": 340,
+                        "height": 22
+                      },
+                      "Caption": "Fine adjustment"
+                    }
+                  },
+                  {
+                    "class": "TScrollBar",
+                    "name": "Fine",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 216,
+                        "width": 348,
+                        "height": 20
+                      },
+                      "Max": 115,
+                      "Position": 40,
+                      "PageSize": 16,
+                      "LargeChange": 16
+                    },
+                    "events": {
+                      "OnChange": "ScrollChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TiltLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 384,
+                        "y": 9,
+                        "width": 110,
+                        "height": 22
+                      },
+                      "Caption": "Vertical"
+                    }
+                  },
+                  {
+                    "class": "TScrollBar",
+                    "name": "Tilt",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 384,
+                        "y": 32,
+                        "width": 20,
+                        "height": 204
+                      },
+                      "Kind": "Vertical",
+                      "Max": 115,
+                      "Position": 40,
+                      "PageSize": 16,
+                      "LargeChange": 16
+                    },
+                    "events": {
+                      "OnChange": "TiltChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TiltValue",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 412,
+                        "y": 39,
+                        "width": 80,
+                        "height": 20
+                      },
+                      "Caption": "40%",
+                      "TextColor": "GrayText"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+{
+    "version": 10,
+    "modules": {"Shared": "Shared.dclForm"},
+    "root": {"class": "TForm", "name": "Unused"}
+}

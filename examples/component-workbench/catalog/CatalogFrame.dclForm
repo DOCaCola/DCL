@@ -1,0 +1,28 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Frame1",
+    "properties": {
+      "Caption": "Frame1",
+      "Geometry": {
+        "width": 400,
+        "height": 300
+      }
+    },
+    "components": [
+      {
+        "class": "TButton",
+        "name": "Button1",
+        "parent": "Frame1",
+        "properties": {
+          "Caption": "Street",
+          "Geometry": {
+            "x": 12,
+            "y": 12
+          }
+        }
+      }
+    ]
+  }
+}

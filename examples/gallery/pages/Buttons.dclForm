@@ -1,0 +1,913 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Buttons",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Buttons",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 190,
+            "height": 32
+          },
+          "Caption": "Buttons and toggles",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 173,
+            "height": 32
+          },
+          "Caption": "<a id=\"Commands\">#Commands</a>   <a id=\"Input\">#Input</a>   <a id=\"Choice\">#Choice</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Buttons",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Run a command, change a setting, or choose a mode. Each control also shows its disabled state.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Buttons",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Button states"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Disable the controls"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Elevate",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Require administrator rights"
+                    },
+                    "events": {
+                      "OnClick": "ElevateClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "CommandLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 10,
+                        "width": 150,
+                        "height": 20
+                      },
+                      "Caption": "Command",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TBitBtn",
+                    "name": "Run",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 36,
+                        "width": 128,
+                        "height": 28
+                      },
+                      "Caption": "Run task",
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      },
+                      "ImageIndex": 0
+                    },
+                    "events": {
+                      "OnClick": "CommandClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Export",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 68,
+                        "width": 128,
+                        "height": 28
+                      },
+                      "Caption": "Export",
+                      "Style": "SplitButton",
+                      "DropDownMenu": {
+                        "$ref": "Views.Example.Demo.ExportFormats"
+                      }
+                    },
+                    "events": {
+                      "OnClick": "ExportClick",
+                      "OnDropDownClick": "ExportDropDown"
+                    }
+                  },
+                  {
+                    "class": "TContextMenu",
+                    "name": "ExportFormats",
+                    "properties": {
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      }
+                    },
+                    "components": [
+                      {
+                        "class": "TMenuItem",
+                        "name": "FormatPdf",
+                        "properties": {
+                          "Caption": "&PDF document",
+                          "RadioItem": true,
+                          "GroupIndex": 1,
+                          "Checked": true,
+                          "ImageIndex": 4
+                        },
+                        "events": {
+                          "OnClick": "FormatClick"
+                        }
+                      },
+                      {
+                        "class": "TMenuItem",
+                        "name": "FormatEpub",
+                        "properties": {
+                          "Caption": "&EPUB book",
+                          "RadioItem": true,
+                          "GroupIndex": 1,
+                          "ImageIndex": 5
+                        },
+                        "events": {
+                          "OnClick": "FormatClick"
+                        }
+                      },
+                      {
+                        "class": "TMenuItem",
+                        "name": "FormatText",
+                        "properties": {
+                          "Caption": "Plain &text",
+                          "RadioItem": true,
+                          "GroupIndex": 1,
+                          "ImageIndex": 6
+                        },
+                        "events": {
+                          "OnClick": "FormatClick"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Publish",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 100,
+                        "width": 128,
+                        "height": 28
+                      },
+                      "Caption": "Publish",
+                      "Enabled": false
+                    }
+                  },
+                  {
+                    "class": "TToggleBox",
+                    "name": "Pin",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 132,
+                        "width": 128,
+                        "height": 28
+                      },
+                      "Caption": "Pin result"
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Result",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 166,
+                        "width": 150,
+                        "height": 20
+                      },
+                      "Caption": "Not run yet",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "AlignLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 192,
+                        "width": 150,
+                        "height": 20
+                      },
+                      "Caption": "Text alignment",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TSpeedButton",
+                    "name": "AlignLeft",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 214,
+                        "width": 32,
+                        "height": 28
+                      },
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      },
+                      "ImageIndex": 1,
+                      "GroupIndex": 1,
+                      "Hint": "Align left",
+                      "ShowHint": true,
+                      "Down": true
+                    },
+                    "events": {
+                      "OnClick": "AlignClick"
+                    }
+                  },
+                  {
+                    "class": "TSpeedButton",
+                    "name": "AlignCenter",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 50,
+                        "y": 214,
+                        "width": 32,
+                        "height": 28
+                      },
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      },
+                      "ImageIndex": 2,
+                      "GroupIndex": 1,
+                      "Hint": "Center",
+                      "ShowHint": true
+                    },
+                    "events": {
+                      "OnClick": "AlignClick"
+                    }
+                  },
+                  {
+                    "class": "TSpeedButton",
+                    "name": "AlignRight",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 84,
+                        "y": 214,
+                        "width": 32,
+                        "height": 28
+                      },
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      },
+                      "ImageIndex": 3,
+                      "GroupIndex": 1,
+                      "Hint": "Align right",
+                      "ShowHint": true
+                    },
+                    "events": {
+                      "OnClick": "AlignClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "SettingsLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 10,
+                        "width": 150,
+                        "height": 20
+                      },
+                      "Caption": "Settings",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Notify",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 36,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Notify when done"
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Archive",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 60,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Archive output",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Subfolders",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 84,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Include subfolders",
+                      "AllowGrayed": true,
+                      "State": "Grayed"
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "SettingsLocked",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 114,
+                        "width": 150,
+                        "height": 18
+                      },
+                      "Caption": "Managed by policy",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Telemetry",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 134,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Send usage data",
+                      "Enabled": false
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Encrypt",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 158,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Encrypt output",
+                      "State": "Checked",
+                      "Enabled": false
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Mirror",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 182,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Mirror subfolders",
+                      "AllowGrayed": true,
+                      "State": "Grayed",
+                      "Enabled": false
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ModeLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 344,
+                        "y": 10,
+                        "width": 150,
+                        "height": 20
+                      },
+                      "Caption": "Run mode",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "Manual",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 344,
+                        "y": 36,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Manually",
+                      "Checked": true
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "Scheduled",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 344,
+                        "y": 60,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "Nightly at 02:00"
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "Watch",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 344,
+                        "y": 84,
+                        "width": 150,
+                        "height": 24
+                      },
+                      "Caption": "On source change"
+                    },
+                    "events": {
+                      "OnClick": "StateClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ModeLocked",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 344,
+                        "y": 114,
+                        "width": 150,
+                        "height": 18
+                      },
+                      "Caption": "Managed by policy",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "LockedModes",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 344,
+                        "y": 134,
+                        "width": 150,
+                        "height": 48
+                      },
+                      "ShowCaption": false
+                    },
+                    "components": [
+                      {
+                        "class": "TRadioButton",
+                        "name": "Hourly",
+                        "parent": "Views.Example.Demo.LockedModes",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 150,
+                            "height": 24
+                          },
+                          "Caption": "Every hour",
+                          "Checked": true,
+                          "Enabled": false
+                        },
+                        "events": {
+                          "OnClick": "StateClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "SignIn",
+                        "parent": "Views.Example.Demo.LockedModes",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 24,
+                            "width": 150,
+                            "height": 24
+                          },
+                          "Caption": "At sign-in",
+                          "Enabled": false
+                        },
+                        "events": {
+                          "OnClick": "StateClick"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Portal",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 180,
+                        "y": 214,
+                        "width": 380,
+                        "height": 50
+                      },
+                      "Caption": "Publish to the press portal",
+                      "Style": "CommandLink",
+                      "CommandLinkHint": "Uploads the approved proof and notifies the print shop."
+                    },
+                    "events": {
+                      "OnClick": "PortalClick"
+                    }
+                  },
+                  {
+                    "class": "TImageList",
+                    "name": "Icons",
+                    "properties": {
+                      "Images": [
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACxElEQVR42n2TS2hdVRSGv7X32ec+c5JLQxtCFKIZSFELVjqQVrRoJz4Gwpk5F0QoGEGl4OkVpAMppMWBBcGqsxuhIOKgwU4CLQShKFYTkaZ20KBJ0xtzc1/nnL0c5GETaP/JZq+91zdY//phrxqx5UHafJP7S7suJBjq+MfePzxIVj6q8LTirYj5XTSbvXn22j/39eluQJIY6nU/PnnsnaDoTpWGyiOuUgCBtN2n22zfS7v984vl4x9zuq5bnbp5xLFlejofn3z+8+po9NZALUKcyQuBU6+KV5U8zWyr2WL9zup3h58deWP6xkGlXldLI7bUp/PxyaNvV0eHPqqN1FLrAolc1S5vrBqLMVaMEREtDZRSAnNw8cZysXnm65m4EVsBmEiORPTKt/Y/MTroQken1zHnTpziz9W/uHC9QTvrEoUVPKp57v3yH3eku5ZO3P5sdtEAZM3ghdK+ai1wTjVX41GK1vHmk6/x5aufcGzsGVa7/9LL+uLCQMsHBo11/hUAAyDWPBVWCopsT1bI1ZOrZ6L2KFMvf8jUSx8wNnCANM8olELUcGgHoKhBdjsqyJZXCsBIdZiCDfEom3/FAAQApCyk7Z4QVXYoChgxrHTuceF6g0sLP2LFUCmWaHY7ivfzO4CeC650VlrtgeGoGNhAUSQwlsuLV5ma+4qljRWisIoImqa5dFbWRX3wPYClEdvWuz9sDB0Zc1IMXixUi6kzgfn573n5dv4y/bxPNSzjAQlMurHWcq2ltYu3pma/iONNG4UkkQT4pnPlUjS27/VKVMFbsmLgAMhV8Wlu2622rN2+O1cZDo//0prpcHp7E7dWOm7E5qe5pTOuVDhZ3R+FQdEBQtbr015uaa/dvRiSn1z49Oo6iiD/A3YF5JH3nnvcYU6omEOq3orwm/h85ubZa79uTVi2Ld8rIX5InJPE7E3wfzE6IlCS7TpyAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAE6klEQVR42p2WW4iV1xXHf2vv/X3nzDnKXJhqTEyaCEmTqX2o1gdp9cTWhkKN5CFHCU2hD3nIQy95KEgq5XB6M708tKWE4lOl0IIjCMWENLSJJ1AoBDUheBKrhCYYxcjoeJlz+/Zeqw9nxhntxDRdT991XfZ/rf9/CR9nDVyNmgNotVcZU1NW4+jwnoeVZlP5v8wQ6nX/8Qk0HA3cR72WZZ/W657p6QTwwN6v3mekR1JKm0j2aQMnXs4650/kGS+3m6+0b/3n9gEO1j27ptODz2xZkyrhxynpE2Ekq4Q84LwHAU1KGkRiZ1C44P7iBuw99ctXT9UP1v30rpuDyHKZ379n21Z19qcwkt1VrpQZGavGUMpwIgKCmVocRHqzc6E71yP2BleI9tSZX7QO1Rq10Gq24n8HaDQczaY+sLf2JVX5a14tVUbXjBf5SClgCAZqi3iKCOKEol/EK+cuh36nB0l3nXmuNb30uGShUwDWD778qa6mN0sry6sn7lmVnHceVfqpIFliRVZBzTBsvhEMcQ5AZ96/KL2rnYGI33Bm3ytv02gIzaY6gHq7LjTRrsZ9oZqvHr1jPA6dG93Y58n1j7Jl7UZmurNES3jnF8rA1ADc2J0TKauWSprS72AhA/A0cO3n2zrV2H5PLNL+6vgKV51Y6SypeOeYK7p8c/1Ont6wm4mRMU5ePM1Md5aRUEZEhtUY+Mw7i6r9Tn/d5LZ7X7r0owNnqdf9jSEa9OOOUMlLldGqmpksoCMidIouALsf+hoHHt3Hzvu3MVd06MYewc13lhojY1XNKrmlgT4OsHH8XXdjQEx1U8gz86Vsoewb5mT42SAV3FGdpLnl2/x6+7PcO3oXFzuXUTPEDB+8hDwTUzYAHFuzI7kWDyuAKne74GTYisubdx4zQ0354trPc2DHz3h281OUQz4M4kS8d4jZnYhwA+T5Gtz/RCGyiGA5lFhdncSLW+ys+aIXLkKNo64FKk7OaVKGACxvyRQvAS/CqUv/5jev/5F/nD3OyryKF4+pWVIFuIAZNBouXD9/XYZguhNpEL+RBpGsfDMOw2MxchfoFD3+8NZh/nzyRbqxx0R5DDXFxNCkFgfR8PImwMbzR7w7tmZHAgiZHCnm+ql3teNEZMksGaWQ40Q4+v7rfOvID9h/YhoRYWVeJVnCzHDO0bvaldgdSAj+MMCx7etUlnLQuj1bD+fV8mMTd0/GkIcgCteLLt/9wpN8cO0CB995iZLPqWRlot5MnGakmfc+9P1r3ePvjmzbBCwBeWrKMMQF//2i05+7cu6yx1ATqIQy+984yKFTLzNaWkE55IvOzQDBBadXzl+i6PTJMv8dmk2l3ZbhJAO0Wka77i/9/oWZyS3r3okx7i46A8lXlKPPvBOEks9RtQWfw1YJHlVLsx/MSG+u56VI3/vXc61DS8luUbHabas1auH4T46eHN9839sxFl/vd/sli6o+D0mcM/EgTkxwqqramb3O1Quzvn+ta5LsmdM/b/221qiF955/MX204DRqgWYrfmbP1s9F736F8UhWyQl5hvfDE9WkxCJSdAeY8k/n2HP6p6++tiBWn0gyH/zhVzYXKe20ZBtJuhbE4TgvmXvDBf/C6ebf/3Y7ybztNoHdkoAMKXpZ4f9Eon9LNbWpD+WmFWV+lWl9dpWxa1qX8v+t9h+QknXDARvSAQAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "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"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABHElEQVR42rWRzS5DURSFv3Vuo6S3I6lXEEyJoTTxCjwIAzq6nfEufQj6ENfPKyiDVtGKe5aBK0qukKg1OSd7r+x9vrMEQOawt4Fu8nPxS/UvBqa3X/BXCWD99OqgttjcfXkaDYUSsKvtARNjUk/TOB3neWftuAYge8VoC2FMUs6dXWMAOxaSCqSAdMs89IZwcn2YLDXbcTIaGif4oysTtdBI4/PD5UVn7QhbSH4/3xCILcR2WU0+EzhKSNJ4J3Nt0M1DKzuL/f2egeKfEWaNUrBtSUWoN9I4fczz49XOLxCgHPj+5AIUwHfzTiFtx8l9dQr1tBGn46tvUzBeltjENuIrQiEQCkNAdMuuZOanLAs/emx9+wcV98oRVcVXleORm9UUIvIAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABy0lEQVR42u2VzWpTURSF1zrnJjcNV01FqSg68aeQRB04ceBAHyI+Qn2HiqTFgj8TcaS+QvIS7ayC4qBJCUGcFBQswVZN0nuTc5ajJCA1bSpmIF2jfdibveHbZ7GBfywOglJF9mt99D66VgEAa8v3+piGCIkAkH/WWDDp7GUlnV2BhpImaSSSBL2xqci75Ftmdv7F+wX0A5AqPN64aHNzr20mgrz7e+YmQGd7cw0svA0g8czS6pftdmpFSfe2S7oOgJmEwSikZ5A2cnEzlTpdA8Qp7AAiQF152TwZ9rKnXPK942NDE/p9dzDIhWGUieOfe43FfKtUqdhqvTSsLxXA6n264YDrTzZyHul12uC8fK8LcDwiSTAmTbCjJL5Tf1T8hDKIZfrfSwOA6vpmkLb+rM1EkVw/IsejEwTSwMXtrEwYAtSfeA8R5Z/WLpnM7Lzr7sgeMMHJys5ERLu1VXt4o3HrzbtU9PmHgLtDs03faMXnjQcMZq66ZG+XkBE51mgGgBdEyB/KaCY398pmIthjox0b7chGu7ny4QJOnLvW7+wI/oDLZqAgm2Ov3draXCx+HPQ41OmcXON/yihZLptSYWmiQdU6tB/3/0u/AO/ZKkVb388iAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABRUlEQVR42u2XMU7DQBBF/+yunSgCUkTmAEigKJQcYJ1DUCI6ToBEaZkC5RAU1FzC8QEoKXwBGkSHAgn2DEUKQDgBEhsZsdPtSrOjnflvvxb470HvFzZKDBACGNdaNI2HBQBpUgeEAJL9i9sjMu2AefoA0QRwhZWUKK27YJ71JruXaYwCUGJslJg0pnwwyo7NZu+KpxNo8uu5rjD0Rhf3nG0D/XMbJUbNZw4o4S3SHkS4tnaLCKA0CNKd74RvIzg4uTFPO51T5XX2ZPYsoI8CXb86hIxHkOLuRYpRdtZ/bIQMqZZTD6+1HQS0GMOwAEjKKfDbAecrUFCqcvqyyeUUtPzKVJ7Gw3xZSqUUfFb5Dx6itSlYpHJaPgaqiXiy0Vj/US9YlYJKvaDlvMB5gfMC5wW/5wWNooBslOhqPh7htwTowgUAvAKAiiZdZQXoVwAAAABJRU5ErkJggg=="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABLklEQVR42sWSO04CURhGz8eM4mOwUhPdgBE7tbBDEreg+1ALoZpY6VpkEcgiBlmDjwLBB4a5n4UFUVFMNPGUN6f5/nMFQOrC/ga6zi7FD2m1b0zjIOe3CKB83jmKZ0p7w6f7rlAE9ni9gAkhKiZJGPSzrL5eiwFsLyI2kQBirPFTZGNyJCPd8hcIoJI249ZpdVg+uzqOZheq4bnXNY7wyJIJmp5PwsvDVbu+frJ/4ahxoDwG6K+WVEmb8a20gtkxDkIR74Y4SEhSv5I24+sM/m5C+axzGM2V9vLH+x4C/J0NUTGZC4PHLKut1d8q4CXBFhIyU3z1nQzGQ5DBd/9QoZjMh0G/86nCcnvXgCSWsLexjfhQgVwgVOgCamRfXuo3pGlhomNrTBgmvX1oMeIVklCMfZhefKoAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABwUlEQVR42u1VzWpTQRg955tJ7jXcwlUqguJKNNhUF7pw48aHuH2EPERF0lJBsnJrX6F5iWQlQruqSUORbgoVtEUr7U3vzZ35XMWfWtqmagXpWc0wcM585/vODPCXwdEiWVLzoft9f3a0AQCd+ScFzgOEKgFgqtmvS7lyS/N0V0Ghqo5DpCQJejGlyLv8U3i5+nKljsKC1NrC6k0TX3tlwgjq3e97Lhbpx14HrL2xUOXkXPv99p5d0Dx95IcDr0pzJnLS0ZZFXbZeKl15CyhxrlMEAK0ZumpzbcKaidjlX1KfCSXwR/ZjdBYEUZhlewf92amdJFkyrSQBZuh+EoAqQeDei9XYofxajL2hfjgAKMd3VxUiZYKp5tnj7rPpDTRAzNMDgD1UkBq/br3xVyWMInVFRB5vo0JBCly2X1EJAoD6o/ffBJIWZGNxWVbqt7fvPu89oHd33MGumhMUnBo1lyJyONjsPr3ff7i4XIq22toB/D8MmlcrIqe+ggDw8CBMcRG0i6D9+aDx8KsOUKvNtethGFeL9LPCn/DLCdRWYg73dzZ7s9PvRhyn6sv4+HVqjiZrNCSpzY0l1OpCR77/X/gKn9Yr5wFX4VEAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABXklEQVR42u1XMU7DMBR933ZKVVEyVOEASKCqjBzA4RCwITZOgMQYhQH1EAzMcIi0B2AEKRdgqdhQoaXxZygoaRKE1CZSJPwn+1v2l99/z08G/ntQdqKDSAE+gFGtRcfhcQKAm4QAE0B8ePN0RqrtGTN7BUsCTIWVBAspXRgz7033b8chEkCw0kGkxiEtBsP4XHV7d2Y2haRWPddlA7ntYmLiXaB/rYNIiWXPAcFmh6QDZlMb3MwMCAkCu8uMn7bg6OJRve91LoXTOeD5B4NWCbp5dTAph8DJyycnw/iq/9YIGmZvSTqIZE4ui0qqnNxLPfAoPddPAOLCO5DBK1VFq+2ZxRqqKGU9FUBX+USpKrZalbE+j6oo7vJ/Bt1NVVFk/R9PcZpjbKyK31hPq20o8YJvojxPGA+nSUUaJB2MpPUC6wXWC6wXWC9opBc062OSX8urYv2PiF9KQBs2AOAL5s8xV20wzEMAAAAASUVORK5CYII="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABJElEQVR42rWSyy6DYRiEn/m+xqmthehCXIBod1jYIXELdR/YsPr9K+7FTXARpWJtg6BI69RvLLpoNI1DMOvJ++aZGQGQOdRr6LJxJL6p45Mrc7jR5bcSQPWguVUYK6+/de5bQhHs4faASSmOlkrp+bHR2J3fKQDYnkYsICXbUSKAhBlAMogukgy3/IV6H7IskOeJzIFcqbp/uh3HJ9fS00PLOOK+WyaFkWIpvXZOGjtzPQTYYyVbLVxMncfZzN1rnc1glo2TUPwI4kSQ7HT3dwjV/eZmnCivp/Z9yxAlyXYa5h6KYFwRLFpK2BEchAJDZ/UfCD9tIY6Wit2X9mm/hTxPgOo1dAiSqGAvYRsx0EJvSOAb/k9ZFr702Opn8Fk+n5wAeAfwl5bgKX5uHwAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABwUlEQVR42u1UvW4TQRic2b2zD+ssHQiEFAQNEgccoaGgoOIhzCP4HYAitoKE3EDLM+CHwKkQRSrHTmShpEiBRBIIUXKH7+f7KFBIkEwOE8USgql2tdr59pv5ZoEzBg8XjddqPw6O9n+OHgBgqf0wxyxAqBIAbnfWmqZSu65p/EVBQ1WdhkhJEhRjXV+K9LN3Pny53ETugNRosX/VBpdfWc+HSnF6zY2DeGu4BEbvHKjyYqv3YXvfWdQ0vi9ZIgqao6dN44uqrXiULB257oUVQImZTlF3gB+6NyKw+4hF2FmtO7YeFOleLGNDU5WJ3hyeVau+l+zF41H75jYA8hedEgTmn/eDApW3xjpXVLIEx6WbfE9hTIUwMUUe9B+HG84JzamVkSNWLhnP97XIffJkSRUK0qAYxzWRzMNxE34OWg/7c3UuN+/lt54Nr9l6cKNIdtWWVCjUqj3nEwc7mytP767NyOSSoCloDEEpI1KlgmJc15c8+4QkfzFsRdmZBe3r1vobkP+D9k8FbdIPD1DDzuqc5wVhHu8qpMRwA3VqAbODnc3hkzvvf8fkU0zBd/JygoUF04haUxXqDqBol2bzL8E38HgnC04ksnMAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABQElEQVR42u2XT0rDQBTGvzczqaVYsyj1AIJSdOkBEi/hTtx5AsFliAvpIVy49xAxB3CpkAu4Ke6k2pp5z0UprWA7xTQYbN5qZpjh8f785uMBm240vwmixAAhgIdSnabxiQUgVcqAEEBydPN0RqbZZR69QjQBvEZPSpTWPpjHneH+bRrDAkpMECUmjSk/7Gfnpt2549EQmhrlhCsMve1jwNku0LsOosSoSc0BJbxD2oMIl5ZuEQGUBkH8yUk4K8HxxaN532tdKq91IOMPAX1v0OLeIWQ8gtiXT7H97Kr3Vok2nI+SgijRDnzyUv+BJfmbUdJodjn/BSWLKHC9+5GSrcY6KXBZOF20i1KyhAJXmQSFKVlAwcpakD4PBPen9r+qYa0FtRbUWlBrwQZrQbUGE9ddFyWrDyahBagag0ltf25fsJwb2fObW2MAAAAASUVORK5CYII="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACfElEQVR42nVTy0uUURT/3cc3L2t8h2MzRpEFBSlGtGhaCFHSQ2inpFQEQ2GLHot0M9e7qT9AcilEFFQQkUGRtLWNiwgpcBFjQqOEDhmjM993Hy1mvulT8Lc59xzO/d3zO+dcoAprLclkMk7VJUErhOCowRIEQIQQXEqpro6M3gxHovfcUnkTBKyWDhjHcULK9eaeTD4aymazVI6PWxBiAYDn83kCAKuFP6kbQ32d6ZPd0NaAEQpjDSihmPsyj1dvZw4P3xpjUspBSOlXZ2ulua7n1sXCpqWpXgHgwTIjIQf7Uu060Z4Y2CzfQdux/dea1tY8KeX/REIIUUpTAFRpTRml0MbAtz9yi7S4UXRbmvcM/F1Y+Tnx+OEDIQTnVZ3kkrWUWlthMwYAKo0wBukTXTh0oAOMc/ptIWcmp54n/Yd5VYztYuGirttVCTpOUAHC0ShSySgAYPl3gWql3BpBIpHQ82dOdXwv5s41f3pn13JfqTEGlBBfG0yphNjpXsQOdkJ5HgghtVFyKaUZPJu+ftEWexdfTqlfnserDa7cZxxWazStLCM2mgV8mUEJVGuzHgqZhtv3wSiFtaa2SzQSwerTKewEv4nWAgjtTSLU0lrxqlWacrl6JjsTEEbC9dbQ3Nhdo5TakkAYh1EKMeX5K7+VQAhB1ezHF7M2dL6x73J3R7JNa2Oo3ydCKPTGBuIX+gHAMs4sCbDwfD7Pjsx8nj8+OPJa9F/pOZrugfF3IABtgFLZdTxtAEqc4BitAOhSQ115Zvp94cOb6dL2VfbHSShVlPFwPL57Fdu+LTJCxAq5Ynwpv+hq7RHGnC1i/VhrKuHEY42bzybkOgDyD5ORDOh1cCUxAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADbElEQVR42rVVTWhcVRT+zr1v3sybSWfalFJ/KLa1iKabLqrgD1bFulQRX7QuWg0aF9KUbArRyONBBAURCVVwNhWKTejbiAtR0RYriKA7S4UiLS2xi6CGZObNvOTde46LSeJkeDMTKR44i/tz+O75vnPOBW7RgiBQvc6pfTE+Pu4tpN4rAjTEgqG7BDGLUygMrCTJ9TMfv/vloSBwvg9D0xXA930dRZEdOT7xeKFUPm/SFESE3i8jWGtg0vSl06femRkdHc1Vq9W0857TvlDapXqtZl4/5vPdu3cpZoZSGxlY24u++Fp++PEXXRoonR0Zm5Tq9NRsFojTiSgCZ8f2Qd65Y3tPbvO5HMqVsuy683a+8vu1mZGxSVSnp2Z9/5yOomG7/uis4DRNISKw1kJENnj7nlfI0wvPP0P37NvLAsyMjE28GEXDtl34TAAi6uu1eoxr1+dw6pPTNPfHTYrrMSvlzhw98dajYRiy7/s6k6J+tib+oYcfgOd50IoAIkqNMZd+u6ooSe8FcHF+aIhuCeDggf04eGD/+v5SLaaT4QdClpc3FM66uEGgcjCKIIAIwNzT2VpYY2CtBTMjbjQAgEQpygSgMOSrhUq8ohwgXwCUgnIcQKlMV1pDOw6UUuueZc4539fDUcRXDj/0lP31q6kb2mP1fkhzRQ8ikt1wRJDlZVSefg7lJw73pHRNA4HQ5B3E9+fjv6y5NK9i4dVGl84+aQHU6zB//4ktjz0JUrR6kAHgDw3JamC6ZIWbqYGytsV1lmkF0i5UpQJy3b5F8W8VOYrQbKjyg4/YQf8IzOIiSOu2DAhiDHSlgtqFb7EQnQX6zKuNANRKg4pFuLv3wiUCdQgnzAAR4p9/grS42jwApZapWOKl775B/eKFntNUjIUe2AIIbx6AiYpFBZW4OWuNgbB0j9IaHDcgSdIfILp8mQBAlHy0IHTbvFu6a3DnVnHdHPVoZ0iSoPKsDxBaw68bwHAUWd/39X1R9NnR42/fhLXn3xx/lffs20P/ZYRorXtTJEGgXlsELVtrmknKzSRRzIKOzm8TApDVXiEiNJPEiABEJNkihyG//MZJXS5vcz6d/bzri7p96WyNk/c8rKRJLusGAZBjJ4KtxOmEsdywxjCU2jRFCkA+n9+WysqHZ6bfuwERQkc2/4v9A7UZo+iL2ZwBAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEZ0lEQVR42rWXz2tcVRTHv+fe8968mWQmmcSkqbG0K4WISBe6cOOiIoqbSo1Yag0oqGmbim2q4sI340JdtGgXVtGFRCtFUgUVBLEVsxCkf0ArqIhiGhuTJpOYzJs3797jYiaJSSYzb5L2wt0M9537ued8z48BbsLyfV9t2cjQ0OkEAIgINTq7dMb3fRcANQPxf+MkIsjlcvqP6fLnmnm3KYcLQkoBAtg6VhQBIqKVToBoshTM7/30g3cm+vv79ejoqIkJIASQ9D/zYkeLl7zquE5CRNYw1l/WGrDjIorKl025uGfkzMm/G0GsAxh85c3sQmHml9Z0Jjt8eECSnkciAqLGIKfOfETjE5OmtaWVrTWXoxgQXDOmgFKKVO/2bnEdN7YLmBnMzMw6KgZRH7upiwOHhutC1BVKGJYhIrDWQkQabyuAAPv2PsJdt2Sjchj1sZu8OHBouGd0dNTUEmZdACJqamutYUyETCaNg/v7ubOzPYJQHzupCweefXV7Pp+3ayHUjcr9yBgsFosgpXD23HmcPXceURRxGAaRZr6TXXx7YMjP5HK5Vcq+IQBLIejsyEJEMDtbwPjVCczOFsDs6FJQtKz1XZ4yvUQkvu9TXRE2u4gIDjNeOvI0pq7PQCtdFXMF7O33P1bjE9dsJpO2sbJgs8t1Hdza073ud4d5Q2+vA/BKAS2s+HZlxwnFBt6ROt+vohIf6reeHWUDBUsEMANEIKUAooabiEBrsqdh7VhFm4cdOXgp+2MyTclyCFuYhUmmqm+j+gVdKhyqNd1U2Ljycl9RnuzPD9z3WvKfK0d3C7UKKVx7/iciqkSg4WNIwQYB2h58GN1Hjq14phGAAET5vJ166N7MVEQvE5DyTCQEwM4FccO/rJmZLz5D+779cHt7Y5Evh2DRKiZCMTSStEoBIiAokFYbi5AIEFuJgVo65wImis28LEJxWEREkSKSKAJZC3JdwNp6/RfETuX7MKwasrFcXzsNqeJG0hq9b5xCYucu2MVFQHPtJLMWlPBg5gr468RRmPk5EHPzIlzvFwXOdoC7tsWrhMyVi5sSTC0AqYxXEob484Xn4HRtg0BAG6Tg0qASzUzDFAqVkDUJsSYEZEVEyHFggwCl339dSfI6BYDYWbmc1OYALGtBKUopAkFESGtA69jpt/RyKRWbEmFlnvV9tevLsQIRRpjIkMCu6gONdlU3EoZI378HTk9PzOpV9QDl8xYQwnc0eOHxRz/8Jn3b9y3pdNuxwackmfQorjEAcHfsXNYHYgyzvEaDRI+duPLED1+b9lQGydvvQGLzQ0LzIiRADo99lfrXWmFTlrmpaUl5HuKO5csX06p2LLZSzERrloZ1YNJNSKocJoNSmV4/+R41q+paSMViAC/h0eLCPNf9awYR9OdyTstUOKbZuTsMS0XZ4txIgGV2EmLNpIHc88m7b12vtndBjSZPAOTJ48dbXNXalk5hMSx5tDUHFEBRIrFQRjByOj/boLDc9LXuMf8BuYUlE8o5KCkAAAAASUVORK5CYII="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABk0lEQVR42qWSsW5TYQyFP/v3zS0RiFBg7MDKyorEwoMgkFLxFmzMsBGJpRIb4hnKgARD98ygTIVKVCVVb/zbDEnbNFWzxF7t7xwfGTYsgRSQfP30071pzZdo9iFwd1R1aTQApWjjUX1v7/uLSZJiwycjGx0wm9Zud+fh47en3V+8VgZ3tqm1zjUAyLliGr8Ox4+A4Ztn+8XO+bPZrN/2GvdU7+LUtgcDxCoqslhNrPT86M+xefjW+d4FQFVrpFsQZE1TC56/2uFW36g1EUnMjM/vxla7rNcAmSmXdkFVuPugpX+7odZYAArFlHluK4DVaN2T8Y8jem0hIhESKw3d1JFyKXQdkCAieBd8+zJBFsYyE9OGLhwrynoHCxdt35DFWUliasxOzq6M2bonycglY/NeLd30E290kHlVMUkycz1ARV1FHQErDZDIwmQSWGlc5YYMSinpjrmnFVpO/k2JcJZ/AzmzcAGRi9Ptw8HQR+zSa5uPPw/H9zOjD8Hv44noUkQpkkRm02zVYuU9AF/3Y9MM+Q/sP7vlHhl2igAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACFElEQVR42u2WvWpUQRTHf+fM7N1N0uQDA+IbpLBQKxGCIuIL7AOokDewlHVLG0sLCzstkkJ8g2wjEsEyaCrBQGw2EZM1N3dn5liYYHaTWZeIVvnDhbkM9/zmfNxzRhhSs7nsFhaaxhm0uvpYO5124H9Kfi9NAO7dePlQcXdjqpKoV7OIpdEOmZBqWmi08L63U3+0st7sgxiAB2i1TNttSfevv7pW+Kkn9aIOwH7Zo1FM4H0NsMHzDCnGQEpyU2a670BeLy62fKfTDh5gfX1FAMQz049VujR9MSKqG5+/Mj87z9z0BfoxQMqEQZQqlGFz64sHmz2+54+/ODQkUDMDkiKCYcQYUWf4hgOzUwBCtWuG4BQJWUCyJOAGPlYVqoPE5VtzXLk9T9kLqMoJD948+0jYNExFsoB8FsHVhMakw8xOBUgmPX7schNB3eFzAiDZ/PvxjEO5F9jeKin3I0NRQERJwU714o+AlIyi4fi0ts3G2k62ig6qPs4JoRosNf3Xf/I54Bzw9/Ij+8PRygzDRveSzP4AQMzUsKjq7MiwiOKdhwSS6QciSlCXMCJmmvdA9EfNNVz3WxcEGsUku73vVFVFspQdOCJCCFXhfZ0y6n52ZC5dfe7DxNRTTO8k6ycVp8kSyeKIWQZmkpyrKdgHsXLpxdsHe4emTXInwsCwX2GR8RJqNsZlpNlcdmetmFbLdDiOPwEhBdxulXNm9gAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACi0lEQVR42u2XwWsTQRTGv292tonRWtEKIlop6MX/QTwK3nMQFJQKHj0Jnkz2P/CsUhHppf4B9SoWj961xQaViBZrqzXZze7O5yGpLWk2SdMEPfTBXGaGeb/53pu3+4hsoyAQwzKq762lUslgyFYsznsdsTLmVCwWvTMbMxNh7bv25XliCivv3tZeLt+NALFdCbbfPAgCd/PS3JUx+g8TF5+UHMHWPrc3FpEyMPI8/1fqGg9mF68/3/LRCYCAULr4wv94PHqft+PnEoUgDJxLAQDGmAzRumKAsIiTeihGU08XZ1Z3KmF3bgSoz0fnj8DpWOIiN336PATxQ3UJLk1w9tQF5Pw8BNd/6oFaqS7DweU9U5gEsFpCmUHT4U6Apo3ZWKGQkjSe5wkgmxEgrLGw1oecg+szHDQESQIQXS5tX7eZqgGQ1DYtSIIg5AoGIFv3yLY4+uuTziXsDyBbT8gJY3mDq3emkS9YuFRd02LhSQVpRWhqsHvdDlZTgFzBIn+4NwB75Kwd9Hm7VEhT9QToZQMDkNtjPwBDL7mjVUDNZxVHDguPK2Af+Js/YngeEcedhRooBBKw/i1q1S50fYqeZdcQDZwD1mffsCNJQmk4OfDPk/AA4ADgAOA/BSA1Al8yxqonQD7xCclou9ZpnwOtsygTeV1KMQGAa7nfNZPayMBypbok0lDOgSQ+fa3A0EDQnoq2UpCkPCXrABCgLCDYpYCKxXnz7NWtkOA9ya3FcezCRl1bDhtxiHqjhrBR73coakRO4ibA+49e3/jSbPu2Q5zZml27PDd5AuOTtXhjx3VzQG4Pl48iWP8Qk3j95+yb29XeH+8RNqdZZzL750csl8rD6c4DIEDQsZ36A+4uTrHmK+OkAAAAAElFTkSuQmCC"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACVElEQVR42m2TvWsUURTFf/fNzH5Mks2nkoQEFQk2YtTCFAqKjZaCTYSIgrIoNmKjNplMo39AMKWgIBZ2gigGxMIyhYqCRtCo4BIhm5iQ3ezMvPcs9iObbE7zeJd7zz33vvOgBmut5PN5r3aV5jMIApcGrNAECYLADcMwuXTjzrV0Jnsr2qiUEZxGOhjP81JJFM89mrk/MTk5qcKpKYuIBXALhYIALC3/G74ycXbkxNhhtDU4ojDWoEQx9/4Tz57PHrh4/a4ThuEFwrCuzjakRVEctflp09fTmQBus8xMymPP8KAeGBwYL1du0n9o3+WeYjEOw3AzUUREa6MAtREnylUKbQyOUlQSzbfvC2q9tB719e4eX5tf/DX94N7tIAjcLZ2srXX0qmHXUQCcOTXG8dH9rFVQn+d/mJmHT4fqNQ2CxEA2pfhahBcfF+nxU1hra+8gaFJcPdbF36UVFSdJ1ELQjMJqwloFjLUIkBiL70JMF3GSoESkhUBVvUDGhYP9Gbp8r6oAUCJUYo0HCFtssElgqoukHBs+/CnTno4xtQmWSglZF84d6UYEMIYdFRhr8T3F0SGfbt9FG4i15fxoZ6NAG4sotbMCRwnFkub1l1VyWZdYWzrSDqdH2mhPC57jtOyrQeA5YsuRsSf7Hft4Yq9lZ1gRsVJfTjOBiLjaGCltRF6iqwaqw1FgjEEp5cVxAkq8FoK+3q6VV2/eLb+cfbthwZXtravmT5TjpnO5jiW2fVvyQeAvL6znfhd+RlrH4jjeljHqsV3DA17O7y4/mQ5XAfkPzRb1VJWif4kAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADH0lEQVR42rWVT2hUVxTGv3Pvncwbk0xsQkhLiAlRihUXuggpXWiLoks3fSotKM4iXTWSjSVtcBhQUGhLCUFwNgqBJjhF0IXgRqhCV10KQrSNllTUjdaZybzJ/XO6mJlk5vFmJqJeuFzufe/wnfM759wLvOVIp9Oi1Xeq30xNTSVe6sQpBlbZwkE2MXKOled1rQXBk/lLF27tT6fV75mMaSrg+77M5XI29e30F15n8o7RGkSE1p4RrDUwWn91Ze78wsTERCybzerwf6p+I2QHFfJ5881J320fGRLOOQjRSKB2lrt5m+/98afs7Or8NTU5w9nZc4tRIiqsyAzV39frBvr7WrKNx2JI9iR5aPAjt/RoeSE1OYPs7LlF378mc7mjdt3pKGOtNZgZ1lowc8OsP0t4cTr25RH6eMeoY2AhNTl9PJc7ausTHylARG1nvlDE8pMVzF2+Qiv/PqVioeiE6Fg4cfqHfZlMxvm+LyMRNfBmABxCCIJjYN9nY4h7HpQUICLSxpj7D/4WFOidAO6+2LWL2gooKaLCAwCM7d2Nsb27149f54t0JvMzk3Xllkne8BR48KyEzg4JIaghEkYlB68Di8GkwtYtCoXVVQAgFoJaCjhmJGKEx/85fD73F2JKQBBCAoAShOd5jbOHBzB9cCDcs80FBBECzdjRLfDbqWEUygwhCMyh7qyK7hn01u02JbDhITDa24EuTyHKlgDkyw5JT9Snpr1ADdHyK4exH5egpIAg2iDEDCKCEoQXhQqi7w8OwDp+Q0RJgeupkXVE4EpkUgBlw3COYRkY35Z4d4hqWAZ7Ys2q980Qjf/0EEpWOhcMyBqWQx/iuwP9MI4RE4RQZW4Ckakgmv96CEUNyGobEADLwKfDWyAFVbFwy2s9EpFzgBKMw5/0NDXkat2G100JSCmA6p1D1NhCtUhqD1JtlVJuVoBNKSi7UimIfHCiIiEilILAMANExE0FrCmL7mSPurp4A1KqOn/bD2eNiicSWNNBLOrRJwB88nR6Kzk9baxbtcY4tPG+oTgAxOPxDzSv/TI/e/EfMBNC0byX8T/WXWhu0uJtaAAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADkElEQVR42sWXS28bVRTH/+feM+O3qeM2EKWqEMsghFjwCViyqYQsQCWKBBISKVmgRgixGXsFEiDoggihIlRo6cLhAyDRBV8iG1YtpCZpHjatHzO+cw8Lx1FenpnUDr3SyLI8uvd3z/mdo2PgDJbneWrsTZaWrqcAQEQo7t3hO57nuQDoNBAHNycRQbVa1fe2+79q5lfCftAWUgoQwEbsoggQEa10CkSbfu/R5dvff9OoVCq6Xq+HCQGEAJLKex9N5dKZB47rpETkCGP0sjYEOy6M6a+F/e5rN1e+/CcO4hjAB598Vmq3dv/MF4ql5asLkkmnSURAFA/y1cqPtN7YDPO5PFsbrpkEEHxiTgGlFKnZmWlxHTdxCJgZzMzM2nR7Zo7d7N2FxeVIiEhRgqAPEYG1FiIS/1gBBHjj8ut84XzJ9AMzx27m7sLi8nP1ej08ScxIACI61aO1RhgaFIsFzL9d4XL5nIHQHDvZ36+8/+lMrVazRyHUpGrfhCE63S5IKdy6s4pbd1ZhjOEg6BnN/CK7+O3KklesVquHzJ4IwDAF5akSRATNZgvrDxpoNltgdrTf61rW+qW0CmeJSDzPo0gJR4gZUZAEhxkff/guHm7vQmsFAkEwAPv6u5/UemPDFosFm6gK4jrWcVcGn67rYHZm+tjvDvPIaKu4Ww8P8I0kAvXNoGIAgRXZT9HI0o2+NcFY4Orq31jb8FHKaFiJjkQ7sDifZdx46yIKaR3fO+LCLgC22iHu7QTYcFQkgCKgHwpEAGMTNq/I3i4CRwG/zF9C418DRfGmWBFM5xlZV40PMDQvxQrPT7lnMTokc2Cx/hfWNnycS+jAhRzjhz0HaBIObHdC3N8NsPl4tAO0B9APBYT/yQEBoIj2OuEAwFjg2QIj5yrI03aAztoBIqATWJRzjBtvXkQxrSEyKEeiiUg4CPNOJ8T9ZoCHRxwY5nyQrsF3QvLDEztwe/4S1lsGrHAor0PZDub8NIfHR2DfAcILZXciOT8VwKFxa8QBw1tTxFT1xACs9f64dVbrRAASWBGRx+2OhNbu1/iTLCISay0AiNYssQBbfo+yrDO+H1DtixUCjT21UbfbQzqVpk77EUf+NYMIKtWqk9sK/tDsvBwEflfGnBsJsMxOSmy4GUJe/fnbz3f2zJGTxCUA8s61azlX5Z8pZNEJ/PSYArRAJpVq99G7eb3WPNBenso6dpn/APTD05UUZON0AAAAAElFTkSuQmCC"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

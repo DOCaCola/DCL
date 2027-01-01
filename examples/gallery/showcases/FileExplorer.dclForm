@@ -1,0 +1,83 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "FileExplorer",
+    "properties": {
+      "Caption": "File browser",
+      "Geometry": {
+        "clientWidth": 750,
+        "clientHeight": 435
+      },
+      "Placement": "CenterOwner",
+      "MinWidth": 750,
+      "MinHeight": 435
+    },
+    "components": [
+      {
+        "class": "TStatusBar",
+        "name": "Status",
+        "parent": "FileExplorer",
+        "properties": {
+          "SimplePanel": true,
+          "Align": "Bottom"
+        }
+      },
+      {
+        "class": "TDirectoryOutline",
+        "name": "Folders",
+        "parent": "FileExplorer",
+        "properties": {
+          "LayoutOrder": 0,
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 230,
+            "height": 420
+          },
+          "Align": "Left"
+        }
+      },
+      {
+        "class": "TSplitter",
+        "name": "Divider",
+        "parent": "FileExplorer",
+        "properties": {
+          "LayoutOrder": 1,
+          "ResizeStyle": "Update",
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 7,
+            "height": 420
+          },
+          "Align": "Left"
+        }
+      },
+      {
+        "class": "TListView",
+        "name": "Files",
+        "parent": "FileExplorer",
+        "properties": {
+          "Style": "Report",
+          "Columns": [
+            {
+              "text": "Name",
+              "width": 237
+            },
+            {
+              "text": "Kind",
+              "width": 110
+            },
+            {
+              "text": "Size",
+              "width": 110
+            }
+          ],
+          "Align": "Client",
+          "OwnerData": true
+        }
+      }
+    ]
+  }
+}

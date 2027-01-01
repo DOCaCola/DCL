@@ -1,0 +1,8 @@
+third_party/nlohmann_json/json.hpp -text
+third_party/nlohmann_json/LICENSE.MIT -text whitespace=-blank-at-eol
+third_party/zlib/*.c -text whitespace=-blank-at-eol
+third_party/zlib/*.h -text whitespace=-blank-at-eol
+third_party/zlib/LICENSE -text whitespace=-blank-at-eol
+tests/fixtures/writer-goldens/* -text
+examples/**/*.dclForm text eol=lf
+tests/fixtures/bindings-goldens/* text eol=lf

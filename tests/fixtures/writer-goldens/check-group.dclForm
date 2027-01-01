@@ -1,0 +1,29 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "TextForm",
+    "components": [
+      {
+        "class": "TCheckGroup",
+        "name": "Checks",
+        "parent": "TextForm",
+        "properties": {
+          "CheckedIndices": [
+            1
+          ],
+          "Columns": 2,
+          "DisabledIndices": [
+            2
+          ],
+          "Items": [
+            "Duplicate",
+            "Duplicate",
+            ""
+          ],
+          "TextColor": "Parent"
+        }
+      }
+    ]
+  }
+}

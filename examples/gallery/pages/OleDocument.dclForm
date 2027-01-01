@@ -1,0 +1,383 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "OleDocument",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "OleDocument",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 210,
+            "height": 32
+          },
+          "Caption": "Embedded documents",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 94,
+            "height": 32
+          },
+          "Caption": "<a id=\"System\">#System</a>   <a id=\"Data\">#Data</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "OleDocument",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Copy a picture, a chart or a document excerpt in another program, then embed it in the proof sheet with Paste or choose its format with Paste Special.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "OleDocument",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Proof sheet"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show the object as an icon"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TOleContainer",
+                    "name": "Document",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 10,
+                        "width": 552,
+                        "height": 386
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Paste",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 582,
+                        "y": 10,
+                        "width": 140,
+                        "height": 28
+                      },
+                      "Caption": "Paste",
+                      "Enabled": false,
+                      "Anchors": [
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "events": {
+                      "OnClick": "PasteClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "PasteSpecial",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 582,
+                        "y": 46,
+                        "width": 140,
+                        "height": 28
+                      },
+                      "Caption": "Paste Special…",
+                      "Enabled": false,
+                      "Anchors": [
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "events": {
+                      "OnClick": "PasteSpecialClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Insert",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 582,
+                        "y": 82,
+                        "width": 140,
+                        "height": 28
+                      },
+                      "Caption": "Insert object…",
+                      "Anchors": [
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "events": {
+                      "OnClick": "InsertClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Remove",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 582,
+                        "y": 118,
+                        "width": 140,
+                        "height": 28
+                      },
+                      "Caption": "Remove object",
+                      "Enabled": false,
+                      "Anchors": [
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "events": {
+                      "OnClick": "RemoveClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Clipboard",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 406,
+                        "width": 706,
+                        "height": 36
+                      },
+                      "TextColor": "GrayText",
+                      "WordWrap": true,
+                      "AutoSize": true,
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TTimer",
+                    "name": "ClipboardWatch",
+                    "properties": {
+                      "Interval": 500,
+                      "Enabled": false
+                    },
+                    "events": {
+                      "OnTimer": "ClipboardWatchTick"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

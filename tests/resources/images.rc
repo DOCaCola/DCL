@@ -1,0 +1,5 @@
+#include <windows.h>
+BAR_TEST_BITMAP BITMAP "image-list.bmp"
+BAR_TEST_ICON ICON "image-list.ico"
+
+#include "../../examples/custom-meter/meter.rc"

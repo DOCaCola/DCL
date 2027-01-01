@@ -1,0 +1,12 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Main",
+    "properties": {
+      "Geometry": {
+        "clientWidth": -1
+      }
+    }
+  }
+}

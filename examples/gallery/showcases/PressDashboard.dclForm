@@ -1,0 +1,167 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "PressDashboard",
+    "properties": {
+      "Caption": "Press dashboard",
+      "Geometry": {
+        "clientWidth": 720,
+        "clientHeight": 444
+      },
+      "Placement": "CenterOwner",
+      "MinWidth": 720,
+      "MinHeight": 444
+    },
+    "components": [
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "PressDashboard",
+        "properties": {
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 18,
+            "weight": 600
+          },
+          "Geometry": {
+            "x": 18,
+            "y": 12,
+            "width": 510,
+            "height": 36
+          },
+          "Caption": "Press room activity"
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Legend",
+        "parent": "PressDashboard",
+        "properties": {
+          "Geometry": {
+            "x": 20,
+            "y": 54,
+            "width": 660,
+            "height": 22
+          },
+          "Caption": "Simulated load across two production lines"
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Label0",
+        "parent": "PressDashboard",
+        "properties": {
+          "Geometry": {
+            "x": 20,
+            "y": 91,
+            "width": 328,
+            "height": 22
+          },
+          "Caption": "Offset press"
+        }
+      },
+      {
+        "class": "TTrendGraph",
+        "name": "Graph0",
+        "parent": "PressDashboard",
+        "properties": {
+          "Geometry": {
+            "x": 20,
+            "y": 116,
+            "width": 328,
+            "height": 104
+          }
+        }
+      },
+      {
+        "class": "TProgressBar",
+        "name": "Load0",
+        "parent": "PressDashboard",
+        "properties": {
+          "Geometry": {
+            "x": 20,
+            "y": 232,
+            "width": 328,
+            "height": 16
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Label1",
+        "parent": "PressDashboard",
+        "properties": {
+          "Geometry": {
+            "x": 370,
+            "y": 91,
+            "width": 328,
+            "height": 22
+          },
+          "Caption": "Digital press"
+        }
+      },
+      {
+        "class": "TTrendGraph",
+        "name": "Graph1",
+        "parent": "PressDashboard",
+        "properties": {
+          "Geometry": {
+            "x": 370,
+            "y": 116,
+            "width": 328,
+            "height": 104
+          }
+        }
+      },
+      {
+        "class": "TProgressBar",
+        "name": "Load1",
+        "parent": "PressDashboard",
+        "properties": {
+          "Geometry": {
+            "x": 370,
+            "y": 232,
+            "width": 328,
+            "height": 16
+          }
+        }
+      },
+      {
+        "class": "TListView",
+        "name": "Rates",
+        "parent": "PressDashboard",
+        "properties": {
+          "Anchors": [
+            "Left",
+            "Top",
+            "Right",
+            "Bottom"
+          ],
+          "Style": "Report",
+          "OwnerData": true,
+          "Columns": [
+            {
+              "text": "Production line",
+              "width": 252
+            },
+            {
+              "text": "Load",
+              "width": 156
+            },
+            {
+              "text": "Sheets / minute",
+              "width": 200
+            }
+          ],
+          "Geometry": {
+            "x": 20,
+            "y": 272,
+            "width": 678,
+            "height": 150
+          }
+        }
+      }
+    ]
+  }
+}

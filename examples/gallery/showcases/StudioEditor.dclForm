@@ -1,0 +1,96 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "StudioEditor",
+    "properties": {
+      "Caption": "Studio editor",
+      "Geometry": {
+        "clientWidth": 660,
+        "clientHeight": 430
+      },
+      "Placement": "CenterOwner",
+      "MinWidth": 660,
+      "MinHeight": 430
+    },
+    "components": [
+      {
+        "class": "TActionMainMenuBar",
+        "name": "Menu",
+        "parent": "StudioEditor",
+        "properties": {
+          "LayoutOrder": 0,
+          "Align": "Top"
+        }
+      },
+      {
+        "class": "TToolBar",
+        "name": "Tools",
+        "parent": "StudioEditor",
+        "properties": {
+          "DrawingStyle": "Flat",
+          "ShowCaptions": true,
+          "LayoutOrder": 1,
+          "Align": "Top"
+        }
+      },
+      {
+        "class": "TStatusBar",
+        "name": "Status",
+        "parent": "StudioEditor",
+        "properties": {
+          "SimplePanel": true,
+          "SimpleText": "Ready",
+          "Align": "Bottom"
+        }
+      },
+      {
+        "class": "TRichEdit",
+        "name": "Document",
+        "parent": "StudioEditor",
+        "properties": {
+          "Lines": [
+            "Studio notes",
+            "",
+            "Tuesday’s edition",
+            "Proof the cover and check the final page count before printing."
+          ],
+          "PlainText": true,
+          "ScrollBars": "Vertical",
+          "WordWrap": true,
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 12
+          },
+          "Align": "Client"
+        }
+      },
+      {
+        "class": "TFindDialog",
+        "name": "Find"
+      },
+      {
+        "class": "TReplaceDialog",
+        "name": "Replace"
+      },
+      {
+        "class": "TFileOpenDialog",
+        "name": "OpenFile",
+        "properties": {
+          "DefaultExtension": "txt"
+        }
+      },
+      {
+        "class": "TFileSaveDialog",
+        "name": "SaveFile",
+        "properties": {
+          "DefaultExtension": "txt"
+        }
+      },
+      {
+        "class": "TFontDialog",
+        "name": "Typeface"
+      }
+    ]
+  }
+}

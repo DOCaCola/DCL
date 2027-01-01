@@ -1,0 +1,40 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Address",
+    "properties": {
+      "Geometry": {
+        "x": 0,
+        "y": 0,
+        "width": 400,
+        "height": 100
+      }
+    },
+    "components": [
+      {
+        "class": "TButton",
+        "name": "Edit1",
+        "properties": {
+          "Caption": "Choose",
+          "Anchors": [
+            "Left",
+            "Top",
+            "Right"
+          ],
+          "Geometry": {
+            "x": 10,
+            "y": 10,
+            "width": 100,
+            "height": 25
+          }
+        },
+        "parent": "Address",
+        "events": {
+          "OnClick": "Choose",
+          "OnEnter": "Choose"
+        }
+      }
+    ]
+  }
+}

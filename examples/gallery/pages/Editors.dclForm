@@ -1,0 +1,855 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Editors",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Editors",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 131,
+            "height": 32
+          },
+          "Caption": "Standalone editors",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 117,
+            "height": 32
+          },
+          "Caption": "<a id=\"Input\">#Input</a>   <a id=\"Data\">#Data</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Editors",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "The editors that the data grid and the property grid use in their cells, each on its own in a booking form.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Editors",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Booking form"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Read-only fields"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "CueTexts",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 68,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show the cue texts"
+                    },
+                    "events": {
+                      "OnClick": "CueTextsClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Disabled",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 94,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Disable the editors"
+                    },
+                    "events": {
+                      "OnClick": "DisabledClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "WideLists",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 120,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Wide drop-down lists"
+                    },
+                    "events": {
+                      "OnClick": "WideListsClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "GuestTitle",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 320,
+                        "height": 20
+                      },
+                      "Caption": "Guest",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "StayTitle",
+                    "properties": {
+                      "Geometry": {
+                        "x": 372,
+                        "y": 8,
+                        "width": 320,
+                        "height": 20
+                      },
+                      "Caption": "Stay",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "GuestLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 36,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Name",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Guest",
+                    "properties": {
+                      "Geometry": {
+                        "x": 112,
+                        "y": 36,
+                        "width": 236,
+                        "height": 26
+                      },
+                      "Caption": "Mira Novak",
+                      "TextHint": "First and last name"
+                    },
+                    "events": {
+                      "OnEditChange": "GuestChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "MailLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 68,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "E-mail",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TButtonedEdit",
+                    "name": "Mail",
+                    "properties": {
+                      "Geometry": {
+                        "x": 112,
+                        "y": 68,
+                        "width": 236,
+                        "height": 26
+                      },
+                      "Caption": "mira.novak@example.org",
+                      "TextHint": "name@example.org",
+                      "RightButtonVisible": true,
+                      "RightButtonCaption": "×"
+                    },
+                    "events": {
+                      "OnChange": "MailChanged",
+                      "OnRightButtonClick": "ClearMailClick"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "PhoneLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 100,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Phone",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TMaskEdit",
+                    "name": "Phone",
+                    "properties": {
+                      "Geometry": {
+                        "x": 112,
+                        "y": 100,
+                        "width": 236,
+                        "height": 26
+                      },
+                      "EditMask": "000 000 0000",
+                      "Caption": "030 555 0142"
+                    },
+                    "events": {
+                      "OnChange": "PhoneChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "NewsletterLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 132,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Updates",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Newsletter",
+                    "properties": {
+                      "Geometry": {
+                        "x": 112,
+                        "y": 132,
+                        "width": 236,
+                        "height": 26
+                      },
+                      "Caption": "Send me the program",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "NewsletterClick"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "SeatLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 164,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Seat",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "Aisle",
+                    "properties": {
+                      "Geometry": {
+                        "x": 112,
+                        "y": 164,
+                        "width": 80,
+                        "height": 26
+                      },
+                      "Caption": "Aisle",
+                      "Checked": true
+                    },
+                    "events": {
+                      "OnClick": "SeatClick"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "Window",
+                    "properties": {
+                      "Geometry": {
+                        "x": 200,
+                        "y": 164,
+                        "width": 90,
+                        "height": 26
+                      },
+                      "Caption": "Window"
+                    },
+                    "events": {
+                      "OnClick": "SeatClick"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "BadgeLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 196,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Badge color",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TColorBox",
+                    "name": "Badge",
+                    "properties": {
+                      "Geometry": {
+                        "x": 112,
+                        "y": 196,
+                        "width": 236
+                      },
+                      "Selected": "#008080"
+                    },
+                    "events": {
+                      "OnChange": "BadgeChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TicketLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 228,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Ticket",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Ticket",
+                    "properties": {
+                      "Geometry": {
+                        "x": 112,
+                        "y": 228,
+                        "width": 236
+                      },
+                      "Style": "DropDownList",
+                      "Items": [
+                        "Day pass",
+                        "Full pass",
+                        "Student"
+                      ],
+                      "SelectedIndex": 1
+                    },
+                    "events": {
+                      "OnSelectionChange": "TicketChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ArrivalLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 372,
+                        "y": 36,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Arrival",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TDateTimePicker",
+                    "name": "Arrival",
+                    "properties": {
+                      "Geometry": {
+                        "x": 468,
+                        "y": 36,
+                        "width": 238,
+                        "height": 26
+                      },
+                      "DateTime": "2027-03-08T00:00:00.000"
+                    },
+                    "events": {
+                      "OnChange": "ArrivalChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "GuestsLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 372,
+                        "y": 68,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Guests",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TNumericUpDown",
+                    "name": "Guests",
+                    "properties": {
+                      "Geometry": {
+                        "x": 468,
+                        "y": 68,
+                        "width": 238,
+                        "height": 26
+                      },
+                      "Minimum": 1,
+                      "Maximum": 4,
+                      "Value": 1
+                    },
+                    "events": {
+                      "OnValueChanged": "GuestsChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "BudgetLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 372,
+                        "y": 100,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Budget",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TNumberBox",
+                    "name": "Budget",
+                    "properties": {
+                      "Geometry": {
+                        "x": 468,
+                        "y": 100,
+                        "width": 238,
+                        "height": 26
+                      },
+                      "Mode": "Currency",
+                      "MinValue": 0,
+                      "MaxValue": 2000,
+                      "SmallStep": 50,
+                      "Value": 450
+                    },
+                    "events": {
+                      "OnChangeValue": "BudgetChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "WorkshopsLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 372,
+                        "y": 132,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Workshops",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TCheckComboBox",
+                    "name": "Workshops",
+                    "properties": {
+                      "Geometry": {
+                        "x": 468,
+                        "y": 132,
+                        "width": 238,
+                        "height": 26
+                      },
+                      "Items": [
+                        "Layout basics",
+                        "Accessibility",
+                        "High DPI",
+                        "Dark mode"
+                      ],
+                      "CheckedIndices": [
+                        0,
+                        2
+                      ]
+                    },
+                    "events": {
+                      "OnChange": "WorkshopsChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "HotelLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 372,
+                        "y": 164,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Hotel",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLookupComboBox",
+                    "name": "Hotel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 468,
+                        "y": 164,
+                        "width": 238,
+                        "height": 26
+                      },
+                      "KeyValue": "Harbor Inn",
+                      "DropDownWidth": 260
+                    },
+                    "events": {
+                      "OnChange": "HotelChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "NotesLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 372,
+                        "y": 196,
+                        "width": 88,
+                        "height": 26
+                      },
+                      "Caption": "Notes",
+                      "Layout": "Center"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TPopupMemoEdit",
+                    "name": "Notes",
+                    "properties": {
+                      "Geometry": {
+                        "x": 468,
+                        "y": 196,
+                        "width": 238,
+                        "height": 26
+                      },
+                      "Text": "Vegetarian meals.\r\nArriving by train on Sunday evening."
+                    },
+                    "events": {
+                      "OnChange": "NotesChanged"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "SummaryTitle",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 276,
+                        "width": 320,
+                        "height": 20
+                      },
+                      "Caption": "Booking summary",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Summary",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 300,
+                        "width": 690,
+                        "height": 96
+                      },
+                      "Caption": "",
+                      "WordWrap": true,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ChangeHint",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 404,
+                        "width": 690,
+                        "height": 18
+                      },
+                      "Caption": "Every change is logged. Values set from code raise no change events.",
+                      "TextColor": "GrayText",
+                      "EllipsisPosition": "End",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "parent": "Views.Example.Demo"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

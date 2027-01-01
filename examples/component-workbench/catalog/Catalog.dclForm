@@ -1,0 +1,1760 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Catalog",
+    "properties": {
+      "Caption": "Form1",
+      "Geometry": {
+        "clientWidth": 2040,
+        "clientHeight": 2856
+      }
+    },
+    "components": [
+      {
+        "class": "TComponent",
+        "name": "Service"
+      },
+      {
+        "class": "TPanel",
+        "name": "Panel1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Details",
+          "Geometry": {
+            "x": 424,
+            "y": 320
+          }
+        }
+      },
+      {
+        "class": "TCoolBar",
+        "name": "CoolBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 632,
+            "y": 320
+          },
+          "Hint": "Bands"
+        }
+      },
+      {
+        "class": "TControlBar",
+        "name": "ControlBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 840,
+            "y": 320
+          },
+          "RowSize": 30
+        }
+      },
+      {
+        "class": "TFrame",
+        "name": "Frame1",
+        "parent": "Catalog",
+        "frame": "CatalogFrame.dclForm",
+        "properties": {
+          "Geometry": {
+            "x": 1784,
+            "y": 2636
+          },
+          "Hint": "Address"
+        }
+      },
+      {
+        "class": "TButtonGroup",
+        "name": "ButtonGroup1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1256,
+            "y": 320
+          },
+          "Hint": "Buttons"
+        }
+      },
+      {
+        "class": "TCategoryButtons",
+        "name": "CategoryButtons1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1364,
+            "y": 320
+          },
+          "Hint": "Categories"
+        }
+      },
+      {
+        "class": "TAnimate",
+        "name": "Animate1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1472,
+            "y": 320
+          },
+          "Repetitions": 3
+        }
+      },
+      {
+        "class": "TGestureManager",
+        "name": "GestureManager1",
+        "properties": {
+          "Sensitivity": 70
+        }
+      },
+      {
+        "class": "TCOMAdminCatalog",
+        "name": "AdminCatalog"
+      },
+      {
+        "class": "TDdeClientConv",
+        "name": "DdeClientConv1",
+        "properties": {
+          "FormatChars": true
+        }
+      },
+      {
+        "class": "TDdeClientItem",
+        "name": "DdeClientItem1",
+        "properties": {
+          "DdeItem": "Value"
+        }
+      },
+      {
+        "class": "TDdeServerConv",
+        "name": "ServerTopic"
+      },
+      {
+        "class": "TDdeServerItem",
+        "name": "ServerValue"
+      },
+      {
+        "class": "TEdgeBrowser",
+        "name": "EdgeBrowser1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1580,
+            "y": 320
+          },
+          "ZoomFactor": 1.25
+        }
+      },
+      {
+        "class": "TWebBrowser",
+        "name": "WebBrowser1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 680
+          },
+          "Silent": true
+        }
+      },
+      {
+        "class": "TOleContainer",
+        "name": "OleContainer1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 732,
+            "y": 680
+          },
+          "Hint": "Document"
+        }
+      },
+      {
+        "class": "TMediaPlayer",
+        "name": "MediaPlayer1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 864,
+            "y": 680
+          },
+          "Hint": "Player"
+        }
+      },
+      {
+        "class": "THeaderControl",
+        "name": "HeaderControl1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1112,
+            "y": 680
+          },
+          "HotTrack": true
+        }
+      },
+      {
+        "class": "TDrawGrid",
+        "name": "DrawGrid1",
+        "parent": "Catalog",
+        "properties": {
+          "ColCount": 6,
+          "Geometry": {
+            "x": 1360,
+            "y": 680
+          }
+        }
+      },
+      {
+        "class": "TCheckComboBox",
+        "name": "CheckComboBox1",
+        "parent": "Catalog",
+        "properties": {
+          "DropDownWidth": 250,
+          "Geometry": {
+            "x": 912,
+            "y": 2636
+          }
+        }
+      },
+      {
+        "class": "TLookupComboBox",
+        "name": "LookupComboBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1080,
+            "y": 2636
+          },
+          "KeyValue": "Key1"
+        }
+      },
+      {
+        "class": "TPopupMemoEdit",
+        "name": "PopupMemoEdit1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1248,
+            "y": 2636
+          },
+          "Text": "Memo"
+        }
+      },
+      {
+        "class": "TDataGrid",
+        "name": "DataGrid1",
+        "parent": "Catalog",
+        "properties": {
+          "AllowFiltering": true,
+          "Columns": [
+            {
+              "caption": "Name",
+              "width": 160,
+              "alignment": "Left",
+              "frozen": true
+            },
+            {
+              "caption": "Amount",
+              "minWidth": 48,
+              "field": 7,
+              "hint": "Price|Ticket price including tax",
+              "kind": "Currency",
+              "format": "C2",
+              "alignment": "Left",
+              "allowFilter": false
+            }
+          ],
+          "DefaultRowHeight": 28,
+          "Geometry": {
+            "x": 1416,
+            "y": 2636
+          },
+          "HeaderHintWidth": 200,
+          "LockFrozenColumns": true,
+          "Rows": [
+            "Ticket",
+            "9.5000",
+            "Pass",
+            "12.0000"
+          ]
+        }
+      },
+      {
+        "class": "TStringGrid",
+        "name": "StringGrid1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1688,
+            "y": 680
+          },
+          "RowCount": 8
+        }
+      },
+      {
+        "class": "TValueListEditor",
+        "name": "ValueListEditor1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 840
+          },
+          "Hint": "Settings"
+        }
+      },
+      {
+        "class": "TActivityIndicator",
+        "name": "ActivityIndicator1",
+        "parent": "Catalog",
+        "properties": {
+          "FrameDelay": 80,
+          "Geometry": {
+            "x": 740,
+            "y": 840
+          }
+        }
+      },
+      {
+        "class": "TToggleSwitch",
+        "name": "ToggleSwitch1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 780,
+            "y": 840
+          },
+          "SwitchWidth": 60
+        }
+      },
+      {
+        "class": "TSearchBox",
+        "name": "SearchBox1",
+        "parent": "Catalog",
+        "properties": {
+          "ButtonWidth": 30,
+          "Geometry": {
+            "x": 868,
+            "y": 840
+          }
+        }
+      },
+      {
+        "class": "TSplitView",
+        "name": "SplitView1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1016,
+            "y": 840
+          },
+          "OpenedWidth": 220
+        }
+      },
+      {
+        "class": "TRelativePanel",
+        "name": "RelativePanel1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1224,
+            "y": 840
+          },
+          "Hint": "Relative"
+        }
+      },
+      {
+        "class": "TGridPanel",
+        "name": "GridPanel1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1432,
+            "y": 840
+          },
+          "Hint": "Grid"
+        }
+      },
+      {
+        "class": "TFlowPanel",
+        "name": "FlowPanel1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1640,
+            "y": 840
+          },
+          "Hint": "Flow"
+        }
+      },
+      {
+        "class": "TScrollBox",
+        "name": "ScrollBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 1148
+          },
+          "Hint": "Scroll"
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "Button1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Apply",
+          "Geometry": {
+            "x": 620,
+            "y": 1148
+          }
+        }
+      },
+      {
+        "class": "TCheckBox",
+        "name": "CheckBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Enabled",
+          "Geometry": {
+            "x": 708,
+            "y": 1148
+          }
+        }
+      },
+      {
+        "class": "TBitBtn",
+        "name": "BitBtn1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Bitmap Button",
+          "Geometry": {
+            "x": 836,
+            "y": 1148
+          },
+          "Spacing": 6
+        }
+      },
+      {
+        "class": "TSpeedButton",
+        "name": "SpeedButton1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Speed Button",
+          "Geometry": {
+            "x": 924,
+            "y": 1148
+          },
+          "GroupIndex": 2
+        }
+      },
+      {
+        "class": "TToggleBox",
+        "name": "ToggleBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Bold",
+          "Geometry": {
+            "x": 956,
+            "y": 1148
+          }
+        }
+      },
+      {
+        "class": "TRadioButton",
+        "name": "RadioButton1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "First",
+          "Geometry": {
+            "x": 1044,
+            "y": 1148
+          }
+        }
+      },
+      {
+        "class": "TGroupBox",
+        "name": "GroupBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Options",
+          "Geometry": {
+            "x": 1172,
+            "y": 1148
+          }
+        }
+      },
+      {
+        "class": "TMaskEdit",
+        "name": "MaskEdit1",
+        "parent": "Catalog",
+        "properties": {
+          "EditMask": "00-00",
+          "Geometry": {
+            "x": 1380,
+            "y": 1148
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "LinkLabel1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "<a>Documentation</a>",
+          "Geometry": {
+            "x": 1528,
+            "y": 1148
+          }
+        }
+      },
+      {
+        "class": "TRichEdit",
+        "name": "RichEdit1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1676,
+            "y": 1148
+          },
+          "MaxLength": 500
+        }
+      },
+      {
+        "class": "TColorBox",
+        "name": "ColorBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 1256
+          },
+          "Hint": "Color"
+        }
+      },
+      {
+        "class": "TColorListBox",
+        "name": "ColorListBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 584,
+            "y": 1256
+          },
+          "Hint": "Colors"
+        }
+      },
+      {
+        "class": "TComboBoxEx",
+        "name": "ComboBoxEx1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 744,
+            "y": 1256
+          },
+          "Hint": "Pictures"
+        }
+      },
+      {
+        "class": "TIPAddress",
+        "name": "IPAddress1",
+        "parent": "Catalog",
+        "properties": {
+          "Address": "192.0.2.1",
+          "Geometry": {
+            "x": 912,
+            "y": 1256
+          }
+        }
+      },
+      {
+        "class": "THotKey",
+        "name": "HotKey1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1060,
+            "y": 1256
+          },
+          "HotKey": "Ctrl+K"
+        }
+      },
+      {
+        "class": "TLabeledEdit",
+        "name": "LabeledEdit1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1208,
+            "y": 1256
+          },
+          "LabelCaption": "Name"
+        }
+      },
+      {
+        "class": "TButtonedEdit",
+        "name": "ButtonedEdit1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1376,
+            "y": 1256
+          },
+          "RightButtonCaption": "Find"
+        }
+      },
+      {
+        "class": "TPathEdit",
+        "name": "PathEdit1",
+        "parent": "Catalog",
+        "properties": {
+          "AutoCompleteMode": "SuggestAppend",
+          "DialogTitle": "Choose a folder",
+          "Geometry": {
+            "x": 1524,
+            "y": 1256
+          },
+          "PathKind": "Folder"
+        }
+      },
+      {
+        "class": "TNumericUpDown",
+        "name": "NumericUpDown1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1672,
+            "y": 1256
+          },
+          "Value": 12
+        }
+      },
+      {
+        "class": "TDomainUpDown",
+        "name": "DomainUpDown1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1820,
+            "y": 1256
+          },
+          "Hint": "Direction"
+        }
+      },
+      {
+        "class": "TCheckGroup",
+        "name": "CheckGroup1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Check Group",
+          "Columns": 2,
+          "Geometry": {
+            "x": 424,
+            "y": 1376
+          }
+        }
+      },
+      {
+        "class": "TRadioGroup",
+        "name": "RadioGroup1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Radio Group",
+          "Columns": 2,
+          "Geometry": {
+            "x": 592,
+            "y": 1376
+          }
+        }
+      },
+      {
+        "class": "TTrackBar",
+        "name": "TrackBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 800,
+            "y": 1376
+          },
+          "Position": 4
+        }
+      },
+      {
+        "class": "TProgressBar",
+        "name": "ProgressBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 960,
+            "y": 1376
+          },
+          "Position": 30
+        }
+      },
+      {
+        "class": "TUpDown",
+        "name": "UpDown1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1120,
+            "y": 1376
+          },
+          "Position": 5
+        }
+      },
+      {
+        "class": "TDateTimePicker",
+        "name": "DateTimePicker1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1148,
+            "y": 1376
+          },
+          "Hint": "Date"
+        }
+      },
+      {
+        "class": "TMonthCalendar",
+        "name": "MonthCalendar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1344,
+            "y": 1376
+          },
+          "Hint": "Calendar"
+        }
+      },
+      {
+        "class": "TScrollBar",
+        "name": "ScrollBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1592,
+            "y": 1376
+          },
+          "Position": 10
+        }
+      },
+      {
+        "class": "TPageScroller",
+        "name": "PageScroller1",
+        "parent": "Catalog",
+        "properties": {
+          "ButtonSize": 16,
+          "Geometry": {
+            "x": 1724,
+            "y": 1376
+          }
+        }
+      },
+      {
+        "class": "TPaintBox",
+        "name": "PaintBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1884,
+            "y": 1376
+          },
+          "Hint": "Canvas"
+        }
+      },
+      {
+        "class": "TBevel",
+        "name": "Bevel1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 1564
+          },
+          "Hint": "Divider"
+        }
+      },
+      {
+        "class": "TShape",
+        "name": "Shape1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 484,
+            "y": 1564
+          },
+          "Hint": "Marker"
+        }
+      },
+      {
+        "class": "TImage",
+        "name": "Image1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 560,
+            "y": 1564
+          },
+          "Stretch": true
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Label1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Title",
+          "Geometry": {
+            "x": 676,
+            "y": 1564
+          }
+        }
+      },
+      {
+        "class": "TOpenDialog",
+        "name": "OpenDialog1",
+        "properties": {
+          "Title": "Open document"
+        }
+      },
+      {
+        "class": "TSaveDialog",
+        "name": "SaveDialog1",
+        "properties": {
+          "Title": "Save document"
+        }
+      },
+      {
+        "class": "TOpenPictureDialog",
+        "name": "OpenPictureDialog1",
+        "properties": {
+          "Title": "Open picture"
+        }
+      },
+      {
+        "class": "TSavePictureDialog",
+        "name": "SavePictureDialog1",
+        "properties": {
+          "Title": "Save picture"
+        }
+      },
+      {
+        "class": "TOpenTextFileDialog",
+        "name": "OpenTextFileDialog1",
+        "properties": {
+          "Title": "Open text"
+        }
+      },
+      {
+        "class": "TSaveTextFileDialog",
+        "name": "SaveTextFileDialog1",
+        "properties": {
+          "Title": "Save text"
+        }
+      },
+      {
+        "class": "TFontDialog",
+        "name": "FontDialog1",
+        "properties": {
+          "MaxFontSize": 48
+        }
+      },
+      {
+        "class": "TColorDialog",
+        "name": "Colors"
+      },
+      {
+        "class": "TPrinterSetupDialog",
+        "name": "PrinterSetup"
+      },
+      {
+        "class": "TPrintDialog",
+        "name": "PrintDialog1",
+        "properties": {
+          "Copies": 2
+        }
+      },
+      {
+        "class": "TPageSetupDialog",
+        "name": "PageSetupDialog1",
+        "properties": {
+          "MarginLeft": 1000
+        }
+      },
+      {
+        "class": "TFindDialog",
+        "name": "FindDialog1",
+        "properties": {
+          "FindText": "needle"
+        }
+      },
+      {
+        "class": "TReplaceDialog",
+        "name": "ReplaceDialog1",
+        "properties": {
+          "ReplaceText": "thread"
+        }
+      },
+      {
+        "class": "TTaskDialog",
+        "name": "TaskDialog1",
+        "properties": {
+          "Title": "Confirm"
+        }
+      },
+      {
+        "class": "TFileOpenDialog",
+        "name": "OpenFile"
+      },
+      {
+        "class": "TFileSaveDialog",
+        "name": "SaveFile"
+      },
+      {
+        "class": "TTextEdit",
+        "name": "TextEdit1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Text Edit",
+          "Geometry": {
+            "x": 764,
+            "y": 1564
+          },
+          "MaxLength": 40
+        }
+      },
+      {
+        "class": "TComboBox",
+        "name": "ComboBox1",
+        "parent": "Catalog",
+        "properties": {
+          "DropDownCount": 12,
+          "Geometry": {
+            "x": 852,
+            "y": 1564
+          }
+        }
+      },
+      {
+        "class": "TListBox",
+        "name": "ListBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 940,
+            "y": 1564
+          },
+          "Hint": "Choices"
+        }
+      },
+      {
+        "class": "TCheckListBox",
+        "name": "CheckListBox1",
+        "parent": "Catalog",
+        "properties": {
+          "AllowGrayed": true,
+          "Caption": "Check List Box",
+          "Geometry": {
+            "x": 1068,
+            "y": 1564
+          }
+        }
+      },
+      {
+        "class": "TActionList",
+        "name": "Actions"
+      },
+      {
+        "class": "TMainMenu",
+        "name": "Menu"
+      },
+      {
+        "class": "TContextMenu",
+        "name": "Popup"
+      },
+      {
+        "class": "TCustomizeDlg",
+        "name": "Customize"
+      },
+      {
+        "class": "TActionManager",
+        "name": "Manager",
+        "components": [
+          {
+            "class": "TActionBarItem",
+            "name": "ActionBar1",
+            "components": [
+              {
+                "class": "TActionClientItem",
+                "name": "Client1",
+                "properties": {
+                  "Caption": "File",
+                  "KeyTip": "F"
+                }
+              }
+            ]
+          },
+          {
+            "class": "TActionBarItem",
+            "name": "ActionBar2"
+          },
+          {
+            "class": "TActionBarItem",
+            "name": "ActionBar3",
+            "components": [
+              {
+                "class": "TActionClientItem",
+                "name": "Client1",
+                "properties": {
+                  "Control": {
+                    "$ref": "Ribbon1.RibbonPage1.RibbonGroup1.RibbonComboBox1"
+                  }
+                }
+              },
+              {
+                "class": "TActionClientItem",
+                "name": "Client2",
+                "properties": {
+                  "Control": {
+                    "$ref": "Ribbon1.RibbonPage1.RibbonGroup1.RibbonSpinEdit1"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "TStandardColorMap",
+        "name": "StandardColors"
+      },
+      {
+        "class": "TXPColorMap",
+        "name": "XPColors"
+      },
+      {
+        "class": "TTwilightColorMap",
+        "name": "TwilightColors"
+      },
+      {
+        "class": "TFlatLightColorMap",
+        "name": "FlatLightColors"
+      },
+      {
+        "class": "TActionToolBar",
+        "name": "ActionToolBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1196,
+            "y": 1564
+          },
+          "Hint": "Tools"
+        }
+      },
+      {
+        "class": "TActionMainMenuBar",
+        "name": "ActionMainMenuBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1444,
+            "y": 1564
+          },
+          "Visible": false
+        }
+      },
+      {
+        "class": "TPopupActionBar",
+        "name": "PopupBar"
+      },
+      {
+        "class": "TToolBar",
+        "name": "ToolBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1692,
+            "y": 1564
+          },
+          "ShowCaptions": true
+        }
+      },
+      {
+        "class": "TStatusBar",
+        "name": "StatusBar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 1680
+          },
+          "Hint": "Status"
+        }
+      },
+      {
+        "class": "TBalloonHint",
+        "name": "BalloonHint1",
+        "properties": {
+          "Delay": 300
+        }
+      },
+      {
+        "class": "TTaskbar",
+        "name": "Taskbar1",
+        "properties": {
+          "OverlayHint": "Active",
+          "ProgressMaxValue": 100,
+          "ProgressState": "Paused",
+          "ProgressValue": 45
+        }
+      },
+      {
+        "class": "TTrayIcon",
+        "name": "TrayIcon1",
+        "properties": {
+          "Hint": "Status"
+        }
+      },
+      {
+        "class": "THTMLBrowserHelpViewer",
+        "name": "HelpViewer"
+      },
+      {
+        "class": "TAsyncProcess",
+        "name": "AsyncProcess1",
+        "properties": {
+          "Executable": "tool.exe"
+        }
+      },
+      {
+        "class": "THTMLHelpDatabase",
+        "name": "HtmlHelpDatabase1",
+        "properties": {
+          "KeywordPrefix": "dcl"
+        }
+      },
+      {
+        "class": "TPopupNotifier",
+        "name": "PopupNotifier1",
+        "properties": {
+          "Title": "Notice"
+        }
+      },
+      {
+        "class": "TApplicationEvents",
+        "name": "Events"
+      },
+      {
+        "class": "TApplicationProperties",
+        "name": "ApplicationProperties1",
+        "properties": {
+          "HintPause": 600
+        }
+      },
+      {
+        "class": "TIdleTimer",
+        "name": "IdleTimer1",
+        "properties": {
+          "Interval": 2000
+        }
+      },
+      {
+        "class": "TTimer",
+        "name": "Timer1",
+        "properties": {
+          "Interval": 250
+        }
+      },
+      {
+        "class": "TImageList",
+        "name": "Images"
+      },
+      {
+        "class": "TTabControl",
+        "name": "TabControl1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 632,
+            "y": 1680
+          },
+          "Multiline": true
+        }
+      },
+      {
+        "class": "TTabSet",
+        "name": "TabSet1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 840,
+            "y": 1680
+          },
+          "SoftTop": true
+        }
+      },
+      {
+        "class": "TDockTabSet",
+        "name": "DockTabSet1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1048,
+            "y": 1680
+          },
+          "Hint": "Docked"
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "PageControl1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1256,
+            "y": 1680
+          },
+          "Hint": "Pages"
+        }
+      },
+      {
+        "class": "TNotebook",
+        "name": "Notebook1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1344,
+            "y": 1680
+          },
+          "Hint": "Notebook"
+        },
+        "components": [
+          {
+            "class": "TPage",
+            "name": "Page1",
+            "parent": "Notebook1",
+            "properties": {
+              "Caption": "Default"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TScreenTipsManager",
+        "name": "ScreenTipsManager1",
+        "properties": {
+          "Footer": "Press F1 for help"
+        }
+      },
+      {
+        "class": "TScreenTipsPopup",
+        "name": "TipPopup"
+      },
+      {
+        "class": "TCardPanel",
+        "name": "CardPanel1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1504,
+            "y": 1680
+          },
+          "Loop": false
+        },
+        "components": [
+          {
+            "class": "TCard",
+            "name": "Card1",
+            "parent": "CardPanel1",
+            "properties": {
+              "Caption": "Default"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TStackPanel",
+        "name": "StackPanel1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1812,
+            "y": 1680
+          },
+          "Spacing": 4
+        }
+      },
+      {
+        "class": "TOutline",
+        "name": "Outline1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 1888
+          },
+          "Hint": "Outline"
+        }
+      },
+      {
+        "class": "THeader",
+        "name": "Header1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 556,
+            "y": 1888
+          },
+          "Hint": "Sections"
+        }
+      },
+      {
+        "class": "TTabbedNotebook",
+        "name": "TabbedNotebook1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 816,
+            "y": 1888
+          },
+          "TabsPerRow": 4
+        },
+        "components": [
+          {
+            "class": "TPage",
+            "name": "Page1",
+            "parent": "TabbedNotebook1",
+            "properties": {
+              "Caption": "Default"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TFileListBox",
+        "name": "FileListBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1124,
+            "y": 1888
+          },
+          "Mask": "*.txt"
+        }
+      },
+      {
+        "class": "TDirectoryListBox",
+        "name": "DirectoryListBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1252,
+            "y": 1888
+          },
+          "Hint": "Folders"
+        }
+      },
+      {
+        "class": "TDriveComboBox",
+        "name": "DriveComboBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1380,
+            "y": 1888
+          },
+          "Hint": "Drives"
+        }
+      },
+      {
+        "class": "TFilterComboBox",
+        "name": "FilterComboBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Filter": "Text files (*.txt)|*.txt",
+          "Geometry": {
+            "x": 1468,
+            "y": 1888
+          }
+        }
+      },
+      {
+        "class": "TTrendGraph",
+        "name": "TrendGraph1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1556,
+            "y": 1888
+          },
+          "GridRows": 3
+        }
+      },
+      {
+        "class": "TSpinButton",
+        "name": "SpinButton1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1804,
+            "y": 1888
+          },
+          "Hint": "Spin"
+        }
+      },
+      {
+        "class": "TCalendar",
+        "name": "Calendar1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 2148
+          },
+          "ReadOnly": true,
+          "UseCurrentDate": false
+        }
+      },
+      {
+        "class": "TColorGrid",
+        "name": "ColorGrid1",
+        "parent": "Catalog",
+        "properties": {
+          "ForegroundIndex": 3,
+          "Geometry": {
+            "x": 656,
+            "y": 2148
+          }
+        }
+      },
+      {
+        "class": "TDirectoryOutline",
+        "name": "DirectoryOutline1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 764,
+            "y": 2148
+          },
+          "Hint": "Tree"
+        }
+      },
+      {
+        "class": "TCalendarView",
+        "name": "CalendarView1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 896,
+            "y": 2148
+          },
+          "MinYear": 1990
+        }
+      },
+      {
+        "class": "TDatePicker",
+        "name": "DatePicker1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1184,
+            "y": 2148
+          },
+          "MinYear": 1990
+        }
+      },
+      {
+        "class": "TCalendarPicker",
+        "name": "CalendarPicker1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1344,
+            "y": 2148
+          },
+          "Hint": "Pick a date"
+        }
+      },
+      {
+        "class": "TTimePicker",
+        "name": "TimePicker1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1504,
+            "y": 2148
+          },
+          "MinuteIncrement": 5
+        }
+      },
+      {
+        "class": "TNumberBox",
+        "name": "NumberBox1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1664,
+            "y": 2148
+          },
+          "SmallStep": 2
+        }
+      },
+      {
+        "class": "TSplitContainer",
+        "name": "SplitContainer1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1812,
+            "y": 2148
+          },
+          "SplitterWidth": 7
+        },
+        "components": [
+          {
+            "class": "TPanel",
+            "name": "Panel1",
+            "parent": "SplitContainer1"
+          },
+          {
+            "class": "TPanel",
+            "name": "Panel2",
+            "parent": "SplitContainer1"
+          }
+        ]
+      },
+      {
+        "class": "TSplitter",
+        "name": "Splitter1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1972,
+            "y": 2148
+          },
+          "Hint": "Resize"
+        }
+      },
+      {
+        "class": "TTreeView",
+        "name": "TreeView1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 424,
+            "y": 2416
+          },
+          "ReadOnly": true
+        }
+      },
+      {
+        "class": "TListView",
+        "name": "ListView1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 512,
+            "y": 2416
+          },
+          "Hint": "Items",
+          "Items": [
+            {
+              "key": "paused",
+              "text": "Unavailable",
+              "enabled": false
+            }
+          ]
+        }
+      },
+      {
+        "class": "TGestureListView",
+        "name": "GestureListView1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 600,
+            "y": 2416
+          },
+          "Hint": "Gestures"
+        }
+      },
+      {
+        "class": "TGestureRecorder",
+        "name": "GestureRecorder1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 848,
+            "y": 2416
+          },
+          "Hint": "Record"
+        }
+      },
+      {
+        "class": "TGesturePreview",
+        "name": "GesturePreview1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1056,
+            "y": 2416
+          },
+          "Hint": "Preview"
+        }
+      },
+      {
+        "class": "TTouchKeyboard",
+        "name": "TouchKeyboard1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1264,
+            "y": 2416
+          },
+          "RepeatDelay": 450
+        }
+      },
+      {
+        "class": "TPropertyGrid",
+        "name": "PropertyGrid1",
+        "parent": "Catalog",
+        "properties": {
+          "Caption": "Property Grid",
+          "Divider": 90,
+          "Geometry": {
+            "x": 1932,
+            "y": 2416
+          }
+        }
+      },
+      {
+        "class": "TCategoryPanelGroup",
+        "name": "CategoryPanelGroup1",
+        "parent": "Catalog",
+        "properties": {
+          "Geometry": {
+            "x": 1048,
+            "y": 320
+          },
+          "HeaderHeight": 28
+        }
+      },
+      {
+        "class": "TRibbon",
+        "name": "Ribbon1",
+        "parent": "Catalog",
+        "properties": {
+          "ActionManager": {
+            "$ref": "Manager"
+          },
+          "Geometry": {
+            "x": 424,
+            "y": 2636
+          },
+          "UseCustomFrame": false
+        },
+        "components": [
+          {
+            "class": "TRibbonPage",
+            "name": "RibbonPage1",
+            "parent": "Ribbon1",
+            "properties": {
+              "Caption": "Default"
+            },
+            "components": [
+              {
+                "class": "TRibbonGroup",
+                "name": "RibbonGroup1",
+                "parent": "Ribbon1.RibbonPage1",
+                "properties": {
+                  "ActionBar": {
+                    "$ref": "Manager.ActionBar3"
+                  },
+                  "Caption": "Group",
+                  "Geometry": {
+                    "x": 8,
+                    "y": 8
+                  },
+                  "KeyTip": "G"
+                },
+                "components": [
+                  {
+                    "class": "TRibbonComboBox",
+                    "name": "RibbonComboBox1",
+                    "parent": "Ribbon1.RibbonPage1.RibbonGroup1",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8
+                      },
+                      "Hint": "Zoom"
+                    }
+                  },
+                  {
+                    "class": "TRibbonSpinEdit",
+                    "name": "RibbonSpinEdit1",
+                    "parent": "Ribbon1.RibbonPage1.RibbonGroup1",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8
+                      },
+                      "Hint": "Size"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "TCategoryPanel",
+        "name": "CategoryPanel1",
+        "parent": "CategoryPanelGroup1",
+        "properties": {
+          "Caption": "General",
+          "Geometry": {
+            "x": 8,
+            "y": 8
+          }
+        }
+      },
+      {
+        "class": "TRibbonApplicationMenuBar",
+        "name": "RibbonApplicationMenuBar1",
+        "parent": "Ribbon1",
+        "properties": {
+          "ActionBar": {
+            "$ref": "Manager.ActionBar1"
+          },
+          "Geometry": {
+            "x": 8,
+            "y": 8
+          },
+          "Hint": "File"
+        }
+      },
+      {
+        "class": "TRibbonQuickAccessToolbar",
+        "name": "RibbonQuickAccessToolbar1",
+        "parent": "Ribbon1",
+        "properties": {
+          "ActionBar": {
+            "$ref": "Manager.ActionBar2"
+          },
+          "Geometry": {
+            "x": 8,
+            "y": 8
+          },
+          "Hint": "Quick"
+        }
+      }
+    ]
+  }
+}

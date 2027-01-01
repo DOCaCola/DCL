@@ -1,0 +1,404 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Animation",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Animation",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 211,
+            "height": 32
+          },
+          "Caption": "Animation and activity",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 115,
+            "height": 32
+          },
+          "Caption": "<a id=\"Media\">#Media</a>   <a id=\"Feedback\">#Feedback</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Animation",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Activity indicators in their three styles run while the page is open, next to a frame animation clip.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Animation",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Studio activity"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Extra large indicators"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TActivityIndicator",
+                    "name": "Dots",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 12,
+                        "width": 64,
+                        "height": 64
+                      },
+                      "IndicatorType": "MomentumDots",
+                      "IndicatorSize": "Large"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "DotsLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 82,
+                        "width": 120,
+                        "height": 20
+                      },
+                      "Caption": "Uploading proofs",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TActivityIndicator",
+                    "name": "Sector",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 144,
+                        "y": 12,
+                        "width": 64,
+                        "height": 64
+                      },
+                      "IndicatorType": "RotatingSector",
+                      "IndicatorSize": "Large"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "SectorLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 144,
+                        "y": 82,
+                        "width": 120,
+                        "height": 20
+                      },
+                      "Caption": "Rendering pages",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TActivityIndicator",
+                    "name": "Ring",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 272,
+                        "y": 12,
+                        "width": 64,
+                        "height": 64
+                      },
+                      "IndicatorType": "SectorRing",
+                      "IndicatorSize": "Large"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "RingLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 272,
+                        "y": 82,
+                        "width": 120,
+                        "height": 20
+                      },
+                      "Caption": "Syncing fonts",
+                      "TextColor": "GrayText"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ClipLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 120,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": "Press run",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TAnimate",
+                    "name": "Frames",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 144,
+                        "width": 176,
+                        "height": 90
+                      },
+                      "Center": true,
+                      "Transparent": false
+                    },
+                    "events": {
+                      "OnDpiChanged": "FramesDpiChanged"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Play",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 152,
+                        "width": 120,
+                        "height": 28
+                      },
+                      "Caption": "Pause clip"
+                    },
+                    "events": {
+                      "OnClick": "PlayPauseClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ClipState",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 188,
+                        "width": 260,
+                        "height": 20
+                      },
+                      "Caption": "The clip loops while the page is open.",
+                      "TextColor": "GrayText"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Empty",
+    "components": [
+      {
+        "class": "TPaintData",
+        "name": "Style"
+      }
+    ]
+  }
+}

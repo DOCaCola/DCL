@@ -1,0 +1,453 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "MediaPlayer",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "MediaPlayer",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 32
+          },
+          "Caption": "Media player",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 48,
+            "height": 32
+          },
+          "Caption": "<a id=\"Media\">#Media</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "MediaPlayer",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Play a short press clip, step through its frames and read what the media device can do and how long its track is.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "MediaPlayer",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Press clip"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Count in frames"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "AutoRewind",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Rewind before playing",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "AutoRewindClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Screen",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 10,
+                        "width": 208,
+                        "height": 150
+                      },
+                      "ShowCaption": false,
+                      "BevelOuter": "Lowered"
+                    }
+                  },
+                  {
+                    "class": "TMediaPlayer",
+                    "name": "Player",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 168,
+                        "width": 208,
+                        "height": 30
+                      },
+                      "VisibleButtons": [
+                        "Play",
+                        "Pause",
+                        "Stop",
+                        "Prev",
+                        "Step",
+                        "Back"
+                      ],
+                      "Display": {
+                        "$ref": "Views.Example.Demo.Screen"
+                      }
+                    },
+                    "events": {
+                      "OnPostClick": "PlayerPostClick",
+                      "OnNotify": "PlayerNotify"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CapabilitiesTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 8,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": "Capabilities",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CanPlay",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 30,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": ""
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CanStep",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 50,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": ""
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "UsesWindow",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 70,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": ""
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CanRecord",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 90,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": ""
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "CanEject",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 110,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": ""
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TrackTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 140,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": "Track",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Length",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 162,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": ""
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Position",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 240,
+                        "y": 182,
+                        "width": 200,
+                        "height": 20
+                      },
+                      "Caption": ""
+                    }
+                  },
+                  {
+                    "class": "TTimer",
+                    "name": "Clock",
+                    "properties": {
+                      "Interval": 200,
+                      "Enabled": false
+                    },
+                    "events": {
+                      "OnTimer": "ClockTick"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

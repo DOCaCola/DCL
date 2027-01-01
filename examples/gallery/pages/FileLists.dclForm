@@ -1,0 +1,590 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "FileLists",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "FileLists",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 178,
+            "height": 32
+          },
+          "Caption": "File and folder lists",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 113,
+            "height": 32
+          },
+          "Caption": "<a id=\"Lists\">#Lists</a>   <a id=\"Navigation\">#Navigation</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "FileLists",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Browse a folder of page proofs with linked folder, file and filter lists, or type a path with suggestions. Choose which files the list includes.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "FileLists",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Proof folder"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 280
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show hidden files"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ShowSystem",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show system files"
+                    },
+                    "events": {
+                      "OnClick": "ShowSystemClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ShowFolders",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 98,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show folders"
+                    },
+                    "events": {
+                      "OnClick": "ShowFoldersClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ReadOnlyOnly",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 126,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Only read-only files"
+                    },
+                    "events": {
+                      "OnClick": "ReadOnlyOnlyClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ShowIcons",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 154,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show file icons",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "ShowIconsClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ReadOnlyPaths",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 182,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Read-only paths"
+                    },
+                    "events": {
+                      "OnClick": "ReadOnlyPathsClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "SuggestionsLabel",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 218,
+                        "width": 160,
+                        "height": 18
+                      },
+                      "Caption": "Path suggestions"
+                    }
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Suggestions",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 238,
+                        "width": 160
+                      },
+                      "Items": [
+                        "None",
+                        "Suggest",
+                        "Append",
+                        "SuggestAppend"
+                      ],
+                      "SelectedIndex": 1
+                    },
+                    "events": {
+                      "OnSelectionChange": "SuggestionsChanged"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "FoldersLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 180,
+                        "height": 18
+                      },
+                      "Caption": "Folders"
+                    }
+                  },
+                  {
+                    "class": "TDirectoryListBox",
+                    "name": "Folders",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 28,
+                        "width": 180,
+                        "height": 150
+                      },
+                      "FileList": {
+                        "$ref": "Views.Example.Demo.Files"
+                      },
+                      "DirLabel": {
+                        "$ref": "Views.Example.Demo.Path"
+                      }
+                    },
+                    "events": {
+                      "OnChange": "FolderChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FilesLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 8,
+                        "width": 200,
+                        "height": 18
+                      },
+                      "Caption": "Files"
+                    }
+                  },
+                  {
+                    "class": "TFileListBox",
+                    "name": "Files",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 28,
+                        "width": 514,
+                        "height": 150
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ],
+                      "FileEdit": {
+                        "$ref": "Views.Example.Demo.FileName"
+                      },
+                      "ShowGlyphs": true
+                    },
+                    "events": {
+                      "OnChange": "FileChanged"
+                    }
+                  },
+                  {
+                    "class": "TFilterComboBox",
+                    "name": "Filter",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 188,
+                        "width": 180
+                      },
+                      "FileList": {
+                        "$ref": "Views.Example.Demo.Files"
+                      },
+                      "Filter": "All files (*.*)|*.*|Proofs (*.pdf)|*.pdf|Text (*.txt)|*.txt"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "FileName",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 188,
+                        "width": 514,
+                        "height": 26
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Path",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 222,
+                        "width": 706,
+                        "height": 18
+                      },
+                      "TextColor": "GrayText",
+                      "EllipsisPosition": "Path",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FolderPathLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 260,
+                        "width": 180,
+                        "height": 18
+                      },
+                      "Caption": "Folder path"
+                    }
+                  },
+                  {
+                    "class": "TPathEdit",
+                    "name": "FolderPath",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 256,
+                        "width": 514,
+                        "height": 26
+                      },
+                      "PathKind": "Folder",
+                      "DialogTitle": "Choose a proof folder",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "events": {
+                      "OnChange": "FolderPathChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FilePathLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 294,
+                        "width": 180,
+                        "height": 18
+                      },
+                      "Caption": "File path"
+                    }
+                  },
+                  {
+                    "class": "TPathEdit",
+                    "name": "FilePath",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 290,
+                        "width": 514,
+                        "height": 26
+                      },
+                      "DialogTitle": "Choose a proof",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "events": {
+                      "OnChange": "FilePathChanged"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "PathHint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 208,
+                        "y": 324,
+                        "width": 514,
+                        "height": 36
+                      },
+                      "Caption": "Type a path, or press F4 or the … button to choose one. An existing folder opens in the lists above, and the lists fill in both paths.",
+                      "TextColor": "GrayText",
+                      "WordWrap": true,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,688 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "DataGridStored",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "DataGridStored",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 170,
+            "height": 32
+          },
+          "Caption": "Stored rows",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 78,
+            "height": 32
+          },
+          "Caption": "<a id=\"Data\">#Data</a>   <a id=\"Text\">#Text</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "DataGridStored",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "A league table stored in the form, club colors included, with editing, sorting and filtering on the stored records and recent form drawn as dots.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "DataGridStored",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "League table"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Rank by points"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Unbeaten",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 68,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Unbeaten in the last five"
+                    },
+                    "events": {
+                      "OnClick": "UnbeatenClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "FormDots",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 94,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Form as colored dots",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "FormDotsClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ClubsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 130,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Clubs",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "AddClub",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 154,
+                        "width": 170,
+                        "height": 28
+                      },
+                      "Caption": "Add a club"
+                    },
+                    "events": {
+                      "OnClick": "AddClubClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "RemoveClub",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 188,
+                        "width": 170,
+                        "height": 28
+                      },
+                      "Caption": "Remove the club"
+                    },
+                    "events": {
+                      "OnClick": "RemoveClubClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Reset",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 234,
+                        "width": 170,
+                        "height": 28
+                      },
+                      "Caption": "Reset from the form"
+                    },
+                    "events": {
+                      "OnClick": "ResetClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "TableTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 400,
+                        "height": 20
+                      },
+                      "Caption": "Westland League after matchday 15",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Hint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 30,
+                        "width": 706,
+                        "height": 18
+                      },
+                      "Caption": "Press F2 to edit a result. Played and points follow won, drawn and lost. Click a heading to sort.",
+                      "TextColor": "GrayText",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ],
+                      "EllipsisPosition": "End"
+                    }
+                  },
+                  {
+                    "class": "TDataGrid",
+                    "name": "League",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 54,
+                        "width": 706,
+                        "height": 388
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "GridLines": true,
+                      "AlternatingRows": true,
+                      "Columns": [
+                        {
+                          "caption": "Club",
+                          "width": 160,
+                          "field": 0
+                        },
+                        {
+                          "caption": "Colors",
+                          "width": 52,
+                          "alignment": "Center",
+                          "kind": "Integer",
+                          "presentation": "Color",
+                          "field": 10
+                        },
+                        {
+                          "caption": "P",
+                          "width": 40,
+                          "kind": "Integer",
+                          "field": 1
+                        },
+                        {
+                          "caption": "W",
+                          "width": 40,
+                          "kind": "Integer",
+                          "field": 2
+                        },
+                        {
+                          "caption": "D",
+                          "width": 40,
+                          "kind": "Integer",
+                          "field": 3
+                        },
+                        {
+                          "caption": "L",
+                          "width": 40,
+                          "kind": "Integer",
+                          "field": 4
+                        },
+                        {
+                          "caption": "GF",
+                          "width": 44,
+                          "kind": "Integer",
+                          "field": 5
+                        },
+                        {
+                          "caption": "GA",
+                          "width": 44,
+                          "kind": "Integer",
+                          "field": 6
+                        },
+                        {
+                          "caption": "Pts",
+                          "width": 48,
+                          "kind": "Integer",
+                          "field": 7
+                        },
+                        {
+                          "caption": "Last five",
+                          "width": 92,
+                          "field": 8
+                        },
+                        {
+                          "caption": "Next match",
+                          "width": 96,
+                          "kind": "Date",
+                          "format": "ddd d MMM",
+                          "field": 9
+                        }
+                      ],
+                      "Rows": [
+                        "Ashford Rovers",
+                        "15",
+                        "8",
+                        "3",
+                        "4",
+                        "27",
+                        "19",
+                        "27",
+                        "L W W D W",
+                        "2026-12-20",
+                        "7219220",
+                        "Brackenridge Forest",
+                        "15",
+                        "3",
+                        "4",
+                        "8",
+                        "14",
+                        "21",
+                        "13",
+                        "D D L L W",
+                        "2026-12-20",
+                        "3302425",
+                        "Castleton Rangers",
+                        "15",
+                        "6",
+                        "5",
+                        "4",
+                        "20",
+                        "18",
+                        "23",
+                        "D W D L W",
+                        "2026-12-19",
+                        "13127710",
+                        "Eastfield Albion",
+                        "15",
+                        "7",
+                        "3",
+                        "5",
+                        "24",
+                        "20",
+                        "24",
+                        "W L L W D",
+                        "2026-12-20",
+                        "3283320",
+                        "Fairhaven Sporting",
+                        "15",
+                        "5",
+                        "4",
+                        "6",
+                        "19",
+                        "20",
+                        "19",
+                        "W L D D L",
+                        "2026-12-19",
+                        "1341675",
+                        "Greystone United",
+                        "15",
+                        "3",
+                        "2",
+                        "10",
+                        "13",
+                        "28",
+                        "11",
+                        "L W L L D",
+                        "2026-12-19",
+                        "8550510",
+                        "Harbour City FC",
+                        "15",
+                        "11",
+                        "3",
+                        "1",
+                        "34",
+                        "12",
+                        "36",
+                        "W W D W W",
+                        "2026-12-19",
+                        "15116900",
+                        "Highmoor Celtic",
+                        "15",
+                        "4",
+                        "4",
+                        "7",
+                        "16",
+                        "19",
+                        "16",
+                        "D L D W D",
+                        "2026-12-19",
+                        "5936640",
+                        "Kingsbridge Town",
+                        "15",
+                        "8",
+                        "5",
+                        "2",
+                        "25",
+                        "13",
+                        "29",
+                        "W D D W W",
+                        "2026-12-19",
+                        "2629320",
+                        "Lowmarsh Town",
+                        "15",
+                        "2",
+                        "2",
+                        "11",
+                        "12",
+                        "30",
+                        "8",
+                        "L D L L L",
+                        "2026-12-20",
+                        "2012400",
+                        "Millbrook Wanderers",
+                        "15",
+                        "7",
+                        "5",
+                        "3",
+                        "22",
+                        "17",
+                        "26",
+                        "D D W L W",
+                        "2026-12-19",
+                        "9187940",
+                        "Northgate United",
+                        "15",
+                        "10",
+                        "3",
+                        "2",
+                        "31",
+                        "14",
+                        "33",
+                        "W L W W D",
+                        "2026-12-19",
+                        "2959400",
+                        "Oakham Borough",
+                        "15",
+                        "5",
+                        "5",
+                        "5",
+                        "18",
+                        "17",
+                        "20",
+                        "D D L W D",
+                        "2026-12-20",
+                        "15462640",
+                        "Port Ellis",
+                        "15",
+                        "4",
+                        "3",
+                        "8",
+                        "15",
+                        "24",
+                        "15",
+                        "L L W D L",
+                        "2026-12-22",
+                        "11182080",
+                        "Riverside Athletic",
+                        "15",
+                        "9",
+                        "4",
+                        "2",
+                        "28",
+                        "15",
+                        "31",
+                        "D W W D W",
+                        "2026-12-20",
+                        "55290",
+                        "Saltcombe Athletic",
+                        "15",
+                        "1",
+                        "0",
+                        "14",
+                        "9",
+                        "36",
+                        "3",
+                        "L L W L L",
+                        "2026-12-19",
+                        "9853670",
+                        "Stonebridge FC",
+                        "15",
+                        "5",
+                        "3",
+                        "7",
+                        "17",
+                        "21",
+                        "18",
+                        "L W L D W",
+                        "2026-12-20",
+                        "2642050",
+                        "Westbridge City",
+                        "15",
+                        "6",
+                        "4",
+                        "5",
+                        "21",
+                        "21",
+                        "22",
+                        "L D W W L",
+                        "2026-12-22",
+                        "3980920"
+                      ]
+                    },
+                    "events": {
+                      "OnBeginEdit": "EditStarting",
+                      "OnValidateEdit": "ValidateResult",
+                      "OnEndEdit": "ResultEdited",
+                      "OnCellStyle": "StylePoints",
+                      "OnSortChange": "TableSorted",
+                      "OnDrawCell": "DrawForm"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

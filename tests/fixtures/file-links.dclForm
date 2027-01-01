@@ -1,0 +1,74 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "FileLinks",
+    "components": [
+      {
+        "class": "TFileListBox",
+        "name": "Files",
+        "parent": "FileLinks",
+        "properties": {
+          "Geometry": {
+            "x": 205,
+            "y": 10,
+            "width": 180,
+            "height": 90
+          },
+          "ShowGlyphs": true,
+          "Mask": "*.txt",
+          "FileEdit": {
+            "$ref": "FileName"
+          }
+        }
+      },
+      {
+        "class": "TDirectoryListBox",
+        "name": "Directories",
+        "parent": "FileLinks",
+        "properties": {
+          "Geometry": {
+            "x": 10,
+            "y": 10,
+            "width": 180,
+            "height": 90
+          },
+          "DirLabel": {
+            "$ref": "Path"
+          },
+          "FileList": {
+            "$ref": "Files"
+          }
+        }
+      },
+      {
+        "class": "TTextEdit",
+        "name": "FileName",
+        "parent": "FileLinks",
+        "properties": {
+          "Geometry": {
+            "x": 205,
+            "y": 110,
+            "width": 180,
+            "height": 24
+          },
+          "Caption": "Choose a file"
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Path",
+        "parent": "FileLinks",
+        "properties": {
+          "Geometry": {
+            "x": 10,
+            "y": 110,
+            "width": 180,
+            "height": 24
+          },
+          "Caption": "Current folder"
+        }
+      }
+    ]
+  }
+}

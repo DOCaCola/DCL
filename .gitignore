@@ -1,0 +1,15 @@
+# Local build output
+/build/
+/out/
+/artifacts/
+
+# Local editor and toolchain state
+/.vs/
+/.vscode/
+CMakeUserPresets.json
+*.user
+*.suo
+
+# Local instructions belong outside this repository
+/AGENTS.md
+/Agents.md

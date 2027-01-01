@@ -1,0 +1,35 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "MeterForm",
+    "properties": {
+      "Geometry": {
+        "clientWidth": 520,
+        "clientHeight": 300
+      },
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TExampleMeter",
+        "name": "Meter",
+        "parent": "MeterForm",
+        "properties": {
+          "Caption": "Compiled application meter",
+          "Emphasized": true,
+          "Geometry": {
+            "x": 12,
+            "y": 12,
+            "width": 180,
+            "height": 64
+          },
+          "Level": 65
+        },
+        "events": {
+          "OnLevelChange": "LevelChanged"
+        }
+      }
+    ]
+  }
+}

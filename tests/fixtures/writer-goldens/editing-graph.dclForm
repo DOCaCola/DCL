@@ -1,0 +1,39 @@
+{
+  "version": 10,
+  "root": {
+    "class": "EditingForm",
+    "name": "Main",
+    "components": [
+      {
+        "class": "EditingButton",
+        "name": "Button1",
+        "parent": "Panel1",
+        "events": {
+          "OnClick": "OnApply"
+        }
+      },
+      {
+        "class": "EditingButton",
+        "name": "Button2",
+        "parent": "Main",
+        "events": {
+          "OnClick": "OnApply"
+        }
+      },
+      {
+        "class": "EditingPanel",
+        "name": "Panel1",
+        "parent": "Main"
+      },
+      {
+        "class": "EditingData",
+        "name": "Data1",
+        "properties": {
+          "Link": {
+            "$ref": "Panel1"
+          }
+        }
+      }
+    ]
+  }
+}

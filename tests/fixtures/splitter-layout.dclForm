@@ -1,0 +1,81 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "SplitterOracle",
+    "properties": {
+      "Caption": "Splitter oracle",
+      "Geometry": {
+        "clientWidth": 600
+      },
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Host",
+        "parent": "SplitterOracle",
+        "properties": {
+          "Align": "Client"
+        },
+        "components": [
+          {
+            "class": "TSplitter",
+            "name": "Divider",
+            "parent": "Host",
+            "properties": {
+              "ClientPane": {
+                "$ref": "Host.Client"
+              },
+              "EdgePane": {
+                "$ref": "Host.Edge"
+              }
+            },
+            "events": {
+              "OnMoved": "Moved"
+            }
+          },
+          {
+            "class": "TPanel",
+            "name": "Client",
+            "parent": "Host",
+            "properties": {
+              "Align": "Client",
+              "MinWidth": 100
+            }
+          },
+          {
+            "class": "TPanel",
+            "name": "Edge",
+            "parent": "Host",
+            "properties": {
+              "Align": "Left",
+              "Geometry": {
+                "width": 240
+              },
+              "MinWidth": 120
+            },
+            "components": [
+              {
+                "class": "TLabel",
+                "name": "EdgeLabel",
+                "parent": "Host.Edge",
+                "properties": {
+                  "Align": "Top",
+                  "Caption": "Edge content"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "zOrder": {
+    "Host": [
+      "Host.Client",
+      "Host.Edge",
+      "Host.Divider"
+    ]
+  }
+}

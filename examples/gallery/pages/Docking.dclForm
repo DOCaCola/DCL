@@ -1,0 +1,508 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Docking",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Docking",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 103,
+            "height": 32
+          },
+          "Caption": "Dock sites",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 119,
+            "height": 32
+          },
+          "Caption": "<a id=\"Layout\">#Layout</a>   <a id=\"Container\">#Container</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Docking",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Drag a pane caption onto the guides to rearrange the tools, drop it in the centre to tab it, or pin it to auto-hide.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Docking",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Layout tools"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Tab the panes"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Commands",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 468,
+                        "height": 42
+                      },
+                      "ShowCaption": false,
+                      "Align": "Bottom"
+                    },
+                    "components": [
+                      {
+                        "class": "TButton",
+                        "name": "Reset",
+                        "parent": "Views.Example.Demo.Commands",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 12,
+                            "width": 120,
+                            "height": 28
+                          },
+                          "Caption": "Restore panes"
+                        },
+                        "events": {
+                          "OnClick": "RestorePanesClick"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "Site",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "ShowCaption": false,
+                      "DockSite": true,
+                      "UseDockManager": true,
+                      "Align": "Client"
+                    },
+                    "components": [
+                      {
+                        "class": "TPanel",
+                        "name": "Layers",
+                        "parent": "Views.Example.Demo.Site",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 150,
+                            "height": 120
+                          },
+                          "ShowCaption": false,
+                          "DragKind": "Dock",
+                          "DragMode": "Automatic",
+                          "LRDockWidth": 220,
+                          "TBDockHeight": 120,
+                          "Caption": "Layers"
+                        },
+                        "components": [
+                          {
+                            "class": "TListBox",
+                            "name": "List",
+                            "parent": "Views.Example.Demo.Site.Layers",
+                            "properties": {
+                              "Align": "Client",
+                              "BorderStyle": "None",
+                              "Items": [
+                                "Title type",
+                                "Masthead",
+                                "Cover photo",
+                                "Background tint",
+                                "Guides"
+                              ]
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "class": "TPanel",
+                        "name": "Swatches",
+                        "parent": "Views.Example.Demo.Site",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 150,
+                            "height": 120
+                          },
+                          "ShowCaption": false,
+                          "DragKind": "Dock",
+                          "DragMode": "Automatic",
+                          "LRDockWidth": 220,
+                          "TBDockHeight": 120,
+                          "Caption": "Swatches"
+                        },
+                        "components": [
+                          {
+                            "class": "TShape",
+                            "name": "Swatch0",
+                            "parent": "Views.Example.Demo.Site.Swatches",
+                            "properties": {
+                              "Geometry": {
+                                "x": 10,
+                                "y": 10,
+                                "width": 28,
+                                "height": 28
+                              },
+                              "Shape": "RoundSquare",
+                              "Brush": {
+                                "color": "#264653"
+                              },
+                              "Pen": {
+                                "color": "#264653"
+                              }
+                            }
+                          },
+                          {
+                            "class": "TShape",
+                            "name": "Swatch1",
+                            "parent": "Views.Example.Demo.Site.Swatches",
+                            "properties": {
+                              "Geometry": {
+                                "x": 46,
+                                "y": 10,
+                                "width": 28,
+                                "height": 28
+                              },
+                              "Shape": "RoundSquare",
+                              "Brush": {
+                                "color": "#2A9D8F"
+                              },
+                              "Pen": {
+                                "color": "#2A9D8F"
+                              }
+                            }
+                          },
+                          {
+                            "class": "TShape",
+                            "name": "Swatch2",
+                            "parent": "Views.Example.Demo.Site.Swatches",
+                            "properties": {
+                              "Geometry": {
+                                "x": 82,
+                                "y": 10,
+                                "width": 28,
+                                "height": 28
+                              },
+                              "Shape": "RoundSquare",
+                              "Brush": {
+                                "color": "#E9C46A"
+                              },
+                              "Pen": {
+                                "color": "#E9C46A"
+                              }
+                            }
+                          },
+                          {
+                            "class": "TShape",
+                            "name": "Swatch3",
+                            "parent": "Views.Example.Demo.Site.Swatches",
+                            "properties": {
+                              "Geometry": {
+                                "x": 10,
+                                "y": 46,
+                                "width": 28,
+                                "height": 28
+                              },
+                              "Shape": "RoundSquare",
+                              "Brush": {
+                                "color": "#F4A261"
+                              },
+                              "Pen": {
+                                "color": "#F4A261"
+                              }
+                            }
+                          },
+                          {
+                            "class": "TShape",
+                            "name": "Swatch4",
+                            "parent": "Views.Example.Demo.Site.Swatches",
+                            "properties": {
+                              "Geometry": {
+                                "x": 46,
+                                "y": 46,
+                                "width": 28,
+                                "height": 28
+                              },
+                              "Shape": "RoundSquare",
+                              "Brush": {
+                                "color": "#E76F51"
+                              },
+                              "Pen": {
+                                "color": "#E76F51"
+                              }
+                            }
+                          },
+                          {
+                            "class": "TShape",
+                            "name": "Swatch5",
+                            "parent": "Views.Example.Demo.Site.Swatches",
+                            "properties": {
+                              "Geometry": {
+                                "x": 82,
+                                "y": 46,
+                                "width": 28,
+                                "height": 28
+                              },
+                              "Shape": "RoundSquare",
+                              "Brush": {
+                                "color": "#8AB17D"
+                              },
+                              "Pen": {
+                                "color": "#8AB17D"
+                              }
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "class": "TPanel",
+                        "name": "Notes",
+                        "parent": "Views.Example.Demo.Site",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 150,
+                            "height": 120
+                          },
+                          "ShowCaption": false,
+                          "DragKind": "Dock",
+                          "DragMode": "Automatic",
+                          "LRDockWidth": 220,
+                          "TBDockHeight": 120,
+                          "Caption": "Notes"
+                        },
+                        "components": [
+                          {
+                            "class": "TTextEdit",
+                            "name": "Text",
+                            "parent": "Views.Example.Demo.Site.Notes",
+                            "properties": {
+                              "Align": "Client",
+                              "Multiline": true,
+                              "Border": false,
+                              "Caption": "Cover: keep the masthead clear of the photo crop."
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

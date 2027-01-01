@@ -1,0 +1,14 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "AppointmentForm",
+    "components": [
+      {
+        "class": "TMonthCalendar",
+        "name": "Calendar",
+        "parent": "AppointmentForm"
+      }
+    ]
+  }
+}

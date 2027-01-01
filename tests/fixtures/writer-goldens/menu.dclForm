@@ -1,0 +1,88 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "ActionForm",
+    "properties": {
+      "ActionList": {
+        "$ref": "Actions"
+      },
+      "MainMenu": {
+        "$ref": "MainMenu"
+      },
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TMainMenu",
+        "name": "MainMenu",
+        "events": {
+          "OnOpening": "Opening"
+        },
+        "components": [
+          {
+            "class": "TMenuItem",
+            "name": "File",
+            "properties": {
+              "Caption": "&File",
+              "Kind": "Submenu"
+            },
+            "components": [
+              {
+                "class": "TMenuItem",
+                "name": "RunItem",
+                "properties": {
+                  "Action": {
+                    "$ref": "Actions.FirstAction"
+                  },
+                  "Caption": "Local run",
+                  "Checked": true,
+                  "Enabled": false
+                },
+                "events": {
+                  "OnClick": "Click"
+                }
+              },
+              {
+                "class": "TMenuItem",
+                "name": "Separator",
+                "properties": {
+                  "Kind": "Separator"
+                }
+              }
+            ]
+          },
+          {
+            "class": "TMenuItem",
+            "name": "Empty",
+            "properties": {
+              "Kind": "Submenu"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TActionList",
+        "name": "Actions",
+        "components": [
+          {
+            "class": "TAction",
+            "name": "FirstAction",
+            "properties": {
+              "Caption": "Run",
+              "Shortcut": "Ctrl+Shift+S"
+            }
+          },
+          {
+            "class": "TAction",
+            "name": "SecondAction",
+            "properties": {
+              "Caption": "Run",
+              "Shortcut": "Ctrl+Num +"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

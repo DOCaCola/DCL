@@ -1,0 +1,34 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "TextForm",
+    "components": [
+      {
+        "class": "TCheckListBox",
+        "name": "Checks",
+        "parent": "TextForm",
+        "properties": {
+          "AllowGrayed": true,
+          "CheckedIndices": [
+            1
+          ],
+          "DisabledIndices": [
+            2
+          ],
+          "GrayedIndices": [
+            2
+          ],
+          "Items": [
+            "Duplicate",
+            "Duplicate",
+            ""
+          ],
+          "SelectedIndices": [
+            0
+          ]
+        }
+      }
+    ]
+  }
+}

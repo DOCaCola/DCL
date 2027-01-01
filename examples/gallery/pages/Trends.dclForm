@@ -1,0 +1,546 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Trends",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Trends",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 121,
+            "height": 32
+          },
+          "Caption": "Trend graph",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 107,
+            "height": 32
+          },
+          "Caption": "<a id=\"Data\">#Data</a>   <a id=\"Feedback\">#Feedback</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Trends",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "A live press dashboard: three filled series with a target line, adjustable fill and scale, drawn antialiased or aliased.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Trends",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Press throughput"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Aliased drawing"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Tiles",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 468,
+                        "height": 60
+                      },
+                      "ShowCaption": false,
+                      "Align": "Top"
+                    },
+                    "components": [
+                      {
+                        "class": "TShape",
+                        "name": "OffsetMark",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 2,
+                            "width": 4,
+                            "height": 44
+                          },
+                          "Shape": "Rectangle",
+                          "Brush": {
+                            "color": "#2A9D8F"
+                          },
+                          "Pen": {
+                            "color": "#2A9D8F"
+                          }
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "OffsetTitle",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 0,
+                            "width": 150,
+                            "height": 18
+                          },
+                          "Caption": "Offset press",
+                          "TextColor": "GrayText"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "OffsetValue",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 18,
+                            "width": 150,
+                            "height": 30
+                          },
+                          "Caption": "0% load",
+                          "Font": {
+                            "family": "Segoe UI",
+                            "pointSize": 14,
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "class": "TShape",
+                        "name": "DigitalMark",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 170,
+                            "y": 2,
+                            "width": 4,
+                            "height": 44
+                          },
+                          "Shape": "Rectangle",
+                          "Brush": {
+                            "color": "#E9A23B"
+                          },
+                          "Pen": {
+                            "color": "#E9A23B"
+                          }
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "DigitalTitle",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 182,
+                            "y": 0,
+                            "width": 150,
+                            "height": 18
+                          },
+                          "Caption": "Digital press",
+                          "TextColor": "GrayText"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "DigitalValue",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 182,
+                            "y": 18,
+                            "width": 150,
+                            "height": 30
+                          },
+                          "Caption": "0% load",
+                          "Font": {
+                            "family": "Segoe UI",
+                            "pointSize": 14,
+                            "weight": 600
+                          }
+                        }
+                      },
+                      {
+                        "class": "TShape",
+                        "name": "WideMark",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 340,
+                            "y": 2,
+                            "width": 4,
+                            "height": 44
+                          },
+                          "Shape": "Rectangle",
+                          "Brush": {
+                            "color": "#E76F51"
+                          },
+                          "Pen": {
+                            "color": "#E76F51"
+                          }
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "WideTitle",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 352,
+                            "y": 0,
+                            "width": 150,
+                            "height": 18
+                          },
+                          "Caption": "Wide format",
+                          "TextColor": "GrayText"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "WideValue",
+                        "parent": "Views.Example.Demo.Tiles",
+                        "properties": {
+                          "Geometry": {
+                            "x": 352,
+                            "y": 18,
+                            "width": 150,
+                            "height": 30
+                          },
+                          "Caption": "0% load",
+                          "Font": {
+                            "family": "Segoe UI",
+                            "pointSize": 14,
+                            "weight": 600
+                          }
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "Controls",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 468,
+                        "height": 44
+                      },
+                      "ShowCaption": false,
+                      "Align": "Bottom"
+                    },
+                    "components": [
+                      {
+                        "class": "TButton",
+                        "name": "Run",
+                        "parent": "Views.Example.Demo.Controls",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 14,
+                            "width": 100,
+                            "height": 28
+                          },
+                          "Caption": "Pause"
+                        },
+                        "events": {
+                          "OnClick": "PauseResumeClick"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "ScaleLabel",
+                        "parent": "Views.Example.Demo.Controls",
+                        "properties": {
+                          "Geometry": {
+                            "x": 116,
+                            "y": 19,
+                            "width": 40,
+                            "height": 20
+                          },
+                          "Caption": "Scale"
+                        }
+                      },
+                      {
+                        "class": "TComboBox",
+                        "name": "Scale",
+                        "parent": "Views.Example.Demo.Controls",
+                        "properties": {
+                          "Geometry": {
+                            "x": 156,
+                            "y": 15,
+                            "width": 130
+                          },
+                          "Items": [
+                            "Fixed 0–100",
+                            "Automatic"
+                          ],
+                          "SelectedIndex": 0
+                        },
+                        "events": {
+                          "OnSelectionChange": "ScaleChanged"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "FillLabel",
+                        "parent": "Views.Example.Demo.Controls",
+                        "properties": {
+                          "Geometry": {
+                            "x": 304,
+                            "y": 19,
+                            "width": 30,
+                            "height": 20
+                          },
+                          "Caption": "Fill"
+                        }
+                      },
+                      {
+                        "class": "TTrackBar",
+                        "name": "Fill",
+                        "parent": "Views.Example.Demo.Controls",
+                        "properties": {
+                          "Geometry": {
+                            "x": 334,
+                            "y": 14,
+                            "width": 160,
+                            "height": 30
+                          },
+                          "Max": 100,
+                          "Position": 30
+                        },
+                        "events": {
+                          "OnChange": "Opacity"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TTrendGraph",
+                    "name": "Graph",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Align": "Client"
+                    }
+                  },
+                  {
+                    "class": "TTimer",
+                    "name": "Clock",
+                    "properties": {
+                      "Enabled": false,
+                      "Interval": 250
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

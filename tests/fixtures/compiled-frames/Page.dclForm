@@ -1,0 +1,109 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Layout",
+    "properties": {
+      "Geometry": {
+        "width": 760,
+        "height": 430
+      }
+    },
+    "components": [
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Layout",
+        "properties": {
+          "Align": "Client"
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Example"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Stretch",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 54,
+                        "width": 569,
+                        "height": 202
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "Corner",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 626,
+                        "y": 310,
+                        "width": 38,
+                        "height": 26
+                      },
+                      "Anchors": [
+                        "Right",
+                        "Bottom"
+                      ]
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 64,
+                    "height": 36
+                  },
+                  "Align": "Right"
+                }
+              },
+              {
+                "class": "TPanel",
+                "name": "Tools",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 64,
+                    "height": 36
+                  },
+                  "Align": "Bottom"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

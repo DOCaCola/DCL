@@ -1,0 +1,432 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Tray",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Tray",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 243,
+            "height": 32
+          },
+          "Caption": "Tray icon and notifications",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 122,
+            "height": 32
+          },
+          "Caption": "<a id=\"Nonvisual\">#Nonvisual</a>   <a id=\"System\">#System</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Tray",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Add an icon to the notification area and send a balloon with your own title and message.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Tray",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Notification area"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Use warning balloon"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TShape",
+                    "name": "StateMark",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 14,
+                        "width": 12,
+                        "height": 12
+                      },
+                      "Shape": "Circle",
+                      "Brush": {
+                        "color": "GrayText"
+                      },
+                      "Pen": {
+                        "color": "GrayText"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "State",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 36,
+                        "y": 10,
+                        "width": 300,
+                        "height": 22
+                      },
+                      "Caption": "Tray icon hidden",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Toggle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 40,
+                        "width": 120,
+                        "height": 28
+                      },
+                      "Caption": "Show tray icon"
+                    },
+                    "events": {
+                      "OnClick": "ShowIconClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Upload",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 148,
+                        "y": 40,
+                        "width": 140,
+                        "height": 28
+                      },
+                      "Caption": "Upload proofs",
+                      "Enabled": false
+                    },
+                    "events": {
+                      "OnClick": "UploadProofsClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TitleLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 84,
+                        "width": 220,
+                        "height": 18
+                      },
+                      "Caption": "Balloon title"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "BalloonTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 104,
+                        "width": 220,
+                        "height": 26
+                      },
+                      "Caption": "Proof monitor"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "MessageLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 252,
+                        "y": 84,
+                        "width": 222,
+                        "height": 18
+                      },
+                      "Caption": "Message"
+                    }
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "BalloonText",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 252,
+                        "y": 104,
+                        "width": 470,
+                        "height": 26
+                      },
+                      "Caption": "The cover proof is ready for review.",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Notify",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 144,
+                        "width": 120,
+                        "height": 28
+                      },
+                      "Caption": "Send balloon"
+                    },
+                    "events": {
+                      "OnClick": "SendBalloonClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Hint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 148,
+                        "y": 149,
+                        "width": 574,
+                        "height": 40
+                      },
+                      "Caption": "Click the icon in the notification area to log its OnClick event.",
+                      "TextColor": "GrayText",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ],
+                      "WordWrap": true,
+                      "AutoSize": true
+                    }
+                  },
+                  {
+                    "class": "TTrayIcon",
+                    "name": "Icon",
+                    "properties": {
+                      "Hint": "Gallery proof monitor",
+                      "BalloonTitle": "Proof monitor",
+                      "BalloonHint": "The current proof is ready.",
+                      "BalloonFlags": "Info"
+                    },
+                    "events": {
+                      "OnAnimate": "IconAnimate"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+struct TAccessiblePassiveEventsTag
+{
+};
+
+struct TAccessibleFirstSnapshotTag
+{
+};

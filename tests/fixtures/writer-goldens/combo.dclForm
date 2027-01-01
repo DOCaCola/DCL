@@ -1,0 +1,20 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "TextForm",
+    "components": [
+      {
+        "class": "TComboBox",
+        "name": "ComboBox1",
+        "parent": "TextForm",
+        "properties": {
+          "Items": [
+            "first",
+            "✓ 😀"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "StatusForm",
+    "properties": {
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TStatusBar",
+        "name": "StatusBar",
+        "parent": "StatusForm",
+        "properties": {
+          "Panels": [
+            {
+              "text": "Ready",
+              "width": 120
+            },
+            {
+              "text": "Warning",
+              "kind": "Warning"
+            }
+          ]
+        },
+        "events": {
+          "OnPanelDoubleClick": "PanelActivated"
+        }
+      }
+    ]
+  }
+}

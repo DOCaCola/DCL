@@ -1,0 +1,652 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "DataGridEditing",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "DataGridEditing",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 65,
+            "height": 32
+          },
+          "Caption": "Editing and totals",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 78,
+            "height": 32
+          },
+          "Caption": "<a id=\"Data\">#Data</a>   <a id=\"Text\">#Text</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "DataGridEditing",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Conference registrations with an editor per column, direct input in check box, slider and star cells, and totals that follow each change.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "DataGridEditing",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Registrations"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Lock speaker rows"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "AllowAdd",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 67,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Register walk-ins",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "AllowAddClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ViewTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 102,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Appearance",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Indicator",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 126,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Row indicator"
+                    },
+                    "events": {
+                      "OnClick": "IndicatorClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "HorizontalLines",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 151,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Horizontal lines",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "LinesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "VerticalLines",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 176,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Vertical lines",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "LinesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Stripes",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 201,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Alternating rows"
+                    },
+                    "events": {
+                      "OnClick": "StripesClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "FeeTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 236,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Fee footer",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "FeeSum",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 260,
+                        "width": 170,
+                        "height": 24
+                      },
+                      "Caption": "Total",
+                      "Checked": true
+                    },
+                    "events": {
+                      "OnClick": "FeeFooterClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "FeeAverage",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 284,
+                        "width": 170,
+                        "height": 24
+                      },
+                      "Caption": "Average"
+                    },
+                    "events": {
+                      "OnClick": "FeeFooterClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "FeeLargest",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 308,
+                        "width": 170,
+                        "height": 24
+                      },
+                      "Caption": "Largest"
+                    },
+                    "events": {
+                      "OnClick": "FeeFooterClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "ConferenceTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 400,
+                        "height": 20
+                      },
+                      "Caption": "DevDays 2027, 8 to 11 March",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Hint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 30,
+                        "width": 706,
+                        "height": 18
+                      },
+                      "Caption": "F2 or typing edits a cell, and a click sets Paid, Discount and Experience. Type a name into the last row to register a walk-in.",
+                      "TextColor": "GrayText",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ],
+                      "EllipsisPosition": "End"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "UnpaidOnly",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 54,
+                        "width": 92,
+                        "height": 28
+                      },
+                      "Caption": "Unpaid only"
+                    },
+                    "events": {
+                      "OnClick": "UnpaidOnlyClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "ShowAll",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 114,
+                        "y": 54,
+                        "width": 92,
+                        "height": 28
+                      },
+                      "Caption": "Show all"
+                    },
+                    "events": {
+                      "OnClick": "ShowAllClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Reset",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 218,
+                        "y": 54,
+                        "width": 150,
+                        "height": 28
+                      },
+                      "Caption": "Reset registrations"
+                    },
+                    "events": {
+                      "OnClick": "ResetClick"
+                    }
+                  },
+                  {
+                    "class": "TDataGrid",
+                    "name": "Attendees",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 90,
+                        "width": 706,
+                        "height": 352
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "Columns": [
+                        {
+                          "caption": "Badge",
+                          "width": 52,
+                          "frozen": true,
+                          "kind": "Integer",
+                          "format": "F0",
+                          "editor": "ReadOnly",
+                          "footer": "Text",
+                          "footerText": "Totals",
+                          "allowFilter": false,
+                          "field": 0
+                        },
+                        {
+                          "caption": "Name",
+                          "width": 116,
+                          "frozen": true,
+                          "footer": "Count",
+                          "allowFilter": false,
+                          "field": 1
+                        },
+                        {
+                          "caption": "Paid",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Integer",
+                          "presentation": "CheckBox",
+                          "footer": "Sum",
+                          "allowFilter": false,
+                          "field": 9
+                        },
+                        {
+                          "caption": "Ticket",
+                          "width": 72,
+                          "editor": "Combo",
+                          "field": 2
+                        },
+                        {
+                          "caption": "Fee",
+                          "width": 84,
+                          "kind": "Currency",
+                          "format": "C2",
+                          "editor": "ReadOnly",
+                          "footer": "Sum",
+                          "allowFilter": false,
+                          "field": 10
+                        },
+                        {
+                          "caption": "Discount (%)",
+                          "width": 96,
+                          "alignment": "Center",
+                          "kind": "Integer",
+                          "presentation": "Slider",
+                          "allowFilter": false,
+                          "field": 8
+                        },
+                        {
+                          "caption": "Arrival",
+                          "width": 84,
+                          "kind": "Date",
+                          "format": "ddd d MMM",
+                          "field": 3
+                        },
+                        {
+                          "caption": "Nights",
+                          "width": 50,
+                          "kind": "Integer",
+                          "footer": "Sum",
+                          "allowFilter": false,
+                          "field": 4
+                        },
+                        {
+                          "caption": "Experience",
+                          "width": 98,
+                          "alignment": "Center",
+                          "kind": "Integer",
+                          "presentation": "Rating",
+                          "allowFilter": false,
+                          "field": 11
+                        },
+                        {
+                          "caption": "Workshops",
+                          "width": 124,
+                          "editor": "CheckCombo",
+                          "allowFilter": false,
+                          "field": 5
+                        },
+                        {
+                          "caption": "Notes",
+                          "width": 90,
+                          "editor": "PopupMemo",
+                          "allowFilter": false,
+                          "field": 6
+                        },
+                        {
+                          "caption": "Sponsor",
+                          "width": 96,
+                          "editor": "Lookup",
+                          "field": 7
+                        },
+                        {
+                          "caption": "Contact",
+                          "width": 64,
+                          "presentation": "Hyperlink",
+                          "allowFilter": false,
+                          "field": 12
+                        }
+                      ],
+                      "AllowFiltering": true,
+                      "AllowUserToAddRows": true,
+                      "GridLines": true,
+                      "DefaultRowHeight": 24
+                    },
+                    "events": {
+                      "OnBeginEdit": "EditStarting",
+                      "OnValidateEdit": "ValidateEdit",
+                      "OnEndEdit": "EditEnded",
+                      "OnFilterChange": "FilterChanged",
+                      "OnCellClick": "ContactClicked"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

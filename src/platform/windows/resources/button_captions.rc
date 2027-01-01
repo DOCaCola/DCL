@@ -1,0 +1,38 @@
+#pragma code_page(65001)
+#include <winres.h>
+
+LANGUAGE LANG_NEUTRAL, SUBLANG_NEUTRAL
+STRINGTABLE
+BEGIN
+    28301 "&OK"
+    28302 "&Cancel"
+    28303 "&Help"
+    28304 "&Yes"
+    28305 "&No"
+    28306 "&Close"
+    28307 "&Abort"
+    28308 "&Retry"
+    28309 "&Ignore"
+    28310 "&All"
+    28311 "Search"
+    28312 "Clear"
+    28313 "Voice search"
+END
+
+LANGUAGE LANG_GERMAN, SUBLANG_GERMAN
+STRINGTABLE
+BEGIN
+    28301 "&OK"
+    28302 "&Abbrechen"
+    28303 "&Hilfe"
+    28304 "&Ja"
+    28305 "&Nein"
+    28306 "&Schließen"
+    28307 "&Abbrechen"
+    28308 "&Wiederholen"
+    28309 "&Ignorieren"
+    28310 "&Alle"
+    28311 "Suchen"
+    28312 "Löschen"
+    28313 "Sprachsuche"
+END

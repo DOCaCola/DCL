@@ -1,0 +1,14 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "AppointmentForm",
+    "components": [
+      {
+        "class": "TSpeedButton",
+        "name": "Speed",
+        "parent": "AppointmentForm"
+      }
+    ]
+  }
+}

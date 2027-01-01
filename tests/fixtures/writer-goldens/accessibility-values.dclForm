@@ -1,0 +1,29 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Accessibility",
+    "components": [
+      {
+        "class": "TAccessibleData",
+        "name": "Automatic"
+      },
+      {
+        "class": "TAccessibleData",
+        "name": "ExplicitEmpty",
+        "properties": {
+          "Role": "Text",
+          "Text": ""
+        }
+      },
+      {
+        "class": "TAccessibleData",
+        "name": "Unicode",
+        "properties": {
+          "Role": "MenuItem",
+          "Text": "é 字 🌍\n\"quoted\""
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2163 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Workbench",
+    "properties": {
+      "ActionList": {
+        "$ref": "Actions"
+      },
+      "AutoScroll": true,
+      "CancelButton": {
+        "$ref": "Local"
+      },
+      "Caption": "Component Workbench",
+      "DefaultButton": {
+        "$ref": "Apply"
+      },
+      "Font": {
+        "family": "Segoe UI",
+        "pointSize": 9.375
+      },
+      "Geometry": {
+        "x": 0,
+        "y": 0,
+        "clientWidth": 1000,
+        "clientHeight": 760
+      },
+      "HorzScrollBar": {
+        "increment": 16,
+        "margin": 4,
+        "tracking": true,
+        "visible": false
+      },
+      "KeyPreview": true,
+      "MainMenu": {
+        "$ref": "Commands"
+      },
+      "VertScrollBar": {
+        "increment": 24,
+        "margin": 6,
+        "tracking": true,
+        "visible": false
+      }
+    },
+    "events": {
+      "OnClick": "Root_OnClick",
+      "OnDblClick": "Root_OnDblClick",
+      "OnKeyDown": "Root_OnKeyDown",
+      "OnKeyPress": "Root_OnKeyPress",
+      "OnKeyUp": "Root_OnKeyUp",
+      "OnMouseDown": "Root_OnMouseDown",
+      "OnMouseEnter": "Root_OnMouseEnter",
+      "OnMouseLeave": "Root_OnMouseLeave",
+      "OnMouseMove": "Root_OnMouseMove",
+      "OnMouseUp": "Root_OnMouseUp"
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Content",
+        "parent": "Viewport",
+        "properties": {
+          "Caption": "Controls",
+          "Geometry": {
+            "x": 12,
+            "y": 44,
+            "width": 620,
+            "height": 672
+          },
+          "ContextMenu": {
+            "$ref": "Context"
+          }
+        },
+        "events": {
+          "OnClick": "Content_OnClick",
+          "OnDblClick": "Content_OnDblClick",
+          "OnEnter": "Content_OnEnter",
+          "OnExit": "Content_OnExit",
+          "OnMouseDown": "Content_OnMouseDown",
+          "OnMouseEnter": "Content_OnMouseEnter",
+          "OnMouseLeave": "Content_OnMouseLeave",
+          "OnMouseMove": "Content_OnMouseMove",
+          "OnMouseUp": "Content_OnMouseUp"
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Heading",
+        "parent": "Content",
+        "properties": {
+          "Caption": "Direct Component Library",
+          "Geometry": {
+            "x": 20,
+            "y": 16,
+            "width": 260
+          }
+        },
+        "events": {
+          "OnClick": "Heading_OnClick",
+          "OnDblClick": "Heading_OnDblClick",
+          "OnMouseDown": "Heading_OnMouseDown",
+          "OnMouseEnter": "Heading_OnMouseEnter",
+          "OnMouseLeave": "Heading_OnMouseLeave",
+          "OnMouseMove": "Heading_OnMouseMove",
+          "OnMouseUp": "Heading_OnMouseUp"
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "Apply",
+        "parent": "Content",
+        "properties": {
+          "Action": {
+            "$ref": "Actions.Run"
+          },
+          "Caption": "&Apply",
+          "Geometry": {
+            "x": 21,
+            "y": 54,
+            "width": 115,
+            "height": 33
+          },
+          "ModalResult": "Accepted"
+        },
+        "events": {
+          "OnClick": "Apply_OnClick",
+          "OnEnter": "Apply_OnEnter",
+          "OnExit": "Apply_OnExit",
+          "OnKeyDown": "Apply_OnKeyDown",
+          "OnKeyPress": "Apply_OnKeyPress",
+          "OnKeyUp": "Apply_OnKeyUp",
+          "OnMouseDown": "Apply_OnMouseDown",
+          "OnMouseEnter": "Apply_OnMouseEnter",
+          "OnMouseLeave": "Apply_OnMouseLeave",
+          "OnMouseMove": "Apply_OnMouseMove",
+          "OnMouseUp": "Apply_OnMouseUp"
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "Local",
+        "parent": "Content",
+        "properties": {
+          "Caption": "&Local",
+          "Geometry": {
+            "x": 150,
+            "y": 54,
+            "width": 110,
+            "height": 32
+          },
+          "Hint": "A local command without an Action"
+        },
+        "events": {
+          "OnClick": "Local_OnClick"
+        }
+      },
+      {
+        "class": "TTextEdit",
+        "name": "Notes",
+        "parent": "Content",
+        "properties": {
+          "AutoHideVerticalScroll": true,
+          "BackgroundColor": "InfoBackground",
+          "Caption": "Workbench notes",
+          "Geometry": {
+            "x": 20,
+            "y": 102,
+            "width": 280,
+            "height": 100
+          },
+          "MaxLength": 256,
+          "Multiline": true,
+          "VerticalScroll": true
+        },
+        "events": {
+          "OnAccept": "Notes_OnAccept",
+          "OnCancel": "Notes_OnCancel",
+          "OnClick": "Notes_OnClick",
+          "OnDblClick": "Notes_OnDblClick",
+          "OnEditChange": "Notes_OnEditChange",
+          "OnEnter": "Notes_OnEnter",
+          "OnExit": "Notes_OnExit",
+          "OnKeyDown": "Notes_OnKeyDown",
+          "OnKeyPress": "Notes_OnKeyPress",
+          "OnKeyUp": "Notes_OnKeyUp",
+          "OnMouseDown": "Notes_OnMouseDown",
+          "OnMouseEnter": "Notes_OnMouseEnter",
+          "OnMouseLeave": "Notes_OnMouseLeave",
+          "OnMouseMove": "Notes_OnMouseMove",
+          "OnMouseUp": "Notes_OnMouseUp"
+        }
+      },
+      {
+        "class": "TComboBox",
+        "name": "Mode",
+        "parent": "Content",
+        "properties": {
+          "DropDownHeight": 200,
+          "Geometry": {
+            "x": 20,
+            "y": 218,
+            "width": 250
+          },
+          "Items": [
+            "First",
+            "Second",
+            "Third"
+          ],
+          "SelectedIndex": 2
+        },
+        "events": {
+          "OnClick": "Mode_OnClick",
+          "OnDblClick": "Mode_OnDblClick",
+          "OnEditChange": "Mode_OnEditChange",
+          "OnEnter": "Mode_OnEnter",
+          "OnExit": "Mode_OnExit",
+          "OnKeyDown": "Mode_OnKeyDown",
+          "OnKeyPress": "Mode_OnKeyPress",
+          "OnKeyUp": "Mode_OnKeyUp",
+          "OnMouseEnter": "Mode_OnMouseEnter",
+          "OnMouseLeave": "Mode_OnMouseLeave",
+          "OnSelectionChange": "Mode_OnSelectionChange"
+        }
+      },
+      {
+        "class": "TListBox",
+        "name": "Choices",
+        "parent": "Content",
+        "properties": {
+          "Geometry": {
+            "x": 20,
+            "y": 264,
+            "width": 280,
+            "height": 120
+          },
+          "Items": [
+            "First",
+            "Second",
+            "Third"
+          ],
+          "SelectedIndices": [
+            1
+          ]
+        },
+        "events": {
+          "OnClick": "Choices_OnClick",
+          "OnDblClick": "Choices_OnDblClick",
+          "OnEnter": "Choices_OnEnter",
+          "OnExit": "Choices_OnExit",
+          "OnKeyDown": "Choices_OnKeyDown",
+          "OnKeyPress": "Choices_OnKeyPress",
+          "OnKeyUp": "Choices_OnKeyUp",
+          "OnMouseDown": "Choices_OnMouseDown",
+          "OnMouseEnter": "Choices_OnMouseEnter",
+          "OnMouseLeave": "Choices_OnMouseLeave",
+          "OnMouseMove": "Choices_OnMouseMove",
+          "OnMouseUp": "Choices_OnMouseUp",
+          "OnSelectionChange": "Choices_OnSelectionChange"
+        }
+      },
+      {
+        "class": "TTreeView",
+        "name": "Navigation",
+        "parent": "Content",
+        "properties": {
+          "Geometry": {
+            "x": 330,
+            "y": 54,
+            "width": 260,
+            "height": 170
+          },
+          "Images": {
+            "$ref": "Images"
+          },
+          "SelectedNode": {
+            "$ref": "Navigation.ChildNode"
+          }
+        },
+        "events": {
+          "OnActivate": "Navigation_OnActivate",
+          "OnClick": "Navigation_OnClick",
+          "OnDblClick": "Navigation_OnDblClick",
+          "OnEnter": "Navigation_OnEnter",
+          "OnExit": "Navigation_OnExit",
+          "OnKeyDown": "Navigation_OnKeyDown",
+          "OnKeyPress": "Navigation_OnKeyPress",
+          "OnKeyUp": "Navigation_OnKeyUp",
+          "OnMouseDown": "Navigation_OnMouseDown",
+          "OnMouseEnter": "Navigation_OnMouseEnter",
+          "OnMouseLeave": "Navigation_OnMouseLeave",
+          "OnMouseMove": "Navigation_OnMouseMove",
+          "OnMouseUp": "Navigation_OnMouseUp",
+          "OnSelectionChange": "Navigation_OnSelectionChange"
+        },
+        "components": [
+          {
+            "class": "TTreeNode",
+            "name": "FirstNode",
+            "properties": {
+              "Expanded": true,
+              "ImageIndex": 0,
+              "Text": "Controls"
+            },
+            "events": {
+              "OnExpandedChange": "FirstNode_OnExpandedChange"
+            }
+          },
+          {
+            "class": "TTreeNode",
+            "name": "ChildNode",
+            "properties": {
+              "ImageIndex": 2,
+              "ParentNode": {
+                "$ref": "Navigation.FirstNode"
+              },
+              "SelectedImageIndex": 1,
+              "Text": "Button"
+            },
+            "events": {
+              "OnExpandedChange": "ChildNode_OnExpandedChange"
+            }
+          },
+          {
+            "class": "TTreeNode",
+            "name": "SecondNode",
+            "properties": {
+              "NodeOrder": 1,
+              "Text": "Commands"
+            },
+            "events": {
+              "OnExpandedChange": "SecondNode_OnExpandedChange"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TListView",
+        "name": "Records",
+        "parent": "Content",
+        "properties": {
+          "Columns": [
+            {
+              "text": "Component",
+              "width": 120
+            },
+            {
+              "text": "Value"
+            }
+          ],
+          "FocusedKey": "run",
+          "Geometry": {
+            "x": 330,
+            "y": 250,
+            "width": 260,
+            "height": 160
+          },
+          "Groups": [
+            {
+              "key": "controls",
+              "text": "Controls"
+            },
+            {
+              "key": "commands",
+              "text": "Commands"
+            }
+          ],
+          "IconSpacingHeight": 80,
+          "IconSpacingWidth": 92,
+          "Items": [
+            {
+              "key": "button",
+              "text": "Button",
+              "groupKey": "commands",
+              "subItems": [
+                "Configured"
+              ]
+            },
+            {
+              "key": "run",
+              "text": "Run command",
+              "groupKey": "controls",
+              "imageIndex": 2,
+              "subItems": [
+                "Configured"
+              ]
+            }
+          ],
+          "LargeImages": {
+            "$ref": "Images"
+          },
+          "MultiSelect": true,
+          "SelectedKey": "button",
+          "SmallImages": {
+            "$ref": "Images"
+          }
+        },
+        "events": {
+          "OnActivate": "Records_OnActivate",
+          "OnBackgroundClick": "Records_OnBackgroundClick",
+          "OnClick": "Records_OnClick",
+          "OnDblClick": "Records_OnDblClick",
+          "OnEnter": "Records_OnEnter",
+          "OnExit": "Records_OnExit",
+          "OnKeyDown": "Records_OnKeyDown",
+          "OnKeyPress": "Records_OnKeyPress",
+          "OnKeyUp": "Records_OnKeyUp",
+          "OnMouseDown": "Records_OnMouseDown",
+          "OnMouseEnter": "Records_OnMouseEnter",
+          "OnMouseLeave": "Records_OnMouseLeave",
+          "OnMouseMove": "Records_OnMouseMove",
+          "OnMouseUp": "Records_OnMouseUp",
+          "OnSelectionChange": "Records_OnSelectionChange"
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Pages",
+        "parent": "Content",
+        "properties": {
+          "ActivePage": {
+            "$ref": "Pages.Overview"
+          },
+          "Geometry": {
+            "x": 330,
+            "y": 436,
+            "width": 260,
+            "height": 90
+          }
+        },
+        "events": {
+          "OnEnter": "Pages_OnEnter",
+          "OnExit": "Pages_OnExit",
+          "OnMouseDown": "Pages_OnMouseDown",
+          "OnMouseEnter": "Pages_OnMouseEnter",
+          "OnMouseLeave": "Pages_OnMouseLeave",
+          "OnMouseMove": "Pages_OnMouseMove",
+          "OnMouseUp": "Pages_OnMouseUp",
+          "OnPageChange": "Pages_OnPageChange"
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Overview",
+            "parent": "Pages",
+            "properties": {
+              "Caption": "Overview"
+            },
+            "events": {
+              "OnEnter": "Overview_OnEnter",
+              "OnExit": "Overview_OnExit",
+              "OnMouseDown": "Overview_OnMouseDown",
+              "OnMouseEnter": "Overview_OnMouseEnter",
+              "OnMouseLeave": "Overview_OnMouseLeave",
+              "OnMouseMove": "Overview_OnMouseMove",
+              "OnMouseUp": "Overview_OnMouseUp"
+            },
+            "components": [
+              {
+                "class": "TLabel",
+                "name": "OverviewText",
+                "parent": "Pages.Overview",
+                "properties": {
+                  "Caption": "First page",
+                  "Geometry": {
+                    "x": 8,
+                    "y": 8,
+                    "width": 180,
+                    "height": 20
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "Details",
+            "parent": "Pages",
+            "properties": {
+              "Caption": "Details"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TPropertyGrid",
+        "name": "BoundInspector",
+        "parent": "Viewport",
+        "properties": {
+          "Caption": "Property Grid",
+          "Divider": 144,
+          "Geometry": {
+            "x": 660,
+            "y": 44,
+            "width": 300,
+            "height": 280
+          },
+          "Target": {
+            "$ref": "Meter"
+          }
+        },
+        "events": {
+          "OnAccepted": "BoundInspector_OnAccepted",
+          "OnClick": "BoundInspector_OnClick",
+          "OnDblClick": "BoundInspector_OnDblClick",
+          "OnEnter": "BoundInspector_OnEnter",
+          "OnError": "BoundInspector_OnError",
+          "OnExit": "BoundInspector_OnExit",
+          "OnKeyDown": "BoundInspector_OnKeyDown",
+          "OnKeyPress": "BoundInspector_OnKeyPress",
+          "OnKeyUp": "BoundInspector_OnKeyUp",
+          "OnMouseDown": "BoundInspector_OnMouseDown",
+          "OnMouseEnter": "BoundInspector_OnMouseEnter",
+          "OnMouseLeave": "BoundInspector_OnMouseLeave",
+          "OnMouseMove": "BoundInspector_OnMouseMove",
+          "OnMouseUp": "BoundInspector_OnMouseUp",
+          "OnSelectionChange": "BoundInspector_OnSelectionChange"
+        }
+      },
+      {
+        "class": "TPropertyGrid",
+        "name": "ApplicationRows",
+        "parent": "Viewport",
+        "properties": {
+          "Caption": "Property Grid",
+          "Divider": 140,
+          "Geometry": {
+            "x": 660,
+            "y": 340,
+            "width": 300,
+            "height": 130
+          }
+        },
+        "events": {
+          "OnAccepted": "ApplicationRows_OnAccepted",
+          "OnError": "ApplicationRows_OnError",
+          "OnSelectionChange": "ApplicationRows_OnSelectionChange"
+        }
+      },
+      {
+        "class": "TExampleMeter",
+        "name": "Meter",
+        "parent": "Viewport",
+        "properties": {
+          "Emphasized": true,
+          "Geometry": {
+            "x": 660,
+            "y": 490,
+            "width": 300,
+            "height": 64
+          },
+          "Level": 65
+        },
+        "events": {
+          "OnClick": "Meter_OnClick",
+          "OnDblClick": "Meter_OnDblClick",
+          "OnEnter": "Meter_OnEnter",
+          "OnExit": "Meter_OnExit",
+          "OnKeyDown": "Meter_OnKeyDown",
+          "OnKeyPress": "Meter_OnKeyPress",
+          "OnKeyUp": "Meter_OnKeyUp",
+          "OnLevelChange": "Meter_OnLevelChange",
+          "OnMouseDown": "Meter_OnMouseDown",
+          "OnMouseEnter": "Meter_OnMouseEnter",
+          "OnMouseLeave": "Meter_OnMouseLeave",
+          "OnMouseMove": "Meter_OnMouseMove",
+          "OnMouseUp": "Meter_OnMouseUp"
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "EdgePane",
+        "parent": "LayoutHost",
+        "properties": {
+          "Align": "Left",
+          "Caption": "Layout pane",
+          "Geometry": {
+            "x": -20,
+            "y": 138,
+            "width": 92,
+            "height": 40
+          },
+          "MinWidth": 48
+        }
+      },
+      {
+        "class": "TSplitter",
+        "name": "Divider",
+        "parent": "LayoutHost",
+        "properties": {
+          "ClientPane": {
+            "$ref": "ClientPane"
+          },
+          "EdgePane": {
+            "$ref": "EdgePane"
+          },
+          "Geometry": {
+            "x": 640,
+            "y": 44,
+            "width": 6,
+            "height": 510
+          }
+        },
+        "events": {
+          "OnMoved": "Divider_OnMoved"
+        }
+      },
+      {
+        "class": "TComponent",
+        "name": "Data"
+      },
+      {
+        "class": "TImageList",
+        "name": "Images",
+        "properties": {
+          "Images": [
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAYagMeiWXwAAAPtpQ0NQRENMIGxpbmVhciBSR0IAAHicY2Bg/OPi7KPAJMDAkJtXUhTk7qQQERmlwP6KgYuBhwEMEpOLC3yD3UJAbJDaktTiEgYU8O0aAyOIvqwLkmcgDXCmpBYnA+kPQFyYXFAENJsxBcgWKy8pALFrgGyRIqCjgOwJIHY6hL0ExE6CsHeA1YQEOQPZZ4BsvnQI+w6InQRhvwGxoXaBgDjIrTmZeamJRQogb6dlVpSUFqWS6HoiQElqBTi8YGGnkJJYkgjkg8IZogIRfgix/MUMDBbfGBiYJyLEkqYwMGxvZWCQuIMQU1nIwMAPFNt2Jbm0qAxqJSPIOEJ8AABESjQPLdEAAAAAKnpUWHRDb21tZW50AAB4nHNx9lFIrUhMLlFIzEvOzMlJLKpUSKosSS0GAHAQCS938l1qAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            },
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAG0lEQVR4nGOINhVkoARTpHnUgFEDRg0YTAYAALm5oQGIhuCiAAAAAElFTkSuQmCC"
+                }
+              ]
+            },
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "class": "TActionList",
+        "name": "Actions",
+        "properties": {
+          "Images": {
+            "$ref": "Images"
+          }
+        },
+        "components": [
+          {
+            "class": "TAction",
+            "name": "Run",
+            "properties": {
+              "Caption": "&Run command",
+              "Checked": true,
+              "Hint": "Run the Workbench command",
+              "ImageIndex": 0,
+              "Shortcut": "Ctrl+R"
+            },
+            "events": {
+              "OnExecute": "Run_OnExecute",
+              "OnUpdate": "Run_OnUpdate"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TMainMenu",
+        "name": "Commands",
+        "events": {
+          "OnOpening": "Commands_OnOpening"
+        },
+        "components": [
+          {
+            "class": "TMenuItem",
+            "name": "File",
+            "properties": {
+              "Caption": "&File",
+              "Kind": "Submenu"
+            },
+            "components": [
+              {
+                "class": "TMenuItem",
+                "name": "MenuRun",
+                "properties": {
+                  "Action": {
+                    "$ref": "Actions.Run"
+                  }
+                },
+                "events": {
+                  "OnClick": "MenuRun_OnClick"
+                }
+              },
+              {
+                "class": "TMenuItem",
+                "name": "MenuSeparator",
+                "properties": {
+                  "Kind": "Separator"
+                }
+              },
+              {
+                "class": "TMenuItem",
+                "name": "MenuLocal",
+                "properties": {
+                  "Caption": "&Local Workbench command"
+                },
+                "events": {
+                  "OnClick": "MenuLocal_OnClick"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "TContextMenu",
+        "name": "Context",
+        "events": {
+          "OnOpening": "Context_OnOpening"
+        },
+        "components": [
+          {
+            "class": "TMenuItem",
+            "name": "ContextRun",
+            "properties": {
+              "Action": {
+                "$ref": "Actions.Run"
+              }
+            },
+            "events": {
+              "OnClick": "ContextRun_OnClick"
+            }
+          },
+          {
+            "class": "TMenuItem",
+            "name": "ContextSeparator",
+            "properties": {
+              "Kind": "Separator"
+            }
+          },
+          {
+            "class": "TMenuItem",
+            "name": "ContextMore",
+            "properties": {
+              "Caption": "&More",
+              "Kind": "Submenu"
+            },
+            "components": [
+              {
+                "class": "TMenuItem",
+                "name": "ContextLocal",
+                "properties": {
+                  "Caption": "&Local"
+                },
+                "events": {
+                  "OnClick": "ContextLocal_OnClick"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "class": "TToolBar",
+        "name": "Tools",
+        "parent": "Workbench",
+        "properties": {
+          "Geometry": {
+            "x": 6,
+            "y": 22
+          },
+          "Images": {
+            "$ref": "Images"
+          },
+          "ShowCaptions": true
+        },
+        "events": {
+          "OnClick": "Tools_OnClick",
+          "OnDblClick": "Tools_OnDblClick",
+          "OnEnter": "Tools_OnEnter",
+          "OnExit": "Tools_OnExit",
+          "OnHotItemChange": "Tools_OnHotItemChange",
+          "OnMouseDown": "Tools_OnMouseDown",
+          "OnMouseEnter": "Tools_OnMouseEnter",
+          "OnMouseLeave": "Tools_OnMouseLeave",
+          "OnMouseMove": "Tools_OnMouseMove",
+          "OnMouseUp": "Tools_OnMouseUp"
+        },
+        "components": [
+          {
+            "class": "TToolBarButton",
+            "name": "ToolRun",
+            "properties": {
+              "Action": {
+                "$ref": "Actions.Run"
+              }
+            },
+            "events": {
+              "OnClick": "ToolRun_OnClick"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "ToolSeparator",
+            "properties": {
+              "Style": "Separator"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "ToolCheck",
+            "properties": {
+              "Caption": "Workbench check",
+              "Checked": true,
+              "ImageIndex": 1,
+              "Style": "Check"
+            },
+            "events": {
+              "OnClick": "ToolCheck_OnClick"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "ToolGroup",
+            "properties": {
+              "Caption": "Group",
+              "Checked": true,
+              "Style": "CheckGroup"
+            },
+            "events": {
+              "OnClick": "ToolGroup_OnClick"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "ToolMore",
+            "properties": {
+              "Caption": "More",
+              "DropDownMenu": {
+                "$ref": "Context"
+              },
+              "Style": "DropDown"
+            },
+            "events": {
+              "OnClick": "ToolMore_OnClick"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TStatusBar",
+        "name": "Status",
+        "parent": "Workbench",
+        "properties": {
+          "Geometry": {
+            "x": 6,
+            "y": 22
+          },
+          "Panels": [
+            {
+              "text": "State 0",
+              "width": 112
+            },
+            {
+              "text": "State 1",
+              "width": 112,
+              "kind": "Information"
+            },
+            {
+              "text": "State 2",
+              "width": 112,
+              "kind": "Warning"
+            },
+            {
+              "text": "Stretch status",
+              "kind": "Error"
+            }
+          ]
+        },
+        "events": {
+          "OnClick": "Status_OnClick",
+          "OnDblClick": "Status_OnDblClick",
+          "OnMouseDown": "Status_OnMouseDown",
+          "OnMouseEnter": "Status_OnMouseEnter",
+          "OnMouseLeave": "Status_OnMouseLeave",
+          "OnMouseMove": "Status_OnMouseMove",
+          "OnMouseUp": "Status_OnMouseUp",
+          "OnPanelDoubleClick": "Status_OnPanelDoubleClick"
+        }
+      },
+      {
+        "class": "TFileOpenDialog",
+        "name": "Open",
+        "properties": {
+          "AddToRecent": false,
+          "ClientGuid": "7150506c-c687-4785-8589-000000000001",
+          "DefaultExtension": "dclForm",
+          "FileMustExist": false,
+          "FileName": "Workbench-input.dclForm",
+          "FilterIndex": 1,
+          "Filters": [
+            {
+              "caption": "DCL forms",
+              "pattern": "*.dclForm"
+            },
+            {
+              "caption": "All files",
+              "pattern": "*.*"
+            }
+          ],
+          "InitialFolder": "C:\\DCL\\Workbench",
+          "Title": "Open a Workbench form"
+        }
+      },
+      {
+        "class": "TFileSaveDialog",
+        "name": "Save",
+        "properties": {
+          "AddToRecent": false,
+          "ClientGuid": "7150506c-c687-4785-8589-000000000002",
+          "DefaultExtension": "dclForm",
+          "FileName": "Workbench-output.dclForm",
+          "FilterIndex": 1,
+          "Filters": [
+            {
+              "caption": "DCL forms",
+              "pattern": "*.dclForm"
+            },
+            {
+              "caption": "All files",
+              "pattern": "*.*"
+            }
+          ],
+          "InitialFolder": "C:\\DCL\\Workbench",
+          "OverwritePrompt": false,
+          "Title": "Save the Workbench form"
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "LayoutHost",
+        "parent": "Content",
+        "properties": {
+          "Caption": "Panel",
+          "Geometry": {
+            "x": 20,
+            "y": 560,
+            "width": 280,
+            "height": 112
+          }
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "ClientPane",
+        "parent": "LayoutHost",
+        "properties": {
+          "Align": "Client",
+          "Caption": "Client pane",
+          "Geometry": {
+            "x": 120,
+            "y": 11
+          }
+        }
+      },
+      {
+        "class": "TGroupBox",
+        "name": "Features",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Group",
+          "BackgroundColor": "#204080",
+          "Caption": "&Options",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 660,
+            "y": 568,
+            "width": 300,
+            "height": 116
+          },
+          "LayoutOrder": 2,
+          "MinHeight": 20,
+          "MinWidth": 80,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnClick": "Features_OnClick",
+          "OnDblClick": "Features_OnDblClick",
+          "OnEnter": "Features_OnEnter",
+          "OnExit": "Features_OnExit",
+          "OnMouseDown": "Features_OnMouseDown",
+          "OnMouseEnter": "Features_OnMouseEnter",
+          "OnMouseLeave": "Features_OnMouseLeave",
+          "OnMouseMove": "Features_OnMouseMove",
+          "OnMouseUp": "Features_OnMouseUp"
+        }
+      },
+      {
+        "class": "TRadioButton",
+        "name": "PrimaryRadio",
+        "parent": "Features",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "RadioButton",
+          "BackgroundColor": "#204080",
+          "Caption": "&Primary",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 10,
+            "y": 23,
+            "width": 125
+          },
+          "Hint": "Workbench activation",
+          "LayoutOrder": 2,
+          "MinHeight": 20,
+          "MinWidth": 80,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnChange": "PrimaryRadio_OnChange",
+          "OnClick": "PrimaryRadio_OnClick",
+          "OnDblClick": "PrimaryRadio_OnDblClick",
+          "OnEnter": "PrimaryRadio_OnEnter",
+          "OnExit": "PrimaryRadio_OnExit",
+          "OnKeyDown": "PrimaryRadio_OnKeyDown",
+          "OnKeyPress": "PrimaryRadio_OnKeyPress",
+          "OnKeyUp": "PrimaryRadio_OnKeyUp",
+          "OnMouseDown": "PrimaryRadio_OnMouseDown",
+          "OnMouseEnter": "PrimaryRadio_OnMouseEnter",
+          "OnMouseLeave": "PrimaryRadio_OnMouseLeave",
+          "OnMouseMove": "PrimaryRadio_OnMouseMove",
+          "OnMouseUp": "PrimaryRadio_OnMouseUp"
+        }
+      },
+      {
+        "class": "TRadioButton",
+        "name": "SecondaryRadio",
+        "parent": "Features",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "RadioButton",
+          "BackgroundColor": "#204080",
+          "Caption": "&Secondary",
+          "Checked": true,
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 147,
+            "y": 23,
+            "width": 125
+          },
+          "Hint": "Workbench activation",
+          "LayoutOrder": 2,
+          "MinHeight": 20,
+          "MinWidth": 80,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnChange": "SecondaryRadio_OnChange",
+          "OnClick": "SecondaryRadio_OnClick"
+        }
+      },
+      {
+        "class": "TCheckBox",
+        "name": "TriState",
+        "parent": "Features",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "CheckBox",
+          "AllowGrayed": true,
+          "BackgroundColor": "#204080",
+          "Caption": "&Three states",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 10,
+            "y": 55,
+            "width": 260
+          },
+          "Hint": "Workbench activation",
+          "LayoutOrder": 2,
+          "MinHeight": 20,
+          "MinWidth": 80,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "State": "Grayed",
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnChange": "TriState_OnChange",
+          "OnClick": "TriState_OnClick",
+          "OnEnter": "TriState_OnEnter",
+          "OnExit": "TriState_OnExit",
+          "OnKeyDown": "TriState_OnKeyDown",
+          "OnKeyPress": "TriState_OnKeyPress",
+          "OnKeyUp": "TriState_OnKeyUp",
+          "OnMouseDown": "TriState_OnMouseDown",
+          "OnMouseEnter": "TriState_OnMouseEnter",
+          "OnMouseLeave": "TriState_OnMouseLeave",
+          "OnMouseMove": "TriState_OnMouseMove",
+          "OnMouseUp": "TriState_OnMouseUp"
+        }
+      },
+      {
+        "class": "TRadioGroup",
+        "name": "RadioModes",
+        "parent": "Content",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Group",
+          "BackgroundColor": "#204080",
+          "Caption": "Radio &modes",
+          "Columns": 2,
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 20,
+            "y": 398,
+            "width": 280,
+            "height": 128
+          },
+          "ItemIndex": 1,
+          "Items": [
+            "&Fast",
+            "escaped && &Safe",
+            "&Fast"
+          ],
+          "LayoutOrder": 2,
+          "MinHeight": 20,
+          "MinWidth": 80,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnClick": "RadioModes_OnClick",
+          "OnDblClick": "RadioModes_OnDblClick",
+          "OnEnter": "RadioModes_OnEnter",
+          "OnExit": "RadioModes_OnExit",
+          "OnMouseDown": "RadioModes_OnMouseDown",
+          "OnMouseEnter": "RadioModes_OnMouseEnter",
+          "OnMouseLeave": "RadioModes_OnMouseLeave",
+          "OnMouseMove": "RadioModes_OnMouseMove",
+          "OnMouseUp": "RadioModes_OnMouseUp",
+          "OnSelectionChange": "RadioModes_OnSelectionChange"
+        }
+      },
+      {
+        "class": "TTrackBar",
+        "name": "RangeTrack",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Slider",
+          "BackgroundColor": "#204080",
+          "Caption": "Range configuration",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Frequency": 5,
+          "Geometry": {
+            "x": 660,
+            "y": 704,
+            "width": 180
+          },
+          "LayoutOrder": 3,
+          "LineSize": 3,
+          "Max": 90,
+          "Min": -10,
+          "MinHeight": 12,
+          "MinWidth": 16,
+          "PageSize": 9,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "Position": 25,
+          "SelEnd": 55,
+          "SelStart": 5,
+          "TextColor": "#F0F0F0",
+          "TickMarks": "Both",
+          "TickStyle": "Manual"
+        },
+        "events": {
+          "OnChange": "RangeTrack_OnChange",
+          "OnEnter": "RangeTrack_OnEnter",
+          "OnExit": "RangeTrack_OnExit",
+          "OnKeyDown": "RangeTrack_OnKeyDown",
+          "OnKeyPress": "RangeTrack_OnKeyPress",
+          "OnKeyUp": "RangeTrack_OnKeyUp"
+        }
+      },
+      {
+        "class": "TProgressBar",
+        "name": "RangeProgress",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "ProgressBar",
+          "BackgroundColor": "#204080",
+          "Caption": "Range configuration",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 660,
+            "y": 758,
+            "width": 280,
+            "height": 20
+          },
+          "LayoutOrder": 3,
+          "MarqueeInterval": 37,
+          "Max": 180,
+          "Min": -20,
+          "MinHeight": 12,
+          "MinWidth": 16,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "Position": 40,
+          "Smooth": true,
+          "State": "Paused",
+          "Step": -7,
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnEnter": "RangeProgress_OnEnter",
+          "OnExit": "RangeProgress_OnExit",
+          "OnMouseDown": "RangeProgress_OnMouseDown",
+          "OnMouseEnter": "RangeProgress_OnMouseEnter",
+          "OnMouseLeave": "RangeProgress_OnMouseLeave",
+          "OnMouseMove": "RangeProgress_OnMouseMove",
+          "OnMouseUp": "RangeProgress_OnMouseUp"
+        }
+      },
+      {
+        "class": "TTextEdit",
+        "name": "SpinBuddy",
+        "parent": "Viewport",
+        "properties": {
+          "Caption": "Authored numeric draft",
+          "Geometry": {
+            "x": 660,
+            "y": 794,
+            "width": 240,
+            "height": 26
+          }
+        },
+        "events": {
+          "OnAccept": "SpinBuddy_OnAccept",
+          "OnCancel": "SpinBuddy_OnCancel",
+          "OnEditChange": "SpinBuddy_OnEditChange"
+        }
+      },
+      {
+        "class": "TUpDown",
+        "name": "RangeSpin",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Spinner",
+          "Associate": {
+            "$ref": "SpinBuddy"
+          },
+          "BackgroundColor": "#204080",
+          "Caption": "Range configuration",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 904,
+            "y": 794,
+            "width": 24,
+            "height": 26
+          },
+          "Increment": 3,
+          "LayoutOrder": 3,
+          "Max": 150,
+          "Min": -50,
+          "MinHeight": 12,
+          "MinWidth": 16,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "Position": 12,
+          "TextColor": "#F0F0F0",
+          "Thousands": false,
+          "Wrap": true
+        },
+        "events": {
+          "OnChanging": "RangeSpin_OnChanging",
+          "OnClick": "RangeSpin_OnClick",
+          "OnEnter": "RangeSpin_OnEnter",
+          "OnExit": "RangeSpin_OnExit",
+          "OnMouseDown": "RangeSpin_OnMouseDown",
+          "OnMouseEnter": "RangeSpin_OnMouseEnter",
+          "OnMouseLeave": "RangeSpin_OnMouseLeave",
+          "OnMouseMove": "RangeSpin_OnMouseMove",
+          "OnMouseUp": "RangeSpin_OnMouseUp"
+        }
+      },
+      {
+        "class": "TPaintBox",
+        "name": "PaintCanvas",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Pane",
+          "BackgroundColor": "#204080",
+          "Caption": "Windowless drawing",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 660,
+            "y": 850,
+            "width": 180,
+            "height": 80
+          },
+          "LayoutOrder": 4,
+          "MinHeight": 12,
+          "MinWidth": 16,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnClick": "PaintCanvas_OnClick",
+          "OnDblClick": "PaintCanvas_OnDblClick",
+          "OnMouseDown": "PaintCanvas_OnMouseDown",
+          "OnMouseEnter": "PaintCanvas_OnMouseEnter",
+          "OnMouseLeave": "PaintCanvas_OnMouseLeave",
+          "OnMouseMove": "PaintCanvas_OnMouseMove",
+          "OnMouseUp": "PaintCanvas_OnMouseUp",
+          "OnPaint": "PaintCanvas_OnPaint"
+        }
+      },
+      {
+        "class": "TBevel",
+        "name": "PaintEdge",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Separator",
+          "Caption": "Windowless drawing",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 854,
+            "y": 850,
+            "width": 106,
+            "height": 80
+          },
+          "LayoutOrder": 4,
+          "MinHeight": 12,
+          "MinWidth": 16,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "Shape": "Frame",
+          "Style": "Raised"
+        },
+        "events": {
+          "OnClick": "PaintEdge_OnClick",
+          "OnDblClick": "PaintEdge_OnDblClick",
+          "OnMouseDown": "PaintEdge_OnMouseDown",
+          "OnMouseEnter": "PaintEdge_OnMouseEnter",
+          "OnMouseLeave": "PaintEdge_OnMouseLeave",
+          "OnMouseMove": "PaintEdge_OnMouseMove",
+          "OnMouseUp": "PaintEdge_OnMouseUp"
+        }
+      },
+      {
+        "class": "TShape",
+        "name": "ShapeSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Pane",
+          "Brush": {
+            "style": "Cross"
+          },
+          "Caption": "Authored drawing",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 660,
+            "y": 960,
+            "width": 80,
+            "height": 80
+          },
+          "LayoutOrder": 5,
+          "MinHeight": 12,
+          "MinWidth": 16,
+          "Pen": {
+            "width": 2,
+            "style": "Dash",
+            "mode": "ExclusiveOr"
+          },
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "Shape": "RoundRectangle"
+        },
+        "events": {
+          "OnClick": "ShapeSample_OnClick",
+          "OnDblClick": "ShapeSample_OnDblClick",
+          "OnMouseDown": "ShapeSample_OnMouseDown",
+          "OnMouseEnter": "ShapeSample_OnMouseEnter",
+          "OnMouseLeave": "ShapeSample_OnMouseLeave",
+          "OnMouseMove": "ShapeSample_OnMouseMove",
+          "OnMouseUp": "ShapeSample_OnMouseUp"
+        }
+      },
+      {
+        "class": "TImage",
+        "name": "PictureSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Image",
+          "AutoSize": true,
+          "Caption": "Authored drawing",
+          "Center": true,
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 770,
+            "y": 960,
+            "width": 150,
+            "height": 110
+          },
+          "LayoutOrder": 5,
+          "MinHeight": 12,
+          "MinWidth": 16,
+          "Picture": {
+            "variants": [
+              {
+                "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+              }
+            ]
+          },
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "Proportional": true,
+          "Stretch": true,
+          "Transparent": true
+        },
+        "events": {
+          "OnClick": "PictureSample_OnClick",
+          "OnDblClick": "PictureSample_OnDblClick",
+          "OnMouseDown": "PictureSample_OnMouseDown",
+          "OnMouseEnter": "PictureSample_OnMouseEnter",
+          "OnMouseLeave": "PictureSample_OnMouseLeave",
+          "OnMouseMove": "PictureSample_OnMouseMove",
+          "OnMouseUp": "PictureSample_OnMouseUp"
+        }
+      },
+      {
+        "class": "TScrollBox",
+        "name": "Viewport",
+        "parent": "Workbench",
+        "properties": {
+          "Align": "Client",
+          "Geometry": {
+            "width": 1000,
+            "height": 1120
+          },
+          "HorzScrollBar": {
+            "increment": 16
+          },
+          "VertScrollBar": {
+            "tracking": true
+          }
+        },
+        "events": {
+          "OnClick": "Viewport_OnClick",
+          "OnDblClick": "Viewport_OnDblClick",
+          "OnEnter": "Viewport_OnEnter",
+          "OnExit": "Viewport_OnExit",
+          "OnMouseDown": "Viewport_OnMouseDown",
+          "OnMouseEnter": "Viewport_OnMouseEnter",
+          "OnMouseLeave": "Viewport_OnMouseLeave",
+          "OnMouseMove": "Viewport_OnMouseMove",
+          "OnMouseUp": "Viewport_OnMouseUp"
+        }
+      },
+      {
+        "class": "TScrollBar",
+        "name": "ScrollBarSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Slider",
+          "Caption": "Scroll configuration",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 660,
+            "y": 830,
+            "width": 280
+          },
+          "LargeChange": 30,
+          "LayoutOrder": 4,
+          "Max": 400,
+          "Min": -20,
+          "MinHeight": 12,
+          "MinWidth": 40,
+          "PageSize": 40,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "Position": 120,
+          "SmallChange": 4
+        },
+        "events": {
+          "OnChange": "ScrollBarSample_OnChange",
+          "OnEnter": "ScrollBarSample_OnEnter",
+          "OnExit": "ScrollBarSample_OnExit",
+          "OnKeyDown": "ScrollBarSample_OnKeyDown",
+          "OnKeyPress": "ScrollBarSample_OnKeyPress",
+          "OnKeyUp": "ScrollBarSample_OnKeyUp",
+          "OnScroll": "ScrollBarSample_OnScroll"
+        }
+      },
+      {
+        "class": "TPageScroller",
+        "name": "PagerSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Group",
+          "AutoScroll": true,
+          "BackgroundColor": "#204080",
+          "ButtonSize": 16,
+          "Caption": "Pager configuration",
+          "Control": {
+            "$ref": "PagerContent"
+          },
+          "DragScroll": false,
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 12,
+            "y": 740,
+            "width": 280
+          },
+          "LayoutOrder": 5,
+          "Margin": 2,
+          "MinHeight": 20,
+          "MinWidth": 60,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnClick": "PagerSample_OnClick",
+          "OnDblClick": "PagerSample_OnDblClick",
+          "OnEnter": "PagerSample_OnEnter",
+          "OnExit": "PagerSample_OnExit",
+          "OnKeyDown": "PagerSample_OnKeyDown",
+          "OnKeyPress": "PagerSample_OnKeyPress",
+          "OnKeyUp": "PagerSample_OnKeyUp",
+          "OnScroll": "PagerSample_OnScroll"
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "PagerContent",
+        "parent": "PagerSample",
+        "properties": {
+          "Caption": "Panel",
+          "Geometry": {
+            "width": 600,
+            "height": 40
+          }
+        }
+      },
+      {
+        "class": "TTimer",
+        "name": "TimerSample",
+        "properties": {
+          "Enabled": false,
+          "Interval": 125
+        },
+        "events": {
+          "OnTimer": "TimerSample_OnTimer"
+        }
+      },
+      {
+        "class": "TApplicationEvents",
+        "name": "AppEventsSample",
+        "events": {
+          "OnActionExecute": "AppEventsSample_OnActionExecute",
+          "OnActionUpdate": "AppEventsSample_OnActionUpdate",
+          "OnActivate": "AppEventsSample_OnActivate",
+          "OnDeactivate": "AppEventsSample_OnDeactivate",
+          "OnException": "AppEventsSample_OnException",
+          "OnHelp": "AppEventsSample_OnHelp",
+          "OnIdle": "AppEventsSample_OnIdle",
+          "OnMessage": "AppEventsSample_OnMessage",
+          "OnModalBegin": "AppEventsSample_OnModalBegin",
+          "OnModalEnd": "AppEventsSample_OnModalEnd",
+          "OnShortCut": "AppEventsSample_OnShortCut"
+        }
+      },
+      {
+        "class": "TTrayIcon",
+        "name": "TraySample",
+        "properties": {
+          "BalloonFlags": "Info",
+          "BalloonHint": "Operation complete",
+          "BalloonTitle": "Workbench",
+          "Hint": "Workbench notifications",
+          "Icon": {
+            "variants": [
+              {
+                "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+              }
+            ]
+          },
+          "ContextMenu": {
+            "$ref": "Context"
+          }
+        },
+        "events": {
+          "OnBalloonClick": "TraySample_OnBalloonClick",
+          "OnClick": "TraySample_OnClick",
+          "OnDblClick": "TraySample_OnDblClick"
+        }
+      },
+      {
+        "class": "TBalloonHint",
+        "name": "BalloonHintSample",
+        "properties": {
+          "Delay": 125,
+          "HideAfter": 2000,
+          "Images": {
+            "$ref": "Images"
+          },
+          "Style": "Standard"
+        }
+      },
+      {
+        "class": "TIdleTimer",
+        "name": "IdleTimerSample",
+        "properties": {
+          "AutoEnabled": true,
+          "AutoEndEvent": "OnIdleEnd",
+          "AutoStartEvent": "OnUserInput",
+          "Enabled": false,
+          "Interval": 125
+        },
+        "events": {
+          "OnStartTimer": "IdleTimerSample_OnStartTimer",
+          "OnStopTimer": "IdleTimerSample_OnStopTimer",
+          "OnTimer": "IdleTimerSample_OnTimer"
+        }
+      },
+      {
+        "class": "TApplicationProperties",
+        "name": "AppPropertiesSample",
+        "properties": {
+          "HelpDatabase": {
+            "$ref": "HelpDatabaseSample"
+          }
+        },
+        "events": {
+          "OnActionExecute": "AppPropertiesSample_OnActionExecute",
+          "OnActionUpdate": "AppPropertiesSample_OnActionUpdate",
+          "OnActivate": "AppPropertiesSample_OnActivate",
+          "OnDeactivate": "AppPropertiesSample_OnDeactivate",
+          "OnException": "AppPropertiesSample_OnException",
+          "OnHelp": "AppPropertiesSample_OnHelp",
+          "OnIdle": "AppPropertiesSample_OnIdle",
+          "OnMessage": "AppPropertiesSample_OnMessage",
+          "OnModalBegin": "AppPropertiesSample_OnModalBegin",
+          "OnModalEnd": "AppPropertiesSample_OnModalEnd",
+          "OnShortCut": "AppPropertiesSample_OnShortCut"
+        }
+      },
+      {
+        "class": "TPopupNotifier",
+        "name": "NotifierSample",
+        "properties": {
+          "Color": "Window",
+          "Icon": {
+            "variants": [
+              {
+                "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+              }
+            ]
+          },
+          "Text": "The output is ready.",
+          "TextFont": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Title": "Build complete",
+          "TitleFont": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          }
+        },
+        "events": {
+          "OnClose": "NotifierSample_OnClose"
+        }
+      },
+      {
+        "class": "THTMLBrowserHelpViewer",
+        "name": "HelpViewerSample"
+      },
+      {
+        "class": "THTMLHelpDatabase",
+        "name": "HelpDatabaseSample",
+        "properties": {
+          "BaseURL": "https://docs.example.test/manual/",
+          "KeywordPrefix": "workbench:",
+          "Viewer": {
+            "$ref": "HelpViewerSample"
+          }
+        }
+      },
+      {
+        "class": "TAsyncProcess",
+        "name": "ProcessSample",
+        "properties": {
+          "Arguments": [
+            "sample argument",
+            ""
+          ],
+          "Executable": "C:\\Workbench\\Sample.exe",
+          "OutputCapture": "Separate",
+          "WorkingDirectory": "."
+        },
+        "events": {
+          "OnReadData": "ProcessSample_OnReadData",
+          "OnTerminate": "ProcessSample_OnTerminate"
+        }
+      },
+      {
+        "class": "TDateTimePicker",
+        "name": "PickerSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Spinner",
+          "Caption": "Appointment",
+          "Checked": false,
+          "DateFormat": "Long",
+          "DateMode": "UpDown",
+          "DateTime": "2028-02-29T13:04:05.007",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Format": "yyyy-MM-dd HH:mm",
+          "Geometry": {
+            "x": 402,
+            "y": 520,
+            "width": 240,
+            "height": 30
+          },
+          "LayoutOrder": 4,
+          "MaxDate": "2035-12-31",
+          "MinDate": "2020-01-01",
+          "MinHeight": 12,
+          "MinWidth": 40,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "ShowCheckBox": true
+        },
+        "events": {
+          "OnChange": "PickerSample_OnChange",
+          "OnCloseUp": "PickerSample_OnCloseUp",
+          "OnDropDown": "PickerSample_OnDropDown",
+          "OnEnter": "PickerSample_OnEnter",
+          "OnExit": "PickerSample_OnExit",
+          "OnKeyDown": "PickerSample_OnKeyDown",
+          "OnKeyPress": "PickerSample_OnKeyPress",
+          "OnKeyUp": "PickerSample_OnKeyUp"
+        }
+      },
+      {
+        "class": "TMonthCalendar",
+        "name": "CalendarSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Calendar",
+          "Caption": "Calendar",
+          "Date": "2028-02-29",
+          "EndDate": "2028-03-04",
+          "FirstDayOfWeek": "Monday",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 28,
+            "y": 570,
+            "width": 260,
+            "height": 198
+          },
+          "LayoutOrder": 4,
+          "MaxDate": "2035-12-31",
+          "MaxSelectRange": 45,
+          "MinDate": "2020-01-01",
+          "MinHeight": 12,
+          "MinWidth": 40,
+          "MultiSelect": true,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "ShowTodayCircle": false,
+          "WeekNumbers": true
+        },
+        "events": {
+          "OnChange": "CalendarSample_OnChange",
+          "OnEnter": "CalendarSample_OnEnter",
+          "OnExit": "CalendarSample_OnExit",
+          "OnGetMonthBoldInfo": "CalendarSample_OnGetMonthBoldInfo",
+          "OnKeyDown": "CalendarSample_OnKeyDown",
+          "OnKeyPress": "CalendarSample_OnKeyPress",
+          "OnKeyUp": "CalendarSample_OnKeyUp",
+          "OnSelect": "CalendarSample_OnSelect"
+        }
+      },
+      {
+        "class": "TBitBtn",
+        "name": "BitmapSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Button",
+          "Action": {
+            "$ref": "Actions.Run"
+          },
+          "Caption": "&Authored button",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 305,
+            "y": 570,
+            "width": 158,
+            "height": 32
+          },
+          "Hint": "Activate the authored button",
+          "ImageIndex": 0,
+          "Images": {
+            "$ref": "Images"
+          },
+          "Kind": "Yes",
+          "Layout": "Right",
+          "LayoutOrder": 3,
+          "Margin": 3,
+          "MinHeight": 14,
+          "MinWidth": 18,
+          "ModalResult": "Retry",
+          "ContextMenu": {
+            "$ref": "Context"
+          }
+        },
+        "events": {
+          "OnClick": "BitmapSample_OnClick",
+          "OnEnter": "BitmapSample_OnEnter",
+          "OnExit": "BitmapSample_OnExit",
+          "OnKeyDown": "BitmapSample_OnKeyDown",
+          "OnKeyPress": "BitmapSample_OnKeyPress",
+          "OnKeyUp": "BitmapSample_OnKeyUp",
+          "OnMouseDown": "BitmapSample_OnMouseDown",
+          "OnMouseEnter": "BitmapSample_OnMouseEnter",
+          "OnMouseLeave": "BitmapSample_OnMouseLeave",
+          "OnMouseMove": "BitmapSample_OnMouseMove",
+          "OnMouseUp": "BitmapSample_OnMouseUp"
+        }
+      },
+      {
+        "class": "TSpeedButton",
+        "name": "SpeedSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Button",
+          "Action": {
+            "$ref": "Actions.Run"
+          },
+          "AllowAllUp": true,
+          "Caption": "&Authored button",
+          "Down": true,
+          "Flat": true,
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 480,
+            "y": 570,
+            "width": 124,
+            "height": 30
+          },
+          "GroupIndex": 3,
+          "Hint": "Activate the authored button",
+          "ImageIndex": 0,
+          "Images": {
+            "$ref": "Images"
+          },
+          "Layout": "Right",
+          "LayoutOrder": 3,
+          "Margin": 3,
+          "MinHeight": 14,
+          "MinWidth": 18,
+          "ContextMenu": {
+            "$ref": "Context"
+          }
+        },
+        "events": {
+          "OnChange": "SpeedSample_OnChange",
+          "OnClick": "SpeedSample_OnClick",
+          "OnDblClick": "SpeedSample_OnDblClick",
+          "OnMouseDown": "SpeedSample_OnMouseDown",
+          "OnMouseEnter": "SpeedSample_OnMouseEnter",
+          "OnMouseLeave": "SpeedSample_OnMouseLeave",
+          "OnMouseMove": "SpeedSample_OnMouseMove",
+          "OnMouseUp": "SpeedSample_OnMouseUp"
+        }
+      },
+      {
+        "class": "TToggleBox",
+        "name": "ToggleSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "CheckBox",
+          "Action": {
+            "$ref": "Actions.Run"
+          },
+          "AllowGrayed": true,
+          "BackgroundColor": "#204080",
+          "Caption": "&Authored button",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 620,
+            "y": 570,
+            "width": 136,
+            "height": 32
+          },
+          "Hint": "Activate the authored button",
+          "LayoutOrder": 3,
+          "MinHeight": 14,
+          "MinWidth": 18,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "State": "Grayed",
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnChange": "ToggleSample_OnChange",
+          "OnClick": "ToggleSample_OnClick",
+          "OnEnter": "ToggleSample_OnEnter",
+          "OnExit": "ToggleSample_OnExit",
+          "OnKeyDown": "ToggleSample_OnKeyDown",
+          "OnKeyPress": "ToggleSample_OnKeyPress",
+          "OnKeyUp": "ToggleSample_OnKeyUp",
+          "OnMouseDown": "ToggleSample_OnMouseDown",
+          "OnMouseEnter": "ToggleSample_OnMouseEnter",
+          "OnMouseLeave": "ToggleSample_OnMouseLeave",
+          "OnMouseMove": "ToggleSample_OnMouseMove",
+          "OnMouseUp": "ToggleSample_OnMouseUp"
+        }
+      },
+      {
+        "class": "TCheckListBox",
+        "name": "CheckListSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "List",
+          "AllowGrayed": true,
+          "BackgroundColor": "#204080",
+          "Caption": "&Choices",
+          "CheckedIndices": [
+            1
+          ],
+          "DisabledIndices": [
+            2
+          ],
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 308,
+            "y": 622,
+            "width": 182,
+            "height": 112
+          },
+          "GrayedIndices": [
+            2
+          ],
+          "Items": [
+            "Duplicate",
+            "Duplicate",
+            ""
+          ],
+          "LayoutOrder": 3,
+          "MinHeight": 14,
+          "MinWidth": 18,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "SelectedIndices": [
+            0
+          ],
+          "SelectionMode": "SimpleMultiple",
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnClick": "CheckListSample_OnClick",
+          "OnClickCheck": "CheckListSample_OnClickCheck",
+          "OnDblClick": "CheckListSample_OnDblClick",
+          "OnEnter": "CheckListSample_OnEnter",
+          "OnExit": "CheckListSample_OnExit",
+          "OnKeyDown": "CheckListSample_OnKeyDown",
+          "OnKeyPress": "CheckListSample_OnKeyPress",
+          "OnKeyUp": "CheckListSample_OnKeyUp",
+          "OnMouseDown": "CheckListSample_OnMouseDown",
+          "OnMouseEnter": "CheckListSample_OnMouseEnter",
+          "OnMouseLeave": "CheckListSample_OnMouseLeave",
+          "OnMouseMove": "CheckListSample_OnMouseMove",
+          "OnMouseUp": "CheckListSample_OnMouseUp",
+          "OnSelectionChange": "CheckListSample_OnSelectionChange"
+        }
+      },
+      {
+        "class": "TCheckGroup",
+        "name": "CheckGroupSample",
+        "parent": "Viewport",
+        "properties": {
+          "AccessibleDescription": "Workbench check controls",
+          "AccessibleName": "Workbench check controls",
+          "AccessibleRole": "Group",
+          "BackgroundColor": "#204080",
+          "Caption": "&Choices",
+          "CheckedIndices": [
+            1
+          ],
+          "Columns": 2,
+          "DisabledIndices": [
+            2
+          ],
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 9.375
+          },
+          "Geometry": {
+            "x": 505,
+            "y": 622,
+            "width": 182,
+            "height": 112
+          },
+          "Items": [
+            "Duplicate",
+            "Duplicate",
+            ""
+          ],
+          "LayoutOrder": 3,
+          "MinHeight": 14,
+          "MinWidth": 18,
+          "ContextMenu": {
+            "$ref": "Context"
+          },
+          "TextColor": "#F0F0F0"
+        },
+        "events": {
+          "OnClick": "CheckGroupSample_OnClick",
+          "OnDblClick": "CheckGroupSample_OnDblClick",
+          "OnEnter": "CheckGroupSample_OnEnter",
+          "OnExit": "CheckGroupSample_OnExit",
+          "OnItemClick": "CheckGroupSample_OnItemClick",
+          "OnMouseDown": "CheckGroupSample_OnMouseDown",
+          "OnMouseEnter": "CheckGroupSample_OnMouseEnter",
+          "OnMouseLeave": "CheckGroupSample_OnMouseLeave",
+          "OnMouseMove": "CheckGroupSample_OnMouseMove",
+          "OnMouseUp": "CheckGroupSample_OnMouseUp"
+        }
+      }
+    ]
+  },
+  "zOrder": {
+    "LayoutHost": [
+      "ClientPane",
+      "EdgePane",
+      "Divider"
+    ]
+  }
+}

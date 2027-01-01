@@ -1,0 +1,68 @@
+void IdleTimerDesigner()
+{
+	TFixture F;
+	auto& Shell = *F.Shell;
+	auto& Tray = F.Control<TListView>("ComponentTray");
+	DesignerToolboxInput(Shell, "TIdleTimer");
+	DesignerTrayBackgroundInput(Shell);
+	Access::Settle(Shell);
+	const auto Id = Access::Selected(Shell);
+	const auto Default = F.Snapshot();
+	const auto& NewTimer = Node(Default.GetDocument(), Id);
+	CHECK(NewTimer.Class == "TIdleTimer" && !NewTimer.HasParent && NewTimer.Events.empty());
+	CHECK(Tray.GetSelectedKey() == Id && std::get<bool>(Value(NewTimer, "Enabled")));
+	CHECK(std::get<std::int64_t>(Value(NewTimer, "Interval")) == 1000);
+	CHECK(!F.Row("Enabled").ReadOnly && !F.Row("Interval").ReadOnly && !F.Row("OnTimer").ReadOnly);
+	const auto Path = Directory / L"idle-timer-designer.dclForm";
+	F.Path(Path);
+	F.Click(K::SaveAs);
+	F.Click(K::New);
+	Open(F, Path);
+	CHECK(F.Snapshot().GetDocument() == Default.GetDocument());
+	F.Select(Id);
+	F.Type("Name", L"Clock");
+	F.Commit();
+	Access::Settle(Shell);
+	F.Type("Interval", L"125");
+	F.Commit();
+	Access::Settle(Shell);
+	CustomChoose(F, "AutoEnabled", L"true");
+	CustomChoose(F, "AutoStartEvent", L"2");
+	CustomChoose(F, "AutoEndEvent", L"1");
+	F.Type("OnStartTimer", L"ClockStart");
+	F.Commit();
+	Access::Settle(Shell);
+	F.Type("OnStopTimer", L"ClockStop");
+	F.Commit();
+	Access::Settle(Shell);
+	F.Type("OnTimer", L"ClockTick");
+	F.Commit();
+	Access::Settle(Shell);
+	const auto Authored = F.Snapshot();
+	const auto& Clock = Node(Authored.GetDocument(), Id);
+	CHECK(Clock.Name == "Clock" && std::get<std::int64_t>(Value(Clock, "Interval")) == 125);
+	CHECK(Clock.Events.size() == 3);
+	auto Preview = Access::Preview(Shell).GetReference<TIdleTimer>(Id);
+	CHECK(Preview && Preview.Get()->AutoEnabled && Preview.Get()->AutoStartEvent == TIdleTimerAutoEvent::OnUserInput &&
+		Preview.Get()->AutoEndEvent == TIdleTimerAutoEvent::OnIdleEnd && Preview.Get()->Interval == 125 &&
+		Preview.Get()->GetOnTimer().GetBindingKind() == TEventBindingKind::Empty);
+	F.Click(K::Copy);
+	F.Select(F.Root());
+	F.Click(K::Paste);
+	const auto CopyId = Access::Selected(Shell);
+	const auto Pasted = F.Snapshot();
+	const auto& Copy = Node(Pasted.GetDocument(), CopyId);
+	CHECK(CopyId != Id && Tray.FindItem(CopyId) && Copy.Properties == Clock.Properties && Copy.Events == Clock.Events);
+	F.Click(K::Delete);
+	CHECK(!Tray.FindItem(CopyId));
+	F.Click(K::Undo);
+	CHECK(F.Snapshot().GetDocument() == Pasted.GetDocument());
+	F.Click(K::Undo);
+	CHECK(F.Snapshot().GetDocument() == Authored.GetDocument());
+	F.Click(K::Redo);
+	CHECK(F.Snapshot().GetDocument() == Pasted.GetDocument());
+	F.Click(K::Save);
+	F.Click(K::New);
+	Open(F, Path);
+	CHECK(F.Snapshot().GetDocument() == Pasted.GetDocument() && !F.App.GetLastException());
+}

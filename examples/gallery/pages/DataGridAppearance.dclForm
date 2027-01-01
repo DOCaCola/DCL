@@ -1,0 +1,542 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "DataGridAppearance",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "DataGridAppearance",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 170,
+            "height": 32
+          },
+          "Caption": "Cell appearance",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 78,
+            "height": 32
+          },
+          "Caption": "<a id=\"Data\">#Data</a>   <a id=\"Text\">#Text</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "DataGridAppearance",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "A train timetable with colored delays and cancellations, drawn train badges, skipped stops, disabled cells, vertical station names and notes merged across the row.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "DataGridAppearance",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Timetable"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Late trains only"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "VerticalNames",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 68,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Vertical station names",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "VerticalNamesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "DrawBadges",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 94,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Draw train badges",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "DrawBadgesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "MergeNotes",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 120,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Merge notes across the row",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "MergeNotesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "SmoothScroll",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 146,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Smooth scrolling",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "SmoothScrollClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "TrainTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 182,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Selected train",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "DelayTrain",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 206,
+                        "width": 170,
+                        "height": 28
+                      },
+                      "Caption": "Delay by 5 minutes"
+                    },
+                    "events": {
+                      "OnClick": "DelayTrainClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "CancelTrain",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 240,
+                        "width": 170,
+                        "height": 28
+                      },
+                      "Caption": "Cancel the train"
+                    },
+                    "events": {
+                      "OnClick": "CancelTrainClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Reset",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 286,
+                        "width": 170,
+                        "height": 28
+                      },
+                      "Caption": "Reset the timetable"
+                    },
+                    "events": {
+                      "OnClick": "ResetClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "TimetableTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 400,
+                        "height": 20
+                      },
+                      "Caption": "Hamburg to Köln, Wednesday 16 December",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Hint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 30,
+                        "width": 706,
+                        "height": 18
+                      },
+                      "Caption": "Departure times by station, empty where a train does not stop. Press F2 on a platform or a note to edit it.",
+                      "TextColor": "GrayText",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ],
+                      "EllipsisPosition": "End"
+                    }
+                  },
+                  {
+                    "class": "TDataGrid",
+                    "name": "Timetable",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 54,
+                        "width": 706,
+                        "height": 388
+                      },
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "GridLines": true,
+                      "DefaultRowHeight": 26,
+                      "Columns": [
+                        {
+                          "caption": "Train",
+                          "width": 84,
+                          "selectable": false,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Destination",
+                          "width": 138
+                        },
+                        {
+                          "caption": "Hamburg Hbf",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Time",
+                          "format": "HH:mm",
+                          "verticalHeader": true,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Bremen Hbf",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Time",
+                          "format": "HH:mm",
+                          "verticalHeader": true,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Osnabrück Hbf",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Time",
+                          "format": "HH:mm",
+                          "verticalHeader": true,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Münster Hbf",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Time",
+                          "format": "HH:mm",
+                          "verticalHeader": true,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Dortmund Hbf",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Time",
+                          "format": "HH:mm",
+                          "verticalHeader": true,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Essen Hbf",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Time",
+                          "format": "HH:mm",
+                          "verticalHeader": true,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Köln Hbf",
+                          "width": 44,
+                          "alignment": "Center",
+                          "kind": "Time",
+                          "format": "HH:mm",
+                          "verticalHeader": true,
+                          "allowFilter": false
+                        },
+                        {
+                          "caption": "Platform",
+                          "width": 62,
+                          "alignment": "Center"
+                        },
+                        {
+                          "caption": "Status",
+                          "width": 92
+                        }
+                      ],
+                      "AllowFiltering": true,
+                      "SmoothScroll": "Both"
+                    },
+                    "events": {
+                      "OnCellSpan": "SpanNote",
+                      "OnCellState": "CellAvailability",
+                      "OnCellStyle": "StyleCell",
+                      "OnDrawCell": "DrawTrainBadge",
+                      "OnSelectionChange": "TrainSelected",
+                      "OnEndEdit": "TimetableEdited"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

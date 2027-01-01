@@ -1,0 +1,58 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "FileDialogOracle",
+    "properties": {
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TFileOpenDialog",
+        "name": "OpenDialog",
+        "properties": {
+          "AddToRecent": false,
+          "ClientGuid": "52d0fdab-7a85-4a38-b26f-cbe1bca7d210",
+          "DefaultExtension": "dclForm",
+          "FileName": "sample.dclForm",
+          "Filters": [
+            {
+              "caption": "Forms",
+              "pattern": "*.dclForm;*.json"
+            },
+            {
+              "caption": "All files",
+              "pattern": "*.*"
+            }
+          ],
+          "InitialFolder": "C:/DCL/Forms",
+          "Title": "Open form"
+        }
+      },
+      {
+        "class": "TFileSaveDialog",
+        "name": "SaveDialog",
+        "properties": {
+          "ClientGuid": "00000000-0000-0000-0000-000000000000",
+          "DefaultExtension": "dclForm",
+          "FileName": "sample.dclForm",
+          "FilterIndex": 1,
+          "Filters": [
+            {
+              "caption": "Forms",
+              "pattern": "*.dclForm;*.json"
+            },
+            {
+              "caption": "All files",
+              "pattern": "*.*"
+            }
+          ],
+          "InitialFolder": "C:/DCL/Forms",
+          "OverwritePrompt": false,
+          "PathMustExist": false,
+          "Title": "Save form"
+        }
+      }
+    ]
+  }
+}

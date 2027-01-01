@@ -1,0 +1,23 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "ContactFields",
+    "components": [
+      {
+        "class": "TFrame",
+        "name": "Shipping",
+        "parent": "ContactFields",
+        "frame": "Address.dclForm",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 600,
+            "height": 100
+          }
+        }
+      }
+    ]
+  }
+}

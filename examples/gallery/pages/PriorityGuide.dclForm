@@ -1,0 +1,177 @@
+{
+  "version": 10,
+  "modules": {
+    "SharedImages": "SharedImages.dclForm"
+  },
+  "root": {
+    "class": "TForm",
+    "name": "PriorityGuide",
+    "properties": {
+      "BorderStyle": "Dialog",
+      "CancelButton": {
+        "$ref": "CloseGuide"
+      },
+      "Caption": "Priority guide",
+      "Geometry": {
+        "clientWidth": 480,
+        "clientHeight": 168
+      }
+    },
+    "components": [
+      {
+        "class": "TListView",
+        "name": "Levels",
+        "parent": "PriorityGuide",
+        "properties": {
+          "Anchors": [
+            "Left",
+            "Top",
+            "Right",
+            "Bottom"
+          ],
+          "Columns": [
+            {
+              "text": "Priority",
+              "width": 100
+            },
+            {
+              "text": "Use it when",
+              "width": 226
+            },
+            {
+              "text": "Answer within",
+              "width": 108
+            }
+          ],
+          "Geometry": {
+            "x": 12,
+            "y": 12,
+            "width": 456,
+            "height": 104
+          },
+          "Items": [
+            {
+              "key": "urgent",
+              "text": "Urgent",
+              "imageIndex": 2,
+              "subItems": [
+                "Someone is in danger or work stops",
+                "1 hour"
+              ]
+            },
+            {
+              "key": "normal",
+              "text": "Normal",
+              "imageIndex": 1,
+              "subItems": [
+                "Something is broken",
+                "2 days"
+              ]
+            },
+            {
+              "key": "low",
+              "text": "Low",
+              "imageIndex": 0,
+              "subItems": [
+                "It can wait for the next round",
+                "2 weeks"
+              ]
+            }
+          ],
+          "SmallImages": {
+            "$ref": "PriorityFlags",
+            "module": "SharedImages"
+          },
+          "ContextMenu": {
+            "$ref": "FlagMenu",
+            "module": "SharedImages"
+          }
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "UrgentColor",
+        "parent": "PriorityGuide",
+        "properties": {
+          "Anchors": [
+            "Left",
+            "Bottom"
+          ],
+          "Geometry": {
+            "x": 12,
+            "y": 128,
+            "width": 134,
+            "height": 28
+          },
+          "Action": {
+            "$ref": "FlagCommands.UrgentColor",
+            "module": "SharedImages"
+          }
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "OriginalColor",
+        "parent": "PriorityGuide",
+        "properties": {
+          "Anchors": [
+            "Left",
+            "Bottom"
+          ],
+          "Geometry": {
+            "x": 154,
+            "y": 128,
+            "width": 112,
+            "height": 28
+          },
+          "Action": {
+            "$ref": "FlagCommands.OriginalColor",
+            "module": "SharedImages"
+          }
+        }
+      },
+      {
+        "class": "TCheckBox",
+        "name": "LargerFlags",
+        "parent": "PriorityGuide",
+        "properties": {
+          "Anchors": [
+            "Left",
+            "Bottom"
+          ],
+          "Geometry": {
+            "x": 278,
+            "y": 130,
+            "width": 94,
+            "height": 25
+          },
+          "Action": {
+            "$ref": "FlagCommands.LargerFlags",
+            "module": "SharedImages"
+          }
+        }
+      },
+      {
+        "class": "TButton",
+        "name": "CloseGuide",
+        "parent": "PriorityGuide",
+        "properties": {
+          "Anchors": [
+            "Right",
+            "Bottom"
+          ],
+          "Caption": "Close",
+          "Geometry": {
+            "x": 378,
+            "y": 128,
+            "width": 90,
+            "height": 28
+          }
+        },
+        "events": {
+          "OnClick": "CloseClick"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,413 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "CommonDialogs",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "CommonDialogs",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 245,
+            "height": 32
+          },
+          "Caption": "File, font and color dialogs",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 55,
+            "height": 32
+          },
+          "Caption": "<a id=\"Dialogs\">#Dialogs</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "CommonDialogs",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Choose a file or change the proof caption using the native font and color pickers.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "CommonDialogs",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Proof settings"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Save instead of open"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "SeveralFiles",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Select several items"
+                    },
+                    "events": {
+                      "OnClick": "SeveralFilesClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "PickFolders",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 98,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Choose folders"
+                    },
+                    "events": {
+                      "OnClick": "PickFoldersClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "Sample",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 18,
+                        "width": 375,
+                        "height": 36
+                      },
+                      "Caption": "The printed proof",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "File",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 70,
+                        "width": 165,
+                        "height": 30
+                      },
+                      "Caption": "Choose file"
+                    },
+                    "events": {
+                      "OnClick": "ChooseFileClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Font",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 196,
+                        "y": 70,
+                        "width": 165,
+                        "height": 30
+                      },
+                      "Caption": "Choose font"
+                    },
+                    "events": {
+                      "OnClick": "ChooseFontClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Color",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 116,
+                        "width": 165,
+                        "height": 30
+                      },
+                      "Caption": "Choose text color"
+                    },
+                    "events": {
+                      "OnClick": "ChooseColorClick"
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Proof",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 196,
+                        "y": 116,
+                        "width": 165,
+                        "height": 30
+                      },
+                      "Caption": "Choose a proof"
+                    },
+                    "events": {
+                      "OnClick": "ChooseProofClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Result",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 178,
+                        "width": 375,
+                        "height": 36
+                      },
+                      "Caption": "No file selected.",
+                      "TextColor": "GrayText",
+                      "WordWrap": true,
+                      "AutoSize": true
+                    }
+                  },
+                  {
+                    "class": "TFileOpenDialog",
+                    "name": "OpenFile",
+                    "properties": {}
+                  },
+                  {
+                    "class": "TFileSaveDialog",
+                    "name": "SaveFile",
+                    "properties": {}
+                  },
+                  {
+                    "class": "TFontDialog",
+                    "name": "Typeface",
+                    "properties": {}
+                  },
+                  {
+                    "class": "TColorDialog",
+                    "name": "Ink",
+                    "properties": {}
+                  },
+                  {
+                    "class": "TOpenDialog",
+                    "name": "ProofOpen",
+                    "properties": {
+                      "Title": "Choose a proof"
+                    },
+                    "events": {
+                      "OnIncludeItem": "IncludeProof"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

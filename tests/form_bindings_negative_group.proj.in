@@ -1,0 +1,70 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Target Name="Build">
+    <Message Text="DCL_NEGATIVE_1_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_1.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_1_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_2_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_2.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_2_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_3_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_3.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_3_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_4_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_4.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_4_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_5_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_5.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_5_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_6_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_6.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_6_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_7_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_7.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_7_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_8_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_8.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_8_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_9_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_9.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_9_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_10_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_10.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_10_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_11_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_11.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_11_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_12_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_12.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_12_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_13_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_13.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_13_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_14_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_14.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_14_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_15_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_15.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_15_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_16_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_16.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_16_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_17_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_17.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_17_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_18_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_18.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_18_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_19_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_19.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_19_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_20_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_20.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_20_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_21_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_21.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_21_END" Importance="high" />
+    <Message Text="DCL_NEGATIVE_22_BEGIN" Importance="high" />
+    <MSBuild Projects="@PROJECT_BINARY_DIR@/tools/form-bindings/dcl_form_bindings_negative_22.vcxproj" Targets="Build" Properties="Configuration=$(Configuration);Platform=x64;BuildProjectReferences=false" ContinueOnError="ErrorAndContinue" />
+    <Message Text="DCL_NEGATIVE_22_END" Importance="high" />
+  </Target>
+</Project>

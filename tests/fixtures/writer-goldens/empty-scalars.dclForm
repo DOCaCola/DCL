@@ -1,0 +1,24 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Golden",
+    "components": [
+      {
+        "class": "TWriterCarrier",
+        "name": "First",
+        "properties": {
+          "Flag": true,
+          "Number": -9223372036854775808
+        }
+      },
+      {
+        "class": "TWriterCarrier",
+        "name": "Second",
+        "properties": {
+          "Number": 9223372036854775807
+        }
+      }
+    ]
+  }
+}

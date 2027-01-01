@@ -1,0 +1,324 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Hints",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Hints",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 216,
+            "height": 32
+          },
+          "Caption": "Hints and balloon hints",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 103,
+            "height": 32
+          },
+          "Caption": "<a id=\"Feedback\">#Feedback</a>   <a id=\"Text\">#Text</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Hints",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Hover over a field for help, or show a balloon anchored to the sample button.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Hints",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Field help"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Use a standard tip"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "FolderLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 18,
+                        "width": 360,
+                        "height": 22
+                      },
+                      "Caption": "Export folder"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Folder",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 48,
+                        "width": 348,
+                        "height": 28
+                      },
+                      "Caption": "Documents",
+                      "ShowHint": true,
+                      "ParentShowHint": false,
+                      "Hint": "Output directory|Choose where exported files will be saved."
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Preview",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 112,
+                        "width": 138,
+                        "height": 28
+                      },
+                      "Caption": "Preview balloon"
+                    },
+                    "events": {
+                      "OnClick": "PreviewBalloonClick"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TBalloonHint",
+                    "name": "Help",
+                    "properties": {
+                      "HideAfter": 4000,
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TImageList",
+                    "name": "Icons",
+                    "properties": {
+                      "Images": [
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACi0lEQVR42n1TS0iUURT+zrn3Oo75aDQfGRFlbYqS9i1auYlAg1FBq0WLoCKhTYsWw7QJ3BRBUotCUJN0I9EuaJGuXLXIF0QKhTo+RtOZcf7+/97T4tfxQXVWl3u+7zuHc84HHIz4kMK/IszR3i+9D5BIMJKtNhZ/VaGKyi4pwgUBlECmGHY01d+6tI0kAIJ9aokEI5l01Z0D91Sk5FFxeWUdR0sBIrh8Ft6v1bXA23q+fKr9MZIhGSChQmvDrba68+3LaPXx24eqYhBtrNFKAMAPHLH1VW59E1uLc+9TV/kaJiYEyaRQgdzRd6ek9uSLsroaXwSKxPLIrZMAgObXs3AgUVr7meV0UfbnTPfSwPWHiA8pAoDKjr7yIhOZi505V6GMgbOWiQhPW+ohAjwYmYeIgJnEOXFr36bJbWyeTg3fmGUAIGsvR2K1MWWMiLWsmJD3BT1jq+gdTyMfCBQTxAmx1lJ8pJ6dxhUACAVIndclpQJiAYXjZQaetRxDf+cJHC5m+E5AFM5dF0cBQmNBAABvZwEJV2OdYCUTwInAaILI7rZDKPOugNgZu5UliCusdS9h7xsAAs8TiJ0uCBgyn/LpxZwNAgJTAe4kJNNuaXE2IC+9SNbhQygQH1ILgx0rzvO6t9Y2mJX2BSSagaPlCkYRAisgEFgbP7+RVX5mvTf97uYU4kNKYXIYSCQ4W3X/c+TH2EXh6FkT0WTZBKmsc6OzOfdlwXMalnJrmzoz/32caqrask0NFj13ZWdy2xcJrokMPlHR0q5oZW2RxxE4ACXwkU8vip/L9FoT7Vp907wZcnZO+YBBqtt6G2AiTUahEYD6bWVSgT+m+tu/7hYk+Zth6b92TggXut2OP0pTJwgZNtHUAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEkklEQVR42p2WXYicZxXHf+c870dmdrbJlmS3k6yJXwRJEEokUEFsBMlVaYNkpkpBDISAiIggStuLcehFb3olgqCQVQpFdwNiagSl0MQre1FrL5qaXInN7k4SJDubnX1n3vd5nuPFbJpsOk1K//DevDzn+/zPOcLD0OkoHFMALt80DrWMixeVYwDHIl2JfDqY0Fp0D3fAdOzEZCQT/7YWHUsSWCLMnf7T58TicSp/1PAHzFBxyTWV5B3L8r/1unL5rkw73K9KJitvh93PvdpM8qmXovffSWqNuqYZLhkHFEMglBVheLtC3Xkn4cWVs+0rk4zIJOWPfff3XzeXvuby+r6svoN816M+zXMMlbGQmS9HlP1byWhjkzAq+uBP9xba53iyk3Cp6z9qoGNKV2Lz1OLXIu6vaW2q3nisWSW1eiJmMqwCtWT8vKiMHZnDRAjlyA9Wl5NycxPiqN377beX7o1ky0BH6cDstSN7xI/eTRuPzO2cPxDEOUcMlAHmd6X86uQ8AN8/d41raxWZA0RBiOv//Y+Mbq+XoumR3sIz79NB6EocV791WOh2o/rhy672yFxjrunFOWchoKoUVeTo/joHZ3MOzuYc3V+nqCKqisWIGdrYOx+S+nQeffFLEIOf30lRR6Ebm2fO7w/F4OrUnmY61dwn5r0gggDBoJYKz39zDjBefuMGRWU4AQMwQ5KU4mYvDm701EnyxPLCibdoLTqlMyaRlcOnktrOPN81E4kmyDh7BiQK/SLy09dXeOFCj7UikOiWcgARLAaynTPR1abNx+FJAGZu6YcEiTEedVlmLssxu0tOEaiCMTud8Jczn+fNH3yBL+7OGfo7PXWHl4ZLU3FZKhbtCADNM0HhWASQGD8jzonoNjEUGHrj4J6cL83m7NuZ8sRnpyiqiIhsM4CIqHNgthcR7hZ5nIqJdDfAqXBzw1MGIxpU3iYwdJuU3uPgRQUQlRWLEYvRJomo3P1kknYRMLMYIohcxww6psrq1TE7Rd4JZUmoyu2hf2II0XsLVWWovgvA6q+d0lwJAOp2/DkU/VD21xRVw7YHYvagjBjilPJ2X8JwIKmkfwTg1kxUut1Ia9GtnD1xBeT10WBTQzkKqPtQqwFZIkSDEO/rHmzcpt6HYb/vYlX8c/nAty7S6ShL7TAuxqH3DEyyHdM/qYrbg43VZSdiUVTBDItGLVMyJzgVCh8RwMwAQRIXN66v4IsBiav9kK5ELh8WgPH8vXTJaB1266+e+N/04+1/Rx+e9ZsDSRoNr0mmqYPltZIqGO/1hrz29hppoqhzxBjDxsoHUm4OnfnRj3q/O3luwrDbwtaonTv1hzaWLCS1qXo+3Yj5rpmoLpWNMooBjUyN6K3sr+lwfV19sRmF8OPVhdYvePLNhEvf8B+/cLaMzH5v8csq7hXMjrvaNC5LSdPxAvQ+4MuKMByAhX8g/Kx39uTfH75w7ls8AHvPnP9q9NXT5sNXLPp5BEXcqibpv9RlF1Z+89QbD1qZD74mzOQjZJrEkY7px7PjYWgtOg7tkW0nyp1T5vJNY6kduWew3o//A190PG7WB+R0AAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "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"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

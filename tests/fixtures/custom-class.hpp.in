@@ -1,0 +1,20 @@
+#pragma once
+#include <dcl_example/meter.hpp>
+// Application source-generation fixture. This is not a DCL authoring tool.
+namespace DclGeneratedExample {
+class @custom_class_name@ final:public DclExample::TMeter {
+public:
+    explicit @custom_class_name@(Dcl::TConstructionKey Key):TMeter(Key){}
+    using TIdentityClass = @custom_class_name@;
+    static const Dcl::TClassIdentity& StaticIdentity() {
+        static const Dcl::TClassIdentity Identity("@custom_class_id@",&TMeter::StaticIdentity());
+        return Identity;
+    }
+    static const Dcl::TClassDescriptor& StaticClass() {
+        static const Dcl::TClassDescriptor Type(StaticIdentity(),&TMeter::StaticClass(),{},{},
+            Dcl::TClassConstruction::Concrete);
+        return Type;
+    }
+    const Dcl::TClassIdentity& GetClassIdentity() const override{return StaticIdentity();}
+};
+}

@@ -1,0 +1,25 @@
+{
+  "version": 10,
+  "root": {
+    "class": "EditingForm",
+    "name": "Main",
+    "components": [
+      {
+        "class": "EditingButton",
+        "name": "Button1",
+        "parent": "Main",
+        "events": {
+          "OnClick": "OnApply"
+        }
+      },
+      {
+        "class": "EditingButton",
+        "name": "Button2",
+        "parent": "Main",
+        "events": {
+          "OnClick": "OnApply"
+        }
+      }
+    ]
+  }
+}

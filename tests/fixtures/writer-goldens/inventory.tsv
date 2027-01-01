@@ -1,0 +1,42 @@
+disk-examples_generated-form_MainForm.dclForm	form	builtin
+disk-examples_loaded-form.dclForm	form	builtin
+disk-tests_fixtures_duplicate-key.dclForm	refused	1	/root/properties/Geometry/clientWidth
+disk-tests_fixtures_file-dialog-layout.dclForm	form	builtin
+disk-tests_fixtures_invalid-bounds.dclForm	refused	17	/root/properties/Geometry
+disk-tests_fixtures_list-layout.dclForm	form	builtin
+disk-tests_fixtures_minimal.dclForm	form	builtin
+disk-tests_fixtures_ownership-parent.dclForm	form	builtin
+disk-tests_fixtures_pages-layout.dclForm	form	builtin
+disk-tests_fixtures_splitter-layout.dclForm	form	builtin
+disk-tests_fixtures_tree-layout.dclForm	form	builtin
+disk-tests_fixtures_unresolved-parent.dclForm	refused	22	/root/components/0/parent
+actions.dclForm	form	builtin
+menu.dclForm	form	builtin
+toolbar.dclForm	form	builtin
+popup.dclForm	form	builtin
+status.dclForm	form	builtin
+text.dclForm	form	builtin
+combo.dclForm	form	builtin
+selection.dclForm	form	builtin
+images.dclForm	form	builtin
+binding-small.dclForm	form	builtin
+binding-large.dclForm	form	builtin
+editing.dclForm	form	editing
+editing-graph.dclForm	form	graph
+file-document.dclForm	form	file
+scalars.dclForm	form	builtin
+empty-scalars.dclForm	form	builtin
+empty-form.dclForm	form	builtin
+empty-collections.dclForm	form	builtin
+fragment-1.json	fragment	builtin
+fragment-2.json	fragment	builtin
+presentation-values.dclForm	form	builtin
+accessibility-values.dclForm	form	builtin
+paint-values.dclForm	form	builtin
+date-time-picker.dclForm	form	builtin
+month-calendar.dclForm	form	builtin
+bit-button.dclForm	form	builtin
+speed-button.dclForm	form	builtin
+toggle-box.dclForm	form	builtin
+check-list-box.dclForm	form	builtin
+check-group.dclForm	form	builtin

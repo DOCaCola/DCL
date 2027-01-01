@@ -1,0 +1,25 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Host",
+    "components": [
+      {
+        "class": "TFrame",
+        "name": "Contact",
+        "frame": "frames/Contact.dclForm",
+        "parent": "Host",
+        "overrides": {
+          "Shipping.Edit1": {
+            "properties": {
+              "Caption": "Ship"
+            },
+            "events": {
+              "OnClick": "Choose"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

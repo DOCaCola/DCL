@@ -1,0 +1,263 @@
+#include <dcl/forms.hpp>
+#include <dcl/windows_popup_edits.hpp>
+#include <dcl/windows_data_grid.hpp>
+#include <dcl/windows_trend_graph.hpp>
+#include <dcl/windows_ribbon.hpp>
+#include <dcl/windows_action_bands.hpp>
+#include <dcl/windows_ole.hpp>
+#include <dcl/windows_web_browser.hpp>
+#include <dcl/windows_edge_browser.hpp>
+#include <dcl/windows_dde.hpp>
+#include <dcl/windows_com_admin.hpp>
+#include <dcl/windows_gestures.hpp>
+#include <dcl/windows_gesture_controls.hpp>
+#include <dcl/windows_button_groups.hpp>
+#include <dcl/windows_categories.hpp>
+#include <dcl/windows_grids.hpp>
+#include <dcl/windows_grid_editors.hpp>
+#include <dcl/windows_media.hpp>
+#include <dcl/windows_band_controls.hpp>
+#include <dcl/windows_async_process.hpp>
+#include "component_registration.hpp"
+#include <dcl/form_components.hpp>
+#include <dcl/windows.hpp>
+#include <dcl/windows_scrolling.hpp>
+#include <dcl/windows_widgets.hpp>
+#include <dcl/windows_buttons.hpp>
+#include <dcl/windows_checked_items.hpp>
+#include <dcl/windows_modern.hpp>
+#include <dcl/windows_pickers.hpp>
+#include <dcl/windows_outline.hpp>
+#include <dcl/windows_samples.hpp>
+#include <dcl/windows_classic.hpp>
+#include <dcl/windows_file_controls.hpp>
+#include <dcl/windows_edits.hpp>
+#include <dcl/windows_color_lists.hpp>
+#include <dcl/windows_text_controls.hpp>
+#include <dcl/windows_layout_panels.hpp>
+#include <dcl/windows_ranges.hpp>
+#include <dcl/windows_date_time_picker.hpp>
+#include <dcl/windows_month_calendar.hpp>
+#include <dcl/windows_graphics.hpp>
+#include <dcl/windows_actions.hpp>
+#include <dcl/windows_menus.hpp>
+#include <dcl/windows_bars.hpp>
+#include <dcl/windows_images.hpp>
+#include <dcl/windows_pages.hpp>
+#include <dcl/windows_tabs.hpp>
+#include <dcl/windows_layout.hpp>
+#include <dcl/windows_timer.hpp>
+#include <dcl/windows_application_events.hpp>
+#include <dcl/windows_application_properties.hpp>
+#include <dcl/windows_popup_notifier.hpp>
+#include <dcl/windows_taskbar.hpp>
+#include <dcl/windows_tray_icon.hpp>
+#include <dcl/windows_balloon_hint.hpp>
+#include <dcl/windows_idle_timer.hpp>
+#include <dcl/windows_tree.hpp>
+#include <dcl/windows_list_view.hpp>
+#include <dcl/windows_dialogs.hpp>
+#include <dcl/windows_property_grid.hpp>
+#include <algorithm>
+
+namespace Dcl
+{
+	namespace
+	{
+		auto Builtins()
+		{
+			return std::array{ MakeFormComponentRegistration<TComponent>("Dcl::TComponent", "dcl/forms.hpp"),
+				MakeFormComponentRegistration<TDataModule>("Dcl::TDataModule", "dcl/forms.hpp"),
+				MakeFormComponentRegistration<TForm>("Dcl::TForm", "dcl/forms.hpp"),
+				MakeFormComponentRegistration<TPanel>("Dcl::TPanel", "dcl/forms.hpp"),
+				MakeFormComponentRegistration<TCoolBand>("Dcl::TCoolBand", "dcl/windows_band_controls.hpp"),
+				MakeFormComponentRegistration<TCoolBar>("Dcl::TCoolBar", "dcl/windows_band_controls.hpp"),
+				MakeFormComponentRegistration<TControlBar>("Dcl::TControlBar", "dcl/windows_band_controls.hpp"),
+				MakeFormComponentRegistration<TCategoryPanel>("Dcl::TCategoryPanel", "dcl/windows_categories.hpp"),
+				MakeFormComponentRegistration<TFrame>("Dcl::TFrame", "dcl/forms.hpp"),
+				MakeFormComponentRegistration<TButtonItem>("Dcl::TButtonItem", "dcl/windows_button_groups.hpp"),
+				MakeFormComponentRegistration<TButtonCategory>("Dcl::TButtonCategory", "dcl/windows_button_groups.hpp"),
+				MakeFormComponentRegistration<TButtonGroup>("Dcl::TButtonGroup", "dcl/windows_button_groups.hpp"),
+				MakeFormComponentRegistration<TCategoryButtons>("Dcl::TCategoryButtons", "dcl/windows_button_groups.hpp"),
+				MakeFormComponentRegistration<TAnimate>("Dcl::TAnimate", "dcl/windows_media.hpp"),
+				MakeFormComponentRegistration<TGestureManager>("Dcl::TGestureManager", "dcl/windows_gestures.hpp"),
+				MakeFormComponentRegistration<TGestureBinding>("Dcl::TGestureBinding", "dcl/windows_gestures.hpp"),
+				MakeFormComponentRegistration<TCOMAdminCatalog>("Dcl::TCOMAdminCatalog", "dcl/windows_com_admin.hpp"),
+				MakeFormComponentRegistration<TDdeClientConv>("Dcl::TDdeClientConv", "dcl/windows_dde.hpp"),
+				MakeFormComponentRegistration<TDdeClientItem>("Dcl::TDdeClientItem", "dcl/windows_dde.hpp"),
+				MakeFormComponentRegistration<TDdeServerConv>("Dcl::TDdeServerConv", "dcl/windows_dde.hpp"),
+				MakeFormComponentRegistration<TDdeServerItem>("Dcl::TDdeServerItem", "dcl/windows_dde.hpp"),
+				MakeFormComponentRegistration<TEdgeBrowser>("Dcl::TEdgeBrowser", "dcl/windows_edge_browser.hpp"),
+				MakeFormComponentRegistration<TWebBrowser>("Dcl::TWebBrowser", "dcl/windows_web_browser.hpp"),
+				MakeFormComponentRegistration<TOleContainer>("Dcl::TOleContainer", "dcl/windows_ole.hpp"),
+				MakeFormComponentRegistration<TMediaPlayer>("Dcl::TMediaPlayer", "dcl/windows_media.hpp"),
+				MakeFormComponentRegistration<THeaderControl>("Dcl::THeaderControl", "dcl/windows_grid_editors.hpp"),
+				MakeFormComponentRegistration<TDrawGrid>("Dcl::TDrawGrid", "dcl/windows_grids.hpp"),
+				MakeFormComponentRegistration<TCheckComboBox>("Dcl::TCheckComboBox", "dcl/windows_popup_edits.hpp"),
+				MakeFormComponentRegistration<TLookupComboBox>("Dcl::TLookupComboBox", "dcl/windows_popup_edits.hpp"),
+				MakeFormComponentRegistration<TPopupMemoEdit>("Dcl::TPopupMemoEdit", "dcl/windows_popup_edits.hpp"),
+				MakeFormComponentRegistration<TDataGrid>("Dcl::TDataGrid", "dcl/windows_data_grid.hpp"),
+				MakeFormComponentRegistration<TStringGrid>("Dcl::TStringGrid", "dcl/windows_grids.hpp"),
+				MakeFormComponentRegistration<TValueListEditor>("Dcl::TValueListEditor", "dcl/windows_grid_editors.hpp"),
+				MakeFormComponentRegistration<TActivityIndicator>("Dcl::TActivityIndicator", "dcl/windows_modern.hpp"),
+				MakeFormComponentRegistration<TToggleSwitch>("Dcl::TToggleSwitch", "dcl/windows_modern.hpp"),
+				MakeFormComponentRegistration<TSearchBox>("Dcl::TSearchBox", "dcl/windows_modern.hpp"),
+				MakeFormComponentRegistration<TSplitView>("Dcl::TSplitView", "dcl/windows_modern.hpp"),
+				MakeFormComponentRegistration<TRelativePanel>("Dcl::TRelativePanel", "dcl/windows_modern.hpp"),
+				MakeFormComponentRegistration<TGridPanel>("Dcl::TGridPanel", "dcl/windows_layout_panels.hpp"),
+				MakeFormComponentRegistration<TFlowPanel>("Dcl::TFlowPanel", "dcl/windows_layout_panels.hpp"),
+				MakeFormComponentRegistration<TScrollBox>("Dcl::TScrollBox", "dcl/windows_scrolling.hpp"),
+				MakeFormComponentRegistration<TCategoryPanelGroup>("Dcl::TCategoryPanelGroup", "dcl/windows_categories.hpp"),
+				MakeFormComponentRegistration<TButton>("Dcl::TButton", "dcl/forms.hpp"),
+				MakeFormComponentRegistration<TCheckBox>("Dcl::TCheckBox", "dcl/windows_buttons.hpp"),
+				MakeFormComponentRegistration<TBitBtn>("Dcl::TBitBtn", "dcl/windows_buttons.hpp"),
+				MakeFormComponentRegistration<TSpeedButton>("Dcl::TSpeedButton", "dcl/windows_buttons.hpp"),
+				MakeFormComponentRegistration<TToggleBox>("Dcl::TToggleBox", "dcl/windows_buttons.hpp"),
+				MakeFormComponentRegistration<TRadioButton>("Dcl::TRadioButton", "dcl/windows_buttons.hpp"),
+				MakeFormComponentRegistration<TGroupBox>("Dcl::TGroupBox", "dcl/windows_buttons.hpp"),
+				MakeFormComponentRegistration<TMaskEdit>("Dcl::TMaskEdit", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<TLinkLabel>("Dcl::TLinkLabel", "dcl/windows_text_controls.hpp"),
+				MakeFormComponentRegistration<TRichEdit>("Dcl::TRichEdit", "dcl/windows_text_controls.hpp"),
+				MakeFormComponentRegistration<TColorBox>("Dcl::TColorBox", "dcl/windows_color_lists.hpp"),
+				MakeFormComponentRegistration<TColorListBox>("Dcl::TColorListBox", "dcl/windows_color_lists.hpp"),
+				MakeFormComponentRegistration<TComboBoxEx>("Dcl::TComboBoxEx", "dcl/windows_color_lists.hpp"),
+				MakeFormComponentRegistration<TIPAddress>("Dcl::TIPAddress", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<THotKey>("Dcl::THotKey", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<TLabeledEdit>("Dcl::TLabeledEdit", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<TButtonedEdit>("Dcl::TButtonedEdit", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<TPathEdit>("Dcl::TPathEdit", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<TNumericUpDown>("Dcl::TNumericUpDown", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<TDomainUpDown>("Dcl::TDomainUpDown", "dcl/windows_edits.hpp"),
+				MakeFormComponentRegistration<TCheckGroup>("Dcl::TCheckGroup", "dcl/windows_checked_items.hpp"),
+				MakeFormComponentRegistration<TRadioGroup>("Dcl::TRadioGroup", "dcl/windows_buttons.hpp"),
+				MakeFormComponentRegistration<TTrackBar>("Dcl::TTrackBar", "dcl/windows_ranges.hpp"),
+				MakeFormComponentRegistration<TProgressBar>("Dcl::TProgressBar", "dcl/windows_ranges.hpp"),
+				MakeFormComponentRegistration<TUpDown>("Dcl::TUpDown", "dcl/windows_ranges.hpp"),
+				MakeFormComponentRegistration<TDateTimePicker>("Dcl::TDateTimePicker", "dcl/windows_date_time_picker.hpp"),
+				MakeFormComponentRegistration<TMonthCalendar>("Dcl::TMonthCalendar", "dcl/windows_month_calendar.hpp"),
+				MakeFormComponentRegistration<TScrollBar>("Dcl::TScrollBar", "dcl/windows_scrolling.hpp"),
+				MakeFormComponentRegistration<TPageScroller>("Dcl::TPageScroller", "dcl/windows_scrolling.hpp"),
+				MakeFormComponentRegistration<TPaintBox>("Dcl::TPaintBox", "dcl/windows_graphics.hpp"),
+				MakeFormComponentRegistration<TBevel>("Dcl::TBevel", "dcl/windows_graphics.hpp"),
+				MakeFormComponentRegistration<TShape>("Dcl::TShape", "dcl/windows_graphics.hpp"),
+				MakeFormComponentRegistration<TImage>("Dcl::TImage", "dcl/windows_graphics.hpp"),
+				MakeFormComponentRegistration<TLabel>("Dcl::TLabel", "dcl/forms.hpp"),
+				MakeFormComponentRegistration<TOpenDialog>("Dcl::TOpenDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TSaveDialog>("Dcl::TSaveDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TOpenPictureDialog>("Dcl::TOpenPictureDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TSavePictureDialog>("Dcl::TSavePictureDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TOpenTextFileDialog>("Dcl::TOpenTextFileDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TSaveTextFileDialog>("Dcl::TSaveTextFileDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TFontDialog>("Dcl::TFontDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TColorDialog>("Dcl::TColorDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TPrinterSetupDialog>("Dcl::TPrinterSetupDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TPrintDialog>("Dcl::TPrintDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TPageSetupDialog>("Dcl::TPageSetupDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TFindDialog>("Dcl::TFindDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TReplaceDialog>("Dcl::TReplaceDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TTaskDialog>("Dcl::TTaskDialog", "dcl/windows_common_dialogs.hpp"),
+				MakeFormComponentRegistration<TFileOpenDialog>("Dcl::TFileOpenDialog", "dcl/windows_dialogs.hpp"),
+				MakeFormComponentRegistration<TFileSaveDialog>("Dcl::TFileSaveDialog", "dcl/windows_dialogs.hpp"),
+				MakeFormComponentRegistration<TTextEdit>("Dcl::TTextEdit", "dcl/windows_widgets.hpp"),
+				MakeFormComponentRegistration<TComboBox>("Dcl::TComboBox", "dcl/windows_widgets.hpp"),
+				MakeFormComponentRegistration<TListBox>("Dcl::TListBox", "dcl/windows_widgets.hpp"),
+				MakeFormComponentRegistration<TCheckListBox>("Dcl::TCheckListBox", "dcl/windows_checked_items.hpp"),
+				MakeFormComponentRegistration<TActionList>("Dcl::TActionList", "dcl/windows_actions.hpp"),
+				MakeFormComponentRegistration<TAction>("Dcl::TAction", "dcl/windows_actions.hpp"),
+				MakeFormComponentRegistration<TMainMenu>("Dcl::TMainMenu", "dcl/windows_menus.hpp"),
+				MakeFormComponentRegistration<TContextMenu>("Dcl::TContextMenu", "dcl/windows_menus.hpp"),
+				MakeFormComponentRegistration<TCustomizeDlg>("Dcl::TCustomizeDlg", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TActionManager>("Dcl::TActionManager", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TActionClientItem>("Dcl::TActionClientItem", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TActionBarItem>("Dcl::TActionBarItem", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TStandardColorMap>("Dcl::TStandardColorMap", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TXPColorMap>("Dcl::TXPColorMap", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TTwilightColorMap>("Dcl::TTwilightColorMap", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TFlatLightColorMap>("Dcl::TFlatLightColorMap", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TActionToolBar>("Dcl::TActionToolBar", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TActionMainMenuBar>("Dcl::TActionMainMenuBar", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TPopupActionBar>("Dcl::TPopupActionBar", "dcl/windows_action_bands.hpp"),
+				MakeFormComponentRegistration<TMenuItem>("Dcl::TMenuItem", "dcl/windows_menus.hpp"),
+				MakeFormComponentRegistration<TToolBar>("Dcl::TToolBar", "dcl/windows_bars.hpp"),
+				MakeFormComponentRegistration<TToolBarButton>("Dcl::TToolBarButton", "dcl/windows_bars.hpp"),
+				MakeFormComponentRegistration<TStatusBar>("Dcl::TStatusBar", "dcl/windows_bars.hpp"),
+				MakeFormComponentRegistration<TBalloonHint>("Dcl::TBalloonHint", "dcl/windows_balloon_hint.hpp"),
+				MakeFormComponentRegistration<TTaskbar>("Dcl::TTaskbar", "dcl/windows_taskbar.hpp"),
+				MakeFormComponentRegistration<TTrayIcon>("Dcl::TTrayIcon", "dcl/windows_tray_icon.hpp"),
+				MakeFormComponentRegistration<THTMLBrowserHelpViewer>("Dcl::THTMLBrowserHelpViewer", "dcl/windows_html_help.hpp"),
+				MakeFormComponentRegistration<TAsyncProcess>("Dcl::TAsyncProcess", "dcl/windows_async_process.hpp"),
+				MakeFormComponentRegistration<THTMLHelpDatabase>("Dcl::THTMLHelpDatabase", "dcl/windows_html_help.hpp"),
+				MakeFormComponentRegistration<TPopupNotifier>("Dcl::TPopupNotifier", "dcl/windows_popup_notifier.hpp"),
+				MakeFormComponentRegistration<TApplicationEvents>("Dcl::TApplicationEvents", "dcl/windows_application_events.hpp"),
+				MakeFormComponentRegistration<TApplicationProperties>("Dcl::TApplicationProperties", "dcl/windows_application_properties.hpp"),
+				MakeFormComponentRegistration<TIdleTimer>("Dcl::TIdleTimer", "dcl/windows_idle_timer.hpp"),
+				MakeFormComponentRegistration<TTimer>("Dcl::TTimer", "dcl/windows_timer.hpp"),
+				MakeFormComponentRegistration<TImageList>("Dcl::TImageList", "dcl/windows_images.hpp"),
+				MakeFormComponentRegistration<TTabControl>("Dcl::TTabControl", "dcl/windows_tabs.hpp"),
+				MakeFormComponentRegistration<TTabSet>("Dcl::TTabSet", "dcl/windows_tabs.hpp"),
+				MakeFormComponentRegistration<TDockTabSet>("Dcl::TDockTabSet", "dcl/windows_tabs.hpp"),
+				MakeFormComponentRegistration<TPageControl>("Dcl::TPageControl", "dcl/windows_pages.hpp"),
+				MakeFormComponentRegistration<TTabSheet>("Dcl::TTabSheet", "dcl/windows_pages.hpp"),
+				MakeFormComponentRegistration<TNotebook>("Dcl::TNotebook", "dcl/windows_pages.hpp"),
+				MakeFormComponentRegistration<TPage>("Dcl::TPage", "dcl/windows_pages.hpp"),
+				MakeFormComponentRegistration<TCard>("Dcl::TCard", "dcl/windows_pages.hpp"),
+				MakeFormComponentRegistration<TRibbonApplicationMenuBar>("Dcl::TRibbonApplicationMenuBar", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TRibbonQuickAccessToolbar>("Dcl::TRibbonQuickAccessToolbar", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TRibbonComboBox>("Dcl::TRibbonComboBox", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TScreenTipsManager>("Dcl::TScreenTipsManager", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TScreenTipsPopup>("Dcl::TScreenTipsPopup", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TScreenTipItem>("Dcl::TScreenTipItem", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TRibbon>("Dcl::TRibbon", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TRibbonPage>("Dcl::TRibbonPage", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TRibbonGroup>("Dcl::TRibbonGroup", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TCardPanel>("Dcl::TCardPanel", "dcl/windows_pages.hpp"),
+				MakeFormComponentRegistration<TStackPanel>("Dcl::TStackPanel", "dcl/windows_modern.hpp"),
+				MakeFormComponentRegistration<TOutline>("Dcl::TOutline", "dcl/windows_outline.hpp"),
+				MakeFormComponentRegistration<THeader>("Dcl::THeader", "dcl/windows_classic.hpp"),
+				MakeFormComponentRegistration<TTabbedNotebook>("Dcl::TTabbedNotebook", "dcl/windows_classic.hpp"),
+				MakeFormComponentRegistration<TFileListBox>("Dcl::TFileListBox", "dcl/windows_file_controls.hpp"),
+				MakeFormComponentRegistration<TDirectoryListBox>("Dcl::TDirectoryListBox", "dcl/windows_file_controls.hpp"),
+				MakeFormComponentRegistration<TDriveComboBox>("Dcl::TDriveComboBox", "dcl/windows_file_controls.hpp"),
+				MakeFormComponentRegistration<TFilterComboBox>("Dcl::TFilterComboBox", "dcl/windows_file_controls.hpp"),
+				MakeFormComponentRegistration<TTrendGraph>("Dcl::TTrendGraph", "dcl/windows_trend_graph.hpp"),
+				MakeFormComponentRegistration<TSpinButton>("Dcl::TSpinButton", "dcl/windows_samples.hpp"),
+				MakeFormComponentRegistration<TRibbonSpinEdit>("Dcl::TRibbonSpinEdit", "dcl/windows_ribbon.hpp"),
+				MakeFormComponentRegistration<TCalendar>("Dcl::TCalendar", "dcl/windows_samples.hpp"),
+				MakeFormComponentRegistration<TColorGrid>("Dcl::TColorGrid", "dcl/windows_samples.hpp"),
+				MakeFormComponentRegistration<TDirectoryOutline>("Dcl::TDirectoryOutline", "dcl/windows_samples.hpp"),
+				MakeFormComponentRegistration<TCalendarView>("Dcl::TCalendarView", "dcl/windows_pickers.hpp"),
+				MakeFormComponentRegistration<TDatePicker>("Dcl::TDatePicker", "dcl/windows_pickers.hpp"),
+				MakeFormComponentRegistration<TCalendarPicker>("Dcl::TCalendarPicker", "dcl/windows_pickers.hpp"),
+				MakeFormComponentRegistration<TTimePicker>("Dcl::TTimePicker", "dcl/windows_pickers.hpp"),
+				MakeFormComponentRegistration<TNumberBox>("Dcl::TNumberBox", "dcl/windows_modern.hpp"),
+				MakeFormComponentRegistration<TSplitContainer>("Dcl::TSplitContainer", "dcl/windows_layout.hpp"),
+				MakeFormComponentRegistration<TSplitter>("Dcl::TSplitter", "dcl/windows_layout.hpp"),
+				MakeFormComponentRegistration<TTreeView>("Dcl::TTreeView", "dcl/windows_tree.hpp"),
+				MakeFormComponentRegistration<TTreeNode>("Dcl::TTreeNode", "dcl/windows_tree.hpp"),
+				MakeFormComponentRegistration<TListView>("Dcl::TListView", "dcl/windows_list_view.hpp"),
+				MakeFormComponentRegistration<TGestureListView>("Dcl::TGestureListView", "dcl/windows_gesture_controls.hpp"),
+				MakeFormComponentRegistration<TGestureRecorder>("Dcl::TGestureRecorder", "dcl/windows_gesture_controls.hpp"),
+				MakeFormComponentRegistration<TGesturePreview>("Dcl::TGesturePreview", "dcl/windows_gesture_controls.hpp"),
+				MakeFormComponentRegistration<TTouchKeyboard>("Dcl::TTouchKeyboard", "dcl/windows_gesture_controls.hpp"),
+				MakeFormComponentRegistration<TPropertyGrid>("Dcl::TPropertyGrid", "dcl/windows_property_grid.hpp") };
+		}
+	}
+
+	std::shared_ptr<const TFormComponentSet> CreateFullFormComponentSet(std::span<const TFormComponentRegistration> Additional)
+	{
+		const auto Standard = Builtins();
+		std::vector<TFormComponentRegistration> Entries;
+		Entries.reserve(Standard.size() + Additional.size());
+		Entries.insert(Entries.end(), Standard.begin(), Standard.end());
+		Entries.insert(Entries.end(), Additional.begin(), Additional.end());
+		auto Set = std::make_shared<TFormComponentSet>(TExactFormComponents{}, Entries);
+		Set->EnableDocking();
+		return Set;
+	}
+
+	std::shared_ptr<const TFormComponentSet> GetBuiltinFormComponents()
+	{
+		static const auto Components = CreateFullFormComponentSet();
+		return Components;
+	}
+}

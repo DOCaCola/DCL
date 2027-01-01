@@ -1,0 +1,14 @@
+{
+  "version": 10,
+  "root": {
+    "class": "DocumentRoot",
+    "name": "Main",
+    "properties": {
+      "Number": 9007199254740993,
+      "Text": "Document ✓ 😀"
+    },
+    "events": {
+      "OnAction": "UncompiledDesignSymbol"
+    }
+  }
+}

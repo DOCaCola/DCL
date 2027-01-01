@@ -1,0 +1,753 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Panels",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Panels",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 182,
+            "height": 32
+          },
+          "Caption": "Panels and splitters",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 119,
+            "height": 32
+          },
+          "Caption": "<a id=\"Layout\">#Layout</a>   <a id=\"Container\">#Container</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Panels",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Panels dock to the edges of their parent, nest, carry colors and captions, and share space through splitters.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Panels",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Docked panels and splitters"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Resize while dragging"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "BevelTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 84,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Preview bevel",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "NoBevel",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 112,
+                        "width": 170,
+                        "height": 22
+                      },
+                      "Caption": "None",
+                      "Checked": true
+                    },
+                    "events": {
+                      "OnClick": "BevelClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "RaisedBevel",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 134,
+                        "width": 170,
+                        "height": 22
+                      },
+                      "Caption": "Raised"
+                    },
+                    "events": {
+                      "OnClick": "BevelClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "LoweredBevel",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 156,
+                        "width": 170,
+                        "height": 22
+                      },
+                      "Caption": "Lowered"
+                    },
+                    "events": {
+                      "OnClick": "BevelClick"
+                    }
+                  },
+                  {
+                    "class": "TRadioButton",
+                    "name": "FrameBevel",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 178,
+                        "width": 170,
+                        "height": 22
+                      },
+                      "Caption": "Raised frame"
+                    },
+                    "events": {
+                      "OnClick": "BevelClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "MastheadTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 212,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Masthead caption",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "MastheadHorizontal",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 234,
+                        "width": 175,
+                        "height": 22
+                      }
+                    },
+                    "components": [
+                      {
+                        "class": "TRadioButton",
+                        "name": "MastheadLeft",
+                        "parent": "Views.Example.Options.MastheadHorizontal",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 46,
+                            "height": 22
+                          },
+                          "Caption": "Left"
+                        },
+                        "events": {
+                          "OnClick": "MastheadPlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "MastheadCenter",
+                        "parent": "Views.Example.Options.MastheadHorizontal",
+                        "properties": {
+                          "Geometry": {
+                            "x": 48,
+                            "y": 0,
+                            "width": 60,
+                            "height": 22
+                          },
+                          "Caption": "Center",
+                          "Checked": true
+                        },
+                        "events": {
+                          "OnClick": "MastheadPlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "MastheadRight",
+                        "parent": "Views.Example.Options.MastheadHorizontal",
+                        "properties": {
+                          "Geometry": {
+                            "x": 110,
+                            "y": 0,
+                            "width": 64,
+                            "height": 22
+                          },
+                          "Caption": "Right"
+                        },
+                        "events": {
+                          "OnClick": "MastheadPlacementClick"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "MastheadVertical",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 258,
+                        "width": 175,
+                        "height": 22
+                      }
+                    },
+                    "components": [
+                      {
+                        "class": "TRadioButton",
+                        "name": "MastheadTop",
+                        "parent": "Views.Example.Options.MastheadVertical",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 46,
+                            "height": 22
+                          },
+                          "Caption": "Top"
+                        },
+                        "events": {
+                          "OnClick": "MastheadPlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "MastheadMiddle",
+                        "parent": "Views.Example.Options.MastheadVertical",
+                        "properties": {
+                          "Geometry": {
+                            "x": 48,
+                            "y": 0,
+                            "width": 60,
+                            "height": 22
+                          },
+                          "Caption": "Middle",
+                          "Checked": true
+                        },
+                        "events": {
+                          "OnClick": "MastheadPlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "MastheadBottom",
+                        "parent": "Views.Example.Options.MastheadVertical",
+                        "properties": {
+                          "Geometry": {
+                            "x": 110,
+                            "y": 0,
+                            "width": 64,
+                            "height": 22
+                          },
+                          "Caption": "Bottom"
+                        },
+                        "events": {
+                          "OnClick": "MastheadPlacementClick"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Workspace",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Align": "Client",
+                      "ShowCaption": false
+                    },
+                    "components": [
+                      {
+                        "class": "TPanel",
+                        "name": "Masthead",
+                        "parent": "Views.Example.Demo.Workspace",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 520,
+                            "height": 44
+                          },
+                          "Align": "Top",
+                          "Caption": "Harbour Notes  ·  chapter reader",
+                          "Font": {
+                            "family": "Segoe UI",
+                            "pointSize": 9,
+                            "weight": 600
+                          },
+                          "BackgroundColor": "Highlight",
+                          "TextColor": "HighlightText"
+                        }
+                      },
+                      {
+                        "class": "TPanel",
+                        "name": "StatusStrip",
+                        "parent": "Views.Example.Demo.Workspace",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 520,
+                            "height": 24
+                          },
+                          "Align": "Bottom",
+                          "Caption": "Outline 150 px  ·  Notes 64 px",
+                          "BackgroundColor": "ControlFace",
+                          "TextColor": "GrayText"
+                        }
+                      },
+                      {
+                        "class": "TPanel",
+                        "name": "OutlinePane",
+                        "parent": "Views.Example.Demo.Workspace",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 150,
+                            "height": 180
+                          },
+                          "Align": "Left",
+                          "LayoutOrder": 0,
+                          "ShowCaption": false,
+                          "MinWidth": 100
+                        },
+                        "components": [
+                          {
+                            "class": "TPanel",
+                            "name": "OutlineHeader",
+                            "parent": "Views.Example.Demo.Workspace.OutlinePane",
+                            "properties": {
+                              "Geometry": {
+                                "x": 0,
+                                "y": 0,
+                                "width": 150,
+                                "height": 26
+                              },
+                              "Align": "Top",
+                              "Caption": "Chapters",
+                              "Font": {
+                                "family": "Segoe UI",
+                                "pointSize": 9,
+                                "weight": 600
+                              },
+                              "BackgroundColor": "ControlFace"
+                            }
+                          },
+                          {
+                            "class": "TListBox",
+                            "name": "Chapters",
+                            "parent": "Views.Example.Demo.Workspace.OutlinePane",
+                            "properties": {
+                              "Align": "Client",
+                              "Items": [
+                                "1  Arrival",
+                                "2  The harbour",
+                                "3  Night ferry",
+                                "4  Island light",
+                                "5  Return"
+                              ]
+                            },
+                            "events": {
+                              "OnSelectionChange": "ChapterChanged"
+                            }
+                          }
+                        ]
+                      },
+                      {
+                        "class": "TSplitter",
+                        "name": "Divider",
+                        "parent": "Views.Example.Demo.Workspace",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 5,
+                            "height": 180
+                          },
+                          "Align": "Left",
+                          "LayoutOrder": 1,
+                          "EdgePane": {
+                            "$ref": "Views.Example.Demo.Workspace.OutlinePane"
+                          },
+                          "ClientPane": {
+                            "$ref": "Views.Example.Demo.Workspace.ReaderPane"
+                          }
+                        },
+                        "events": {
+                          "OnMoved": "DividerMoved"
+                        }
+                      },
+                      {
+                        "class": "TPanel",
+                        "name": "ReaderPane",
+                        "parent": "Views.Example.Demo.Workspace",
+                        "properties": {
+                          "Align": "Client",
+                          "ShowCaption": false,
+                          "MinWidth": 160
+                        },
+                        "components": [
+                          {
+                            "class": "TPanel",
+                            "name": "NotesPane",
+                            "parent": "Views.Example.Demo.Workspace.ReaderPane",
+                            "properties": {
+                              "Geometry": {
+                                "x": 0,
+                                "y": 0,
+                                "width": 360,
+                                "height": 64
+                              },
+                              "Align": "Bottom",
+                              "LayoutOrder": 0,
+                              "ShowCaption": false,
+                              "MinHeight": 40,
+                              "BackgroundColor": "InfoBackground",
+                              "TextColor": "InfoText",
+                              "Padding": {
+                                "left": 12,
+                                "right": 12,
+                                "top": 8,
+                                "bottom": 8
+                              }
+                            },
+                            "components": [
+                              {
+                                "class": "TLabel",
+                                "name": "NoteText",
+                                "parent": "Views.Example.Demo.Workspace.ReaderPane.NotesPane",
+                                "properties": {
+                                  "Align": "Client",
+                                  "TextColor": "InfoText",
+                                  "Caption": "Margin note: keep the cranes in the background so the boats lead the eye.",
+                                  "BackgroundColor": "Parent",
+                                  "WordWrap": true
+                                }
+                              }
+                            ]
+                          },
+                          {
+                            "class": "TSplitter",
+                            "name": "NotesDivider",
+                            "parent": "Views.Example.Demo.Workspace.ReaderPane",
+                            "properties": {
+                              "Geometry": {
+                                "x": 0,
+                                "y": 0,
+                                "width": 360,
+                                "height": 5
+                              },
+                              "Align": "Bottom",
+                              "LayoutOrder": 1,
+                              "ResizeStyle": "Pattern",
+                              "EdgePane": {
+                                "$ref": "Views.Example.Demo.Workspace.ReaderPane.NotesPane"
+                              },
+                              "ClientPane": {
+                                "$ref": "Views.Example.Demo.Workspace.ReaderPane.PreviewPane"
+                              }
+                            },
+                            "events": {
+                              "OnMoved": "DividerMoved"
+                            }
+                          },
+                          {
+                            "class": "TPanel",
+                            "name": "PreviewPane",
+                            "parent": "Views.Example.Demo.Workspace.ReaderPane",
+                            "properties": {
+                              "Align": "Client",
+                              "ShowCaption": false,
+                              "MinHeight": 60,
+                              "BackgroundColor": "Window",
+                              "Padding": {
+                                "left": 14,
+                                "right": 14,
+                                "top": 10,
+                                "bottom": 10
+                              }
+                            },
+                            "components": [
+                              {
+                                "class": "TLabel",
+                                "name": "ChapterTitle",
+                                "parent": "Views.Example.Demo.Workspace.ReaderPane.PreviewPane",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 300,
+                                    "height": 32
+                                  },
+                                  "Align": "Top",
+                                  "Caption": "The harbour",
+                                  "TextColor": "WindowText",
+                                  "Font": {
+                                    "family": "Segoe UI",
+                                    "pointSize": 14,
+                                    "weight": 600
+                                  },
+                                  "BackgroundColor": "Parent"
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "ChapterText",
+                                "parent": "Views.Example.Demo.Workspace.ReaderPane.PreviewPane",
+                                "properties": {
+                                  "Align": "Client",
+                                  "TextColor": "WindowText",
+                                  "Caption": "Gulls circled the fish market while the morning boats unloaded. The writer kept to the quay, counting masts and sketching the cranes against a pale sky.",
+                                  "BackgroundColor": "Parent",
+                                  "WordWrap": true
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

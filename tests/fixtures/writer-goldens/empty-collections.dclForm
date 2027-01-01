@@ -1,0 +1,36 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "Empty",
+    "components": [
+      {
+        "class": "TImageList",
+        "name": "Empty11"
+      },
+      {
+        "class": "TStatusBar",
+        "name": "Empty12",
+        "parent": "Empty"
+      },
+      {
+        "class": "TListBox",
+        "name": "Empty13",
+        "parent": "Empty"
+      },
+      {
+        "class": "TListView",
+        "name": "Empty14",
+        "parent": "Empty"
+      },
+      {
+        "class": "TFileOpenDialog",
+        "name": "Empty15"
+      },
+      {
+        "class": "TFileSaveDialog",
+        "name": "Empty16"
+      }
+    ]
+  }
+}

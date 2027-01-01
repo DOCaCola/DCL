@@ -1,0 +1,523 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "ScrollBoxes",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "ScrollBoxes",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 101,
+            "height": 32
+          },
+          "Caption": "Scroll box",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 119,
+            "height": 32
+          },
+          "Caption": "<a id=\"Layout\">#Layout</a>   <a id=\"Container\">#Container</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "ScrollBoxes",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Scroll through the checklist or jump directly to its last entry. Dragging the scroll bar thumb moves the steps live, or only on release with Scroll while dragging off.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "ScrollBoxes",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Review checklist"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Remove the frame"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "HandleWheel",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Handle the mouse wheel"
+                    },
+                    "events": {
+                      "OnClick": "HandleWheelClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Tracking",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 98,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Scroll while dragging",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "TrackingClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TScrollBox",
+                    "name": "Checklist",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 12,
+                        "width": 350,
+                        "height": 157
+                      },
+                      "AutoScroll": true,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "ContextMenu": {
+                        "$ref": "Views.Example.Demo.StepMenu"
+                      }
+                    },
+                    "events": {
+                      "OnMouseWheel": "ChecklistMouseWheel",
+                      "OnContextPopup": "StepContextPopup",
+                      "OnResize": "ChecklistResize"
+                    },
+                    "components": [
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step0",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 10,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Confirm the brief"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      },
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step1",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 44,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Collect examples"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      },
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step2",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 78,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Draft the outline"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      },
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step3",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 112,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Review the draft"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      },
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step4",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 146,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Apply revisions"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      },
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step5",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 180,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Check the layout"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      },
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step6",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 214,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Proofread the copy"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      },
+                      {
+                        "class": "TCheckBox",
+                        "name": "Step7",
+                        "properties": {
+                          "Geometry": {
+                            "x": 12,
+                            "y": 248,
+                            "width": 270,
+                            "height": 24
+                          },
+                          "Caption": "Publish the result"
+                        },
+                        "events": {
+                          "OnClick": "StepClick",
+                          "OnContextPopup": "StepContextPopup"
+                        },
+                        "parent": "Views.Example.Demo.Checklist"
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "Jump",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 181,
+                        "width": 160,
+                        "height": 28
+                      },
+                      "Caption": "Jump to last entry",
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ]
+                    },
+                    "events": {
+                      "OnClick": "JumpClick"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "MenuHint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 188,
+                        "y": 178,
+                        "width": 178,
+                        "height": 34
+                      },
+                      "Caption": "Right-click a step or press Shift+F10 for the step menu.",
+                      "TextColor": "GrayText",
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "WordWrap": true
+                    }
+                  },
+                  {
+                    "class": "TContextMenu",
+                    "name": "StepMenu",
+                    "properties": {},
+                    "components": [
+                      {
+                        "class": "TMenuItem",
+                        "name": "CheckAll",
+                        "properties": {
+                          "Caption": "&Check every step"
+                        },
+                        "events": {
+                          "OnClick": "CheckAllClick"
+                        }
+                      },
+                      {
+                        "class": "TMenuItem",
+                        "name": "ClearAll",
+                        "properties": {
+                          "Caption": "C&lear every step"
+                        },
+                        "events": {
+                          "OnClick": "ClearAllClick"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

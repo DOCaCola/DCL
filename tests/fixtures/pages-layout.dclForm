@@ -1,0 +1,179 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "PageOracle",
+    "properties": {
+      "Caption": "Pages oracle",
+      "Geometry": {
+        "clientWidth": 600,
+        "clientHeight": 500
+      },
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TPageControl",
+        "name": "Pages",
+        "parent": "PageOracle",
+        "properties": {
+          "ActivePage": {
+            "$ref": "Pages.Second"
+          },
+          "Align": "Client",
+          "MinHeight": 180,
+          "MinWidth": 200
+        },
+        "events": {
+          "OnPageChange": "PageChanged",
+          "OnPageChanging": "PageChanging"
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "First",
+            "parent": "Pages",
+            "properties": {
+              "Caption": "First",
+              "MinHeight": 100,
+              "MinWidth": 160
+            },
+            "events": {
+              "OnHide": "FirstHidden",
+              "OnShow": "FirstShown"
+            },
+            "components": [
+              {
+                "class": "TButton",
+                "name": "Top",
+                "parent": "Pages.First",
+                "properties": {
+                  "Align": "Top",
+                  "Caption": "Top command",
+                  "Geometry": {
+                    "x": 17,
+                    "y": 19,
+                    "height": 30
+                  }
+                },
+                "events": {
+                  "OnClick": "ChildClick"
+                }
+              },
+              {
+                "class": "TPanel",
+                "name": "Content",
+                "parent": "Pages.First",
+                "properties": {
+                  "Align": "Client",
+                  "MinHeight": 80,
+                  "MinWidth": 100
+                },
+                "components": [
+                  {
+                    "class": "TComboBox",
+                    "name": "Choices",
+                    "parent": "Pages.First.Content",
+                    "properties": {
+                      "Align": "Bottom"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Label",
+                    "parent": "Pages.First.Content",
+                    "properties": {
+                      "Align": "Top",
+                      "Caption": "Nested pages",
+                      "Geometry": {}
+                    }
+                  },
+                  {
+                    "class": "TPageControl",
+                    "name": "Nested",
+                    "parent": "Pages.First.Content",
+                    "properties": {
+                      "Align": "Right",
+                      "Geometry": {
+                        "width": 140
+                      },
+                      "MinHeight": 80,
+                      "MinWidth": 60,
+                      "TabPosition": "Bottom"
+                    },
+                    "components": [
+                      {
+                        "class": "TTabSheet",
+                        "name": "InnerFirst",
+                        "parent": "Pages.First.Content.Nested",
+                        "properties": {
+                          "Caption": "Inner first",
+                          "TabVisible": false
+                        }
+                      },
+                      {
+                        "class": "TTabSheet",
+                        "name": "InnerSecond",
+                        "parent": "Pages.First.Content.Nested",
+                        "properties": {
+                          "Caption": "Inner second"
+                        },
+                        "components": [
+                          {
+                            "class": "TLabel",
+                            "name": "InnerLabel",
+                            "parent": "Pages.First.Content.Nested.InnerSecond",
+                            "properties": {
+                              "Align": "Client",
+                              "Caption": "Inner client"
+                            }
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "Second",
+            "parent": "Pages",
+            "properties": {
+              "Caption": "Second",
+              "Enabled": false,
+              "MinHeight": 140,
+              "MinWidth": 180
+            },
+            "components": [
+              {
+                "class": "TTextEdit",
+                "name": "Editor",
+                "parent": "Pages.Second",
+                "properties": {
+                  "Align": "Client",
+                  "Caption": "Second page"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "zOrder": {
+    "Pages": [
+      "Pages.Second",
+      "Pages.First"
+    ],
+    "Pages.First": [
+      "Pages.First.Content",
+      "Pages.First.Top"
+    ],
+    "Pages.First.Content.Nested": [
+      "Pages.First.Content.Nested.InnerSecond",
+      "Pages.First.Content.Nested.InnerFirst"
+    ]
+  }
+}

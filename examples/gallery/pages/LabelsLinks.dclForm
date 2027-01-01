@@ -1,0 +1,639 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "LabelsLinks",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "LabelsLinks",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 152,
+            "height": 32
+          },
+          "Caption": "Labels and links",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 111,
+            "height": 32
+          },
+          "Caption": "<a id=\"Text\">#Text</a>   <a id=\"Navigation\">#Navigation</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "LabelsLinks",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Open a documentation topic with a text link or a keyboard mnemonic, and place, shorten and wrap label captions.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "LabelsLinks",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Documentation"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show label border"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "WrapSummary",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Wrap the summary",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "WrapSummaryClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ImprintMnemonic",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 98,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Treat && as a mnemonic"
+                    },
+                    "events": {
+                      "OnClick": "ImprintMnemonicClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "PlacementTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 132,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Caption placement",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "HorizontalGroup",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 154,
+                        "width": 175,
+                        "height": 22
+                      }
+                    },
+                    "components": [
+                      {
+                        "class": "TRadioButton",
+                        "name": "AlignLeft",
+                        "parent": "Views.Example.Options.HorizontalGroup",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 46,
+                            "height": 22
+                          },
+                          "Caption": "Left"
+                        },
+                        "events": {
+                          "OnClick": "PlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "AlignCenter",
+                        "parent": "Views.Example.Options.HorizontalGroup",
+                        "properties": {
+                          "Geometry": {
+                            "x": 48,
+                            "y": 0,
+                            "width": 60,
+                            "height": 22
+                          },
+                          "Caption": "Center",
+                          "Checked": true
+                        },
+                        "events": {
+                          "OnClick": "PlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "AlignRight",
+                        "parent": "Views.Example.Options.HorizontalGroup",
+                        "properties": {
+                          "Geometry": {
+                            "x": 110,
+                            "y": 0,
+                            "width": 64,
+                            "height": 22
+                          },
+                          "Caption": "Right"
+                        },
+                        "events": {
+                          "OnClick": "PlacementClick"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "VerticalGroup",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 178,
+                        "width": 175,
+                        "height": 22
+                      }
+                    },
+                    "components": [
+                      {
+                        "class": "TRadioButton",
+                        "name": "LayoutTop",
+                        "parent": "Views.Example.Options.VerticalGroup",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 46,
+                            "height": 22
+                          },
+                          "Caption": "Top"
+                        },
+                        "events": {
+                          "OnClick": "PlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "LayoutMiddle",
+                        "parent": "Views.Example.Options.VerticalGroup",
+                        "properties": {
+                          "Geometry": {
+                            "x": 48,
+                            "y": 0,
+                            "width": 60,
+                            "height": 22
+                          },
+                          "Caption": "Middle",
+                          "Checked": true
+                        },
+                        "events": {
+                          "OnClick": "PlacementClick"
+                        }
+                      },
+                      {
+                        "class": "TRadioButton",
+                        "name": "LayoutBottom",
+                        "parent": "Views.Example.Options.VerticalGroup",
+                        "properties": {
+                          "Geometry": {
+                            "x": 110,
+                            "y": 0,
+                            "width": 64,
+                            "height": 22
+                          },
+                          "Caption": "Bottom"
+                        },
+                        "events": {
+                          "OnClick": "PlacementClick"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "EllipsisTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 210,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Shorten the path",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TComboBox",
+                    "name": "Ellipsis",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 232,
+                        "width": 160
+                      },
+                      "Style": "DropDownList",
+                      "Items": [
+                        "No ellipsis",
+                        "Path",
+                        "End of text",
+                        "Whole words"
+                      ],
+                      "SelectedIndex": 1
+                    },
+                    "events": {
+                      "OnSelectionChange": "EllipsisChanged"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "TopicLabel",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 10,
+                        "width": 140,
+                        "height": 20
+                      },
+                      "Caption": "&Topic",
+                      "FocusControl": {
+                        "$ref": "Views.Example.Demo.Topic"
+                      }
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Topic",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 32,
+                        "width": 260,
+                        "height": 28
+                      },
+                      "Caption": "Getting started"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLinkLabel",
+                    "name": "Guides",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 70,
+                        "width": 260,
+                        "height": 22
+                      },
+                      "Caption": "<a id=\"Layout\">Layout guide</a>     <a id=\"Keyboard\">Keyboard guide</a>"
+                    },
+                    "events": {
+                      "OnLinkClick": "GuideLinkClick"
+                    },
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "SampleTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 300,
+                        "y": 10,
+                        "width": 274,
+                        "height": 20
+                      },
+                      "Caption": "Proof counter",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Placement",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 300,
+                        "y": 32,
+                        "width": 274,
+                        "height": 60
+                      },
+                      "Caption": "Proof 3 of 12",
+                      "BorderStyle": "Single",
+                      "Alignment": "Center",
+                      "Layout": "Center"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "PathTitle",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 104,
+                        "width": 274,
+                        "height": 20
+                      },
+                      "Caption": "Manuscript file",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "PathLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 126,
+                        "width": 706,
+                        "height": 22
+                      },
+                      "Caption": "C:\\Users\\Mira\\Documents\\Harbour Notes\\Manuscript\\Part two - The crossing\\Chapter 03 - The night ferry\\Margin notes from the train.docx",
+                      "EllipsisPosition": "Path",
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Imprint",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 158,
+                        "width": 706,
+                        "height": 20
+                      },
+                      "Caption": "Imprint: Berg & Larsen, Bergen",
+                      "ShowAccelChar": false,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Summary",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 188,
+                        "width": 706,
+                        "height": 48
+                      },
+                      "Caption": "Choose a guide to read its summary here. The summary is a wrapped label: it keeps its width, breaks lines between words and grows taller to fit, so it rewraps when the Gallery window gets narrower or wider.",
+                      "WordWrap": true,
+                      "AutoSize": true,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right"
+                      ]
+                    },
+                    "parent": "Views.Example.Demo"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

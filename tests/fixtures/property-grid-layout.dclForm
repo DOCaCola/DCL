@@ -1,0 +1,33 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "PropertyGridOracle",
+    "properties": {
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TPropertyGrid",
+        "name": "Grid",
+        "parent": "PropertyGridOracle",
+        "properties": {
+          "Align": "Client",
+          "Caption": "Application properties",
+          "Divider": 145,
+          "Geometry": {},
+          "Target": {
+            "$ref": "PropertyGridOracle"
+          }
+        },
+        "events": {
+          "OnSelectionChange": "Selection",
+          "OnAccepted": "Accepted",
+          "OnButtonClick": "Button",
+          "OnGetRowImage": "RowImage",
+          "OnError": "Error"
+        }
+      }
+    ]
+  }
+}

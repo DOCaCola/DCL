@@ -1,0 +1,124 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "DockWorkspace",
+    "properties": {
+      "Caption": "Layout studio",
+      "Geometry": {
+        "clientWidth": 740,
+        "clientHeight": 430
+      },
+      "Placement": "CenterOwner",
+      "MinWidth": 740,
+      "MinHeight": 430,
+      "DockSite": true,
+      "UseDockManager": true
+    },
+    "components": [
+      {
+        "class": "TToolBar",
+        "name": "Commands",
+        "parent": "DockWorkspace",
+        "properties": {
+          "TabStop": true,
+          "ShowCaptions": true,
+          "DrawingStyle": "Flat",
+          "Align": "Top"
+        }
+      },
+      {
+        "class": "TStatusBar",
+        "name": "Status",
+        "parent": "DockWorkspace",
+        "properties": {
+          "SimplePanel": true,
+          "Align": "Bottom"
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "Site",
+        "parent": "DockWorkspace",
+        "properties": {
+          "TabOrder": 0,
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "DockSite": true,
+          "UseDockManager": true,
+          "Align": "Client"
+        }
+      },
+      {
+        "class": "TRichEdit",
+        "name": "Canvas",
+        "parent": "Site",
+        "properties": {
+          "PlainText": true,
+          "ReadOnly": true,
+          "Lines": [
+            "Edition proof",
+            "",
+            "Select a section in Outline to inspect its copy."
+          ],
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 13
+          },
+          "Align": "Client"
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "Outline",
+        "parent": "Site",
+        "properties": {
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "DragKind": "Dock",
+          "LRDockWidth": 190,
+          "MinWidth": 115,
+          "Caption": "Outline"
+        }
+      },
+      {
+        "class": "TPanel",
+        "name": "Inspector",
+        "parent": "Site",
+        "properties": {
+          "BevelOuter": "None",
+          "ShowCaption": false,
+          "DragKind": "Dock",
+          "LRDockWidth": 196,
+          "MinWidth": 115,
+          "Caption": "Inspector"
+        }
+      },
+      {
+        "class": "TListBox",
+        "name": "Sections",
+        "parent": "Outline",
+        "properties": {
+          "Items": [
+            "Cover",
+            "Editorial",
+            "Colophon"
+          ],
+          "Align": "Client"
+        }
+      },
+      {
+        "class": "TValueListEditor",
+        "name": "Details",
+        "parent": "Inspector",
+        "properties": {
+          "Align": "Client",
+          "DisplayOptions": [
+            "ColumnTitles",
+            "AutoColResize"
+          ]
+        }
+      }
+    ]
+  }
+}

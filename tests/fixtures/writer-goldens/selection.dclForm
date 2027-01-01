@@ -1,0 +1,20 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "TextForm",
+    "components": [
+      {
+        "class": "TListBox",
+        "name": "ListBox1",
+        "parent": "TextForm",
+        "properties": {
+          "Items": [
+            "one",
+            "two"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,373 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "FindReplace",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "FindReplace",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 158,
+            "height": 32
+          },
+          "Caption": "Find and replace",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 93,
+            "height": 32
+          },
+          "Caption": "<a id=\"Dialogs\">#Dialogs</a>   <a id=\"Text\">#Text</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "FindReplace",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Search the editable proof with the modeless find and replace dialogs, and click the web address the rich edit detects.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "FindReplace",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Proof text"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Read-only proof"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "DetectLinks",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Detect links",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "DetectLinksClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Footer",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 468,
+                        "height": 70
+                      },
+                      "ShowCaption": false,
+                      "Align": "Bottom"
+                    },
+                    "components": [
+                      {
+                        "class": "TButton",
+                        "name": "Find",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 12,
+                            "width": 120,
+                            "height": 28
+                          },
+                          "Caption": "Find text…"
+                        },
+                        "events": {
+                          "OnClick": "FindClick"
+                        }
+                      },
+                      {
+                        "class": "TButton",
+                        "name": "Replace",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 132,
+                            "y": 12,
+                            "width": 120,
+                            "height": 28
+                          },
+                          "Caption": "Replace text…"
+                        },
+                        "events": {
+                          "OnClick": "ReplaceClick"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "Result",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 50,
+                            "width": 460,
+                            "height": 20
+                          },
+                          "Caption": "Search for “proof” to select an occurrence.",
+                          "TextColor": "GrayText"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TRichEdit",
+                    "name": "Proof",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "PlainText": true,
+                      "ScrollBars": "Vertical",
+                      "WordWrap": true,
+                      "Lines": [
+                        "First proof: the cover photo is cropped too tightly.",
+                        "Revised proof: the masthead moved up by two millimetres.",
+                        "Final proof: approved by the art desk on Thursday.",
+                        "",
+                        "Each proof goes to the printer as a PDF. The printer posts the signed proofs at",
+                        "https://proofs.example.org/harbour-notes/issue-12 for the art desk."
+                      ],
+                      "Align": "Client",
+                      "DetectUrls": true
+                    },
+                    "events": {
+                      "OnLinkClick": "LinkClicked"
+                    }
+                  },
+                  {
+                    "class": "TFindDialog",
+                    "name": "Search",
+                    "properties": {
+                      "FindText": "proof"
+                    }
+                  },
+                  {
+                    "class": "TReplaceDialog",
+                    "name": "Substitute",
+                    "properties": {
+                      "FindText": "proof",
+                      "ReplaceText": "edition"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

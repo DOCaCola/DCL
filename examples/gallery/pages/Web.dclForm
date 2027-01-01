@@ -1,0 +1,347 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Web",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Web",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 97,
+            "height": 32
+          },
+          "Caption": "WebView",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 39,
+            "height": 32
+          },
+          "Caption": "<a id=\"Web\">#Web</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Web",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "A local HTML proof in a WebView2 browser. Its section links add history entries, and Back and Forward follow the browser history.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Web",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Embedded proof sheet"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Zoom to 125%"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TPanel",
+                    "name": "Footer",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 468,
+                        "height": 42
+                      },
+                      "ShowCaption": false,
+                      "Align": "Bottom"
+                    },
+                    "components": [
+                      {
+                        "class": "TButton",
+                        "name": "Back",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 12,
+                            "width": 84,
+                            "height": 28
+                          },
+                          "Caption": "Back",
+                          "Enabled": false
+                        },
+                        "events": {
+                          "OnClick": "BackClick"
+                        }
+                      },
+                      {
+                        "class": "TButton",
+                        "name": "Forward",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 90,
+                            "y": 12,
+                            "width": 84,
+                            "height": 28
+                          },
+                          "Caption": "Forward",
+                          "Enabled": false
+                        },
+                        "events": {
+                          "OnClick": "ForwardClick"
+                        }
+                      },
+                      {
+                        "class": "TButton",
+                        "name": "Reload",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 180,
+                            "y": 12,
+                            "width": 110,
+                            "height": 28
+                          },
+                          "Caption": "Reload proof"
+                        },
+                        "events": {
+                          "OnClick": "ReloadClick"
+                        }
+                      },
+                      {
+                        "class": "TLabel",
+                        "name": "State",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 302,
+                            "y": 17,
+                            "width": 300,
+                            "height": 20
+                          },
+                          "Caption": "Starting WebView2…",
+                          "TextColor": "GrayText"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TEdgeBrowser",
+                    "name": "Browser",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Align": "Client"
+                    },
+                    "events": {
+                      "OnHistoryChanged": "BrowserHistoryChanged"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

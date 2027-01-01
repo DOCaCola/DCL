@@ -1,0 +1,1271 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Layouts",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Layouts",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 135,
+            "height": 32
+          },
+          "Caption": "Layout panels",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 119,
+            "height": 32
+          },
+          "Caption": "<a id=\"Layout\">#Layout</a>   <a id=\"Container\">#Container</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Layouts",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Stack, card, flow, grid and relative panels arrange their children without fixed positions.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Layouts",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Layout panels at work"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Right-to-left chips"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TStackPanel",
+                    "name": "Switcher",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 520,
+                        "height": 40
+                      },
+                      "Align": "Top",
+                      "ShowCaption": false,
+                      "Orientation": "Horizontal",
+                      "Spacing": 6,
+                      "VerticalPositioning": "Center",
+                      "Padding": {
+                        "bottom": 6
+                      }
+                    },
+                    "components": [
+                      {
+                        "class": "TSpeedButton",
+                        "name": "TopicsTab",
+                        "parent": "Views.Example.Demo.Switcher",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 124,
+                            "height": 30
+                          },
+                          "Caption": "Topics",
+                          "Images": {
+                            "$ref": "Views.Example.Demo.Icons"
+                          },
+                          "ImageIndex": 0,
+                          "GroupIndex": 1,
+                          "Flat": true,
+                          "Down": true
+                        },
+                        "events": {
+                          "OnClick": "CardClick"
+                        }
+                      },
+                      {
+                        "class": "TSpeedButton",
+                        "name": "ContactTab",
+                        "parent": "Views.Example.Demo.Switcher",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 124,
+                            "height": 30
+                          },
+                          "Caption": "Contact form",
+                          "Images": {
+                            "$ref": "Views.Example.Demo.Icons"
+                          },
+                          "ImageIndex": 1,
+                          "GroupIndex": 1,
+                          "Flat": true
+                        },
+                        "events": {
+                          "OnClick": "CardClick"
+                        }
+                      },
+                      {
+                        "class": "TSpeedButton",
+                        "name": "PlayerTab",
+                        "parent": "Views.Example.Demo.Switcher",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 124,
+                            "height": 30
+                          },
+                          "Caption": "Now playing",
+                          "Images": {
+                            "$ref": "Views.Example.Demo.Icons"
+                          },
+                          "ImageIndex": 2,
+                          "GroupIndex": 1,
+                          "Flat": true
+                        },
+                        "events": {
+                          "OnClick": "CardClick"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TCardPanel",
+                    "name": "Deck",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Align": "Client"
+                    },
+                    "components": [
+                      {
+                        "class": "TCard",
+                        "name": "Topics",
+                        "parent": "Views.Example.Demo.Deck",
+                        "properties": {
+                          "Caption": "Topics"
+                        },
+                        "components": [
+                          {
+                            "class": "TLabel",
+                            "name": "TopicsTitle",
+                            "parent": "Views.Example.Demo.Deck.Topics",
+                            "properties": {
+                              "Geometry": {
+                                "x": 0,
+                                "y": 0,
+                                "width": 400,
+                                "height": 24
+                              },
+                              "Caption": "Pick the topics for your reading list",
+                              "Font": {
+                                "family": "Segoe UI",
+                                "pointSize": 9,
+                                "weight": 600
+                              },
+                              "Align": "Top"
+                            }
+                          },
+                          {
+                            "class": "TLabel",
+                            "name": "TopicsNote",
+                            "parent": "Views.Example.Demo.Deck.Topics",
+                            "properties": {
+                              "Geometry": {
+                                "x": 0,
+                                "y": 0,
+                                "width": 400,
+                                "height": 26
+                              },
+                              "Align": "Top",
+                              "TextColor": "GrayText",
+                              "Caption": "The flow panel wraps the chips onto new lines as the page gets narrower."
+                            }
+                          },
+                          {
+                            "class": "TFlowPanel",
+                            "name": "Flow",
+                            "parent": "Views.Example.Demo.Deck.Topics",
+                            "properties": {
+                              "Align": "Client",
+                              "ShowCaption": false
+                            },
+                            "components": [
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic1",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 84,
+                                    "height": 28
+                                  },
+                                  "Caption": "Harbours",
+                                  "GroupIndex": 10,
+                                  "AllowAllUp": true,
+                                  "Down": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic2",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 77,
+                                    "height": 28
+                                  },
+                                  "Caption": "Ferries",
+                                  "GroupIndex": 11,
+                                  "AllowAllUp": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic3",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 105,
+                                    "height": 28
+                                  },
+                                  "Caption": "Lighthouses",
+                                  "GroupIndex": 12,
+                                  "AllowAllUp": true,
+                                  "Down": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic4",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 112,
+                                    "height": 28
+                                  },
+                                  "Caption": "Fish markets",
+                                  "GroupIndex": 13,
+                                  "AllowAllUp": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic5",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 119,
+                                    "height": 28
+                                  },
+                                  "Caption": "Coastal walks",
+                                  "GroupIndex": 14,
+                                  "AllowAllUp": true,
+                                  "Down": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic6",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 105,
+                                    "height": 28
+                                  },
+                                  "Caption": "Island life",
+                                  "GroupIndex": 15,
+                                  "AllowAllUp": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic7",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 77,
+                                    "height": 28
+                                  },
+                                  "Caption": "Weather",
+                                  "GroupIndex": 16,
+                                  "AllowAllUp": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic8",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 147,
+                                    "height": 28
+                                  },
+                                  "Caption": "Night photography",
+                                  "GroupIndex": 17,
+                                  "AllowAllUp": true,
+                                  "Down": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic9",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 119,
+                                    "height": 28
+                                  },
+                                  "Caption": "Sailing boats",
+                                  "GroupIndex": 18,
+                                  "AllowAllUp": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic10",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 112,
+                                    "height": 28
+                                  },
+                                  "Caption": "Travel notes",
+                                  "GroupIndex": 19,
+                                  "AllowAllUp": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic11",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 56,
+                                    "height": 28
+                                  },
+                                  "Caption": "Maps",
+                                  "GroupIndex": 20,
+                                  "AllowAllUp": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Topic12",
+                                "parent": "Views.Example.Demo.Deck.Topics.Flow",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 98,
+                                    "height": 28
+                                  },
+                                  "Caption": "Local food",
+                                  "GroupIndex": 21,
+                                  "AllowAllUp": true,
+                                  "Down": true,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 0,
+                                    "right": 6,
+                                    "bottom": 6
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "TopicClick"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "class": "TCard",
+                        "name": "Contact",
+                        "parent": "Views.Example.Demo.Deck",
+                        "properties": {
+                          "Caption": "Contact form"
+                        },
+                        "components": [
+                          {
+                            "class": "TGridPanel",
+                            "name": "Form",
+                            "parent": "Views.Example.Demo.Deck.Contact",
+                            "properties": {
+                              "Align": "Client",
+                              "ShowCaption": false,
+                              "ColumnCollection": [
+                                {
+                                  "sizeStyle": "Absolute",
+                                  "value": 96
+                                },
+                                {
+                                  "sizeStyle": "Percent",
+                                  "value": 100
+                                }
+                              ],
+                              "RowCollection": [
+                                {
+                                  "sizeStyle": "Absolute",
+                                  "value": 34
+                                },
+                                {
+                                  "sizeStyle": "Absolute",
+                                  "value": 34
+                                },
+                                {
+                                  "sizeStyle": "Absolute",
+                                  "value": 34
+                                },
+                                {
+                                  "sizeStyle": "Percent",
+                                  "value": 100
+                                },
+                                {
+                                  "sizeStyle": "Absolute",
+                                  "value": 40
+                                }
+                              ]
+                            },
+                            "components": [
+                              {
+                                "class": "TLabel",
+                                "name": "NameLabel",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 90,
+                                    "height": 20
+                                  },
+                                  "Column": 0,
+                                  "Row": 0,
+                                  "Align": "Top",
+                                  "Caption": "Name",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 8,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TTextEdit",
+                                "name": "NameEdit",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 200,
+                                    "height": 24
+                                  },
+                                  "Column": 1,
+                                  "Row": 0,
+                                  "Align": "Top",
+                                  "Caption": "Mara Lindqvist",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 5,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "EmailLabel",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 90,
+                                    "height": 20
+                                  },
+                                  "Column": 0,
+                                  "Row": 1,
+                                  "Align": "Top",
+                                  "Caption": "Email",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 8,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TTextEdit",
+                                "name": "EmailEdit",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 200,
+                                    "height": 24
+                                  },
+                                  "Column": 1,
+                                  "Row": 1,
+                                  "Align": "Top",
+                                  "Caption": "mara@harbournotes.example",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 5,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "SubjectLabel",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 90,
+                                    "height": 20
+                                  },
+                                  "Column": 0,
+                                  "Row": 2,
+                                  "Align": "Top",
+                                  "Caption": "Subject",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 8,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TTextEdit",
+                                "name": "SubjectEdit",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 200,
+                                    "height": 24
+                                  },
+                                  "Column": 1,
+                                  "Row": 2,
+                                  "Align": "Top",
+                                  "Caption": "Reprint of the ferry photographs",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 5,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "MessageLabel",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 90,
+                                    "height": 20
+                                  },
+                                  "Column": 0,
+                                  "Row": 3,
+                                  "Align": "Top",
+                                  "Caption": "Message",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 8,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TTextEdit",
+                                "name": "MessageEdit",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Column": 1,
+                                  "Row": 3,
+                                  "Align": "Client",
+                                  "Multiline": true,
+                                  "VerticalScroll": true,
+                                  "Caption": "Hello, we would like to reprint three photographs from the night ferry chapter in our spring issue.",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 5,
+                                    "right": 0,
+                                    "bottom": 4
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TButton",
+                                "name": "Send",
+                                "parent": "Views.Example.Demo.Deck.Contact.Form",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 96,
+                                    "height": 30
+                                  },
+                                  "Column": 1,
+                                  "Row": 4,
+                                  "Align": "Right",
+                                  "Caption": "Send",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 6,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "SendClick"
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "class": "TCard",
+                        "name": "Player",
+                        "parent": "Views.Example.Demo.Deck",
+                        "properties": {
+                          "Caption": "Now playing"
+                        },
+                        "components": [
+                          {
+                            "class": "TRelativePanel",
+                            "name": "Relative",
+                            "parent": "Views.Example.Demo.Deck.Player",
+                            "properties": {
+                              "Align": "Client",
+                              "ShowCaption": false,
+                              "Padding": {
+                                "left": 4,
+                                "top": 4,
+                                "right": 4,
+                                "bottom": 4
+                              }
+                            },
+                            "components": [
+                              {
+                                "class": "TPanel",
+                                "name": "Cover",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 112,
+                                    "height": 112
+                                  },
+                                  "Caption": "Harbour Sessions",
+                                  "Font": {
+                                    "family": "Segoe UI",
+                                    "pointSize": 9,
+                                    "weight": 600
+                                  },
+                                  "BackgroundColor": "#1F6F78",
+                                  "TextColor": "#FFFFFF"
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "TrackTitle",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 300,
+                                    "height": 30
+                                  },
+                                  "Caption": "Night Ferry",
+                                  "Font": {
+                                    "family": "Segoe UI",
+                                    "pointSize": 14,
+                                    "weight": 600
+                                  },
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 16,
+                                    "top": 0,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "Artist",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 300,
+                                    "height": 22
+                                  },
+                                  "Caption": "The Harbour Sessions  ·  track 3 of 9",
+                                  "TextColor": "GrayText",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 16,
+                                    "top": 0,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "Elapsed",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 300,
+                                    "height": 22
+                                  },
+                                  "Caption": "1:42 / 4:05",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 16,
+                                    "top": 4,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Previous",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 84,
+                                    "height": 30
+                                  },
+                                  "Caption": "Previous",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 16,
+                                    "top": 0,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "PlayerClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Play",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 96,
+                                    "height": 30
+                                  },
+                                  "Caption": "Pause",
+                                  "Images": {
+                                    "$ref": "Views.Example.Demo.Icons"
+                                  },
+                                  "ImageIndex": 3,
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 6,
+                                    "top": 0,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "PlayerClick"
+                                }
+                              },
+                              {
+                                "class": "TSpeedButton",
+                                "name": "Next",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 84,
+                                    "height": 30
+                                  },
+                                  "Caption": "Next",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 6,
+                                    "top": 0,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                },
+                                "events": {
+                                  "OnClick": "PlayerClick"
+                                }
+                              },
+                              {
+                                "class": "TLabel",
+                                "name": "UpNext",
+                                "parent": "Views.Example.Demo.Deck.Player.Relative",
+                                "properties": {
+                                  "Geometry": {
+                                    "x": 0,
+                                    "y": 0,
+                                    "width": 360,
+                                    "height": 22
+                                  },
+                                  "Caption": "Up next: Island Light  ·  3:58",
+                                  "TextColor": "GrayText",
+                                  "AlignWithMargins": true,
+                                  "Margins": {
+                                    "left": 0,
+                                    "top": 14,
+                                    "right": 0,
+                                    "bottom": 0
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TImageList",
+                    "name": "Icons",
+                    "properties": {
+                      "Images": [
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACfklEQVR42o1SQU8TYRSc7+1uu7uABbRNYGtjIPSgBxN7VgonQwFNtG3wbCQxXvwFDWfDD4C7QS0xKpSYGAVOnjghEVE0AQqmEENru93d7n6fh1IipETn9g4zb97MYwCYAMAA8TYZ7iwVAQCQPc7czpqdyu6XXyQhpbLw0ASUARgDxOsRY9IHef1cwL/Wdk753NLuWwt42trskDGQysJb7IfcTICJZFJ6ZX180nO+9XGwsx3MKgMkg7RW2LaN9XzBLFpuIpnLLy32Qx5YhnvCwXTHd5IlSgfbA9zn83stN8eF/+qg4I4lNF3zot0hPeCXc9mEER9YhnvaCY1Pr9RIkvdhlUi9nmZtI49Yx/1JJgcvMteqSrqu8ahxtggBgOBchqTA/bkJ4VRR2/kCbpbAJBme55GuqmeKMADI3Y6sxnrDV+A6QgpFiFeK4OZvMMUHCAEhAImIm5ZFG/mCWbTrmYgMiD4lL/s8Ltocx2GSpgu3sA1hm8dkoF6Txznpqsr7jJDeoSrzc7eMOCYgmADY3HBkUPWzN9HukK5rGve4R6xJZVwI+BXZPSyV5dXtQqUVSi8hAzY6v/W+aLmJjXzBNKtVkhjxo+XHEAKQSeKVqk1bB4eCCA9+qT8OGAA0+s0mjHjAL+eiRkjXVZV7nBNjdTIRE45TE193C7Rfse6lF/ZmMgARADRSTebyS0X7yIllkUTEhRCQiHiDfGDaY+mFvZmpGJQJgJ849bSTPiOoB1p0t1y16dsROZXbfTYVgzK+glqz10aj32zCiL+7e6my+fCaWEz18OdDXWMAMBWDgn+hITI7Gr7x4U5k5+VI+P/Jx6ln6l/6dLjrwt/zafwBdXE9ddESIAEAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADBklEQVR42q2WP2xbVRTGv3PedV5i+9kOLunSOBGoIMauVZETiY0W4iwNA0snFoTkjkg8PEO6dIoqITYGhhZhFAakxAMLQztU6hSJkKHQpKAEOzbv+r5zGGy3af7Yz5Szvnt/37n3O/ecBzwPQoLQhOsGYQabCFAAWF+e/URiyjkRMPehCvU9Jqf4g+7t3AlDcK0GRX/PsKCj8B+WSt9M+7wixOBjeYoCUMG+lVtX7+7c3CjDLDQQ0wgR0hD87aMLfqbLX6UNrUwX8vZ8PuD42Z0pVARMjMd/7evfzVaqLUgswlSDZBzfmPZ5pZDP29liYYJUjIkOjdftGM9ZkzIp4zGbuZliKgiyLs2o1iul1cUG3GYZ3jBfGADiWNpdgRSDNDvXBfwpBB98hsJHt5F6/RIkakOJEItgfqZoxhHp2UjsQGAFoLaD4NrHSF+uwH/rMgo3voCXKwJxF/gPItwzQmlQqQSCeXW2Xz4CzuRB6RxUnrsyjgifqHLPQ2t9DXKwBxXB4U9fwz35FZSaBFSerUwqYnonIOklLKDJKdit+3i6+iF4Mgu3uw1K+S/Aj4tsAw7NVrVeKWGxX13ary4GACVMARAmAlRBfhp6eAC3twOaSA995GedBCEIADEAeEyxR+Dd/aYSUS9bNmdmPkwk46FaXyp9STWIhiBPQ/DFtYMHD9/IBdK1Vzoudq9kM6yq47QciCjO5bLctLH14d5evpiL31w7aDDVoJ+HoKt3d262BbeazZbZ3v3TecyJ4aqAx4R2ZCWydqJlpcXgX/ptqNfsNsvwFhtw9UppNc2oBkHWzc8UTSySCB65WLYe73Insu1Y+d1r3/22qWG/XxKgCw3EG2WYcU5yHP7PEfhGGYZqED4yDMYSOQ3ujsAXG3AnHlpSkaTwU17yaJFx4EPH5FnGv3b+nGlHVrZ+3xsJHzmHT4h4qGYyGRvZ7kSrE71g6GlwJB3yG+Vez6pXSqs/X5/X9aVS+/v35xYAYPDtZYM07Pn14/Lcp/X3Su/8n/BTf1kGgqPiX0vgHtnl24W7AAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEF0lEQVR42r2Xy29bRRTGv3Nmrq/zTsizDbGpFFpwUBewqFilyBSqUPpQlUiwYsmGNTsuEQvWLNkiRCUHUElLgEpRYcMfgGRXRZUgLqROq0hx0iZ+zMxh4YfycIOvHfXs73y/Od95zAX2hQCEEBEAjDaC9osTIADwx/uxgWy+8UddmmSwS+j0N9kNABIE4Pl5uLYAaod8dW60a7jH/1aBzhSsE5IGNyRyHhMxyZ9bT3Dl6i/ZB6lZqLkF2JYAajdfvHCsM+J5P3ZoPvvYCCKKIZAGnhDK1iGqgJJDZrOA5NzSSq4VCKp5fuvcaKft9m92KDpbcCifGh/RvufBiYCIAJGaTSAiWGtxd/WRJWu0A2XyLUIoBOCeU6/pzVJxsdvj5I6j8ssTY1531CcQk1ZMyllSWpNSihSBmIh8T9NgTyc/3NwxLG7U1zRz8UT/93M/5LdSs1ALmUotNWXB0vlJ3/nFrGIamjw+QgNdHVR2ApgSIALuHYR7vAE4A4pEARGIAIoJZWuRzuYMOdtSJhgAZn6+VxRgXTNxRLM4ADAlqP4RDHz4BYY+vobBj76Ed/xFSKkAEIMIsE7gKYWp2JgWVoYhib4ollMz8bG5BdjULFRTADU7BDWrCRCHvvc+gf/S6+DOfngnTqPvg8+rGXDVZmgfghu5IrYM7huGfuEVwJqKoLPQI3HokTikXMnCUUA0ABCQ0nBb67BrfwNKV2qfFWz+Eez6Kkj79a5oF4KfWpvOYfPaZzCr9yAisOv/Iv91ALe9CbCqNiTahqjPmBuXJu76mk+eHB91nX6EHQhS2gFFOqCGxuE2HsI92QD5XfUaaBRhu2N3Bva2jDhQpAMQW8lCaQcUPVy8lUwwAKRmExEi6rVOnFQnnwiqYlQBIQW45vZNMxBBUNGmAOAz5yc95xd/7/L41TIpMzUxqj2lYJ2AqPVV+xQ70oUyJy/d+GstALg+iIzg3ZJFmqzR6eyaKVsLxbS72MOv2n2ZYO0ZRZhSyv56853YwKeA8DzgggB8efH+ar6INx0oQ87odDZ3JBCo7jGtGFoxGScgYIhtRO/pglp1pmbiY31RLDMkIazMVGysZTsEABNBRHDnnzVbKBSVUvygZJG8cH3ljgTgPUceJcQB8WJRMVFuxyB5eTGbkQBM83B7BlGtReaWVnL5ApIVO2xoOxrenFRd/PY0NFWfcAcmYbsQDcVZ5baNq4u/8RvMoaO4VYiw4ofsgvAQrYgfeJY3imYKE9SaeFMAzUA4qeQgrHjTAP8HoRUjcz+8eCiA/RC9USwrSII9z2hm2i4U9vR5M+KhARpBaELCVAZUaPGWo7bPv3s7duynK/H0ravx1esXYwkAuD0NjWcRUt3nqenh7tRbzz+3G+yZxe5f89oDI2z8B4y4Ka6SJZm3AAAAAElFTkSuQmCC"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACFElEQVR42qWTT0hUURjFf/e97837kzVTUowZBpGrcGW1DIWiEHLZIqWVbSJqGQZpkhAtqm0QlIlFm1wEQgvDgWiRJRS0Coko0yZNp5wZZ968ubfFjIVDUuGFy4UL58e53z0HNrhU5TCK/pT9X8qBtjIoo2pp6i86U91rHDSdvL+15Lun5+azPmEEYv1ZrTVgkWxIRFKKhmaGT3wWgBXb6Qk2J69d7kjiujGyKyXEXguJtMZzbBwb7j77wvzMh0bgjAAopYMtEkbTn9LRYHer7K53yRSqRhREZUh4sJjXXBqZinyTF7HxASwL+LqQL3e1N0t7S1KO9j+R20/fi20hC8uhpDNFERsZfTErh3rHpGl7nZzrbJFvPwplC5DKJJTKFSMudOyhuTFB772XTL6b50rXfnzXZvDha8bfzHL11AGOtya5lUqDqsxPVt9oKUWmAM0744xePELfyCu6r0/gOjZ1vsOj3sNs8hyWVkCp33/1C6CNQSlYzpdwxOJGz0HujE+TyRY537mPpVyJxWyRHXEPbUwNQEMQkyjuEpm4h21BGMHZY3sB+F6AROCgfYeER1TnOWhdyYAYwPMd83auKMPP05ILDVbVYdkAxmBXL7SBIKZk8mNI4InKrwJ2bfOHHk9MNTwYC31LabUmajVR1QYTBEG5PojdzNUm16qJ6Xrl0euWKZX6tyK1tQEpzcCA3mib+QmGUr1XlvkdcgAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADVUlEQVR42u2VTWicVRSGn3Pvncnfl0xMYqRRCRZjQ7QaBWmU1l2wVQQ3QV1UF4WCIoVSUWhpZ6LWH9CF6MpoLAiiVF2k4A8Koosag6F00VSEKMVWTJs008nkm/n+7nUxSRqTaWrEjeALF+7mnPec957zXvgfV4Es3bJZxcStQs8pBzkqZz1YiFnMMTho/0qwjFEA9w8rdqvyZbOKwUG74YmPuyVlDheK5UwYh2ilZD2Jk8ShjbbNTV45joKXLxwZOE7WKcNETmAQJ/Y10k0Pbt3cSsaro+CHGK3+lsZxYmmoTRFGEeNnStiw3AncTg5n6Kl0pZR4fvFSEpQakv0779A9NzYyW0wQEZRUl8w5sM7R7GnOTZd5ZnjMFi5dVF6a2gq7uKUS/SBOujoy+uyMr/v2jeihLye11kqXo0Tn/UgXy/HSmS/HuuBH2g8SnTZaf3r8rN6yb0SP/nReb+5s0X6YWFkQWC226QeRdLZ7fPXCdvrvvIGn3vyOvUOjhLGluT6NtQ4lghIhsQ6vLoXRwvMfnuCxV76mqyPDN4d3cNfNbcyXIlELDGaxAy1CKUy4xqvh3T3bGO65joPv/8jYz+d5Y/e99HVfS74YYh20NtZw+rc8e98Z5fvTUzw70Mueh26jrckwX47RIliWdbAIpYQgTpgrRzy5o5vPcttJacUDuS9469gEdTWG5oY0H3w7Sf/Bzzk3M88n+/s58EgvUWLxA9Arhs+sfLhFGaYLAb0bWxk5dD8vfnSCA8M/cPLXGZq9Gt4+doqHt23kpcfvZkNLPTOFEARUlaEzVxo/oxVzpYiUUby+awt9m9p57sgY80HEq7vvYVf/JqLYMlsMMbryLlXzrDXjWglJ4pgthjx63010dWQohTFbe9q5OBfiAKPX3sfLBCLOOUisI7EOtyJuajbgluszKIGpfLCkdeIqlVfiKrtRlcA5J0ZL0uppmzJaqhmFs5WFa2vSq63CQksdNm0Et4zFMHFUHFBfk7K/TEf66aFxHVuFyDpNzkFao8bP+NTXpSTvHOBkqYNaow/9/seFxvcm/UZxVhC3Tgpxzolr8Lyg1picc8DA0dVCVKRSroqTX9Wo48SKEnHV5ymbVbDeqq+A7GWPkzV/uX/nz/mP40/L0GT9uj+F5gAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEY0lEQVR42u2WWWxUZRTHf+e7d2a6TYtlWGqQrSooEQtIE9MERFT0gQcDBYsSICgRTViiBElMF4wRMWqDGgwPLArWVGOU+MCDEJQEJMFKsASVoEATKJKu03Zm7nZ8qEXAKbbYPslJvuTLzb33/z/n/M8Ct+z/bpL+mQ4m5A1+XqFm0F0urbV6i4AASmmpNbpwVW5eW9uA4rbl5XH+eF0X+1anQKUnEnLF8yoJCpZ+OkfszGrHTQ0LPF+MERkI8EBVjTEaCmfE1U2VN+5a8DEVFYaqqkB6cn5v6Wehpmx+lXDOmFzbJTMSoiPpYpn/xsEPlKyIje8HNCUUvGRShNGNOxZcBhW7W3Ci7bn7csRvH+IlO4OcWCaVi4pkSmGMlngKETAi/ZKmKgSq3JYd5rfGOBWf1OmllmbCIStDjRUDLlNRKXbPBybhqYbxQ7YxJ8+36AtbD8sr8+9n8aw7SboBKdfHtgTV9KUDf7ki3V7bxhDNtNh7tIHKmjp+v9TO0GiGqKoawb+C23PJywPPD2RIdoTnn7iHeMJl9bYjvPjhYVo6UmRFbBKOj+cHuL6mPZ6vJByfSMjC8Xw2fPQDy7d8x9k/4jz72ETuiOWQcn0J23/n1VxfEn4Q8NKT97Fr7UwmjMpj94HTPLV5P4dPXSKWGwEERRHhmgOKqhKLRjjV0Mozbx/kvb31DB+SydaVJby+eHp3BK+LWtq6b+lweHhyAbXrZ7NwRiE/nW1mybsHeefLejLChoyQhefrNUILWYZoVoid+09TtvkAh05eZM60UdSun828knG0dTn4adKXloBlhNZOl/xohA9WlrBpaTEhy7Cxpo7lWw5xobmL/JwwfqB4fkBuVoh40mXNtiO8vP17OpIuG0qL2LFmJmNHRGmOO1hG0mrH7k3FthFSboDjBax4fCJTxsd4dfcxvj56jp8bWikvm8rc4tEYgW/rGynfc4zjZ5qYNCafqqen8WjR7bR1uTiuh231Xsr2jUrJiCACTe0pisYPpWbdLN78/AQ7vvmFFe8fYtXcSeRlhXnrixPEEw4LZxRSXjaVgvwsmuIOliWYf+kjdl9q2rYM8YRLyLZ4Y8l0HrgrxsaaH6n+qh4jEM0Ks2lpMcsemYDrBbR1Ojf0ut8EenTh+0prp8P8knFMHpvP6m1HaE84VD/3IMV3D6Olw7nybl/N7tcgFbBEaI47jBsRZefah3C9gIL8TJriDvZNtG37Zvq7bQkdSY/siI1kQHuXe1Pg6Qj0ud3bRghUUe2+92NOqFgh/QcB37EFVYOq9oWMXrNE9HlCKSBBkLKuIiAA0ulFuizLSnV6liyrPqiWsWRgFzPVC22uhG2j6msrAFWVandvQbXWuV2zkiOX1K7zA7/6TGMiTzUwPV1+INARCSKRzARGXju/bd7F7oVEArk6NSBaULYnFhk+ciipJiA8QPgOkUiUrnhLvGH7ogu9Z66iYvCX0uswJJ1IqaiUQQGvrFRElFt2y66yPwEq496nVhhq6QAAAABJRU5ErkJggg=="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACdElEQVR42q2STUhUURzFz/14b97Mm3HKr9SsTRQI1UIIyhajEK6i3SvKIUHLUUpEEjQIrncRWOFCoYIgKrIIJmph7oISaRkFEUitwgpS08F0jHnv3tuiHGbGaNVZ/jn3x+HcA2wWSQjBhRC08CaE4IAh+KdMsaG/fzScvHDNLbyVgEGKHhNiPM9jzrbdKYCchVZ7DcAopbMAmVj/tjyeTt9YFUJQKaUGAJqnEmK89oGaSM2emYgbu260NtpgzBhc1VovOeHwZbe2/PWJzr4GKaXeSMI3UniesMMx/wll/ODaSubYxM0rk4VRT6UGDttOZNJxy6ba+0QjgBVjDOFCCCalDJLdg52R6NZDmaWFo49ujU4lhOCFgIdSvjqe6m+Jx8rfZtfWLkk5MvAS4PlS2nqG3iW7h94ABJ4n7KJ+AHhC2ADQlhp8muy5mOnq6rIAgEopdW9vb4hYqoGE/eeAQfqxzAEwhYD0sPQBgEdzz2yXx3+6pHqjA/izB+K0bD6nf7LWjqYHy5rR+3dnTs79/ncCAObckXvlq020Q73PtLK4MTyorAbwhQNAdlWfrkKjY4fIPlYZ2T+3MLsTQHciMcya8QJyuiX4kTVn6it2jYD4CJYN5lc+dQI4TwFAq8B1YxFSX7djPRRigdYqXLoxrXWEWzSoq92eLdsShYZy8zsAoUorDd/PUaUVp4SoTfsmRGmteODnqFIaIFTlAQaGUMoCm4cCRllg/rL5Us/G7DkAUEphNOXfM0tRFVAQQmgpoNjDgD8eDgAhm9/5uvihSmnlMGYpbjnjANA8DS3RbADAttjtz4sfK4xWDmWWtqzQGP6HfgG+eAbWDTFYYgAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAEOklEQVR42q1WW4iVVRT+vvX//7mNMx2vMdiUIhKNZhhRUNJYlAWB0cMxchyGFEYn0VCytIR/DgSGBEGKeQ4UWJl2DpYPXUDQmhfpgiGBJ3swJMoBH8a8nZn//Hvv1cPM0XFmTiq0njZ7r7W/ddvr28TtiCoBACQAKP4PyeVyXi5X8ibulybdv2UJw1C07vGodL8aZlf2bp06fj8MQ2l0Dxt5XS6XLQCsWr/taRG+qKqLoXqXKoTCAYp3kg5f7Nv99uHxNv8JUFd8ae2W+UEQvE+RZ1OpDFQVxsRQVfhBABFBLRqGNeZ4HJtNBwo7f8rlSl65vMI2BAjDUPL5vOvq3dIhfuJQkExNj6MIztkjDvotHCqgtaLefJDLQDyfTGUkrkVDtbi2+sDenQfHR8IbLu/r05WvbJsrwhPJZDJbi6IzUN34yZ53vpkslas2vPUo1e0K/MSDxhhrTbxk/96dP4wF8W9MGJW9rxdS6ebs8FD1rJjhjo8L7/2dy+W88+3tnFWpKACMrBfop7tWHF++esvSlpQeS6UzDw0Z81FPT88DhULBkLwx7wCwat0bT3Zv3K7dG7e7zt7Xlo2chYlGHdLT0xMAQOfabe1d69+srt7Up53rt3YDQEcY+gAgdY8AQMmuVLoJcRwf2//Bu0dypZJXLudrjQCKxWIchqG/v7Cj4qw9GCQSSocuAFgKuDoA+/N5AygBLlbnICpfhh2hj/Kpmz6kgYEBhh3f+QAPm1pMAAs7N4Qt+XzeQZU+VAESuTWbp8ILZluNoJmrp/P9O8zofCDABmNBWSwyBorofHjd73ENULEzEVdbAVwK+/roo16MZ/66KF8vvCq1KTOCC3c8te6JQ3rBnf/j836ebQBCgPrykg9nJoPs/dHpgXvd9EsQGNaaL5m6kpRyJQGA5l3LN2fOLJwd/zrLeudatzqrR5td9sSax/fdBxAhxo6DkVGx5pHP7iRSP6rDURmctoe/tdnMmQXMnFy0GQAqlQWUU+05BQBr7AvpTNqf0zYPba336IypM2pJv2kajDwGQL/vgFzvurIAUPhmUeCl5mZbWkxb6xyde/c8pjMZOKvPkUS5vML6131iVShozmQBOEZRJIMXBxV0caMCe17CGGdcU3KKNDW1kKBeqVah0KG6zjUA6oiHzhkACqcOBKlKNgJw6kh44tQ55+woZSioKhMAbjJgb0E4qaU/5lxHaEpHyer2CEuhk5r4YzRI0PoSOMDRiHFQWIwJd4LPqqJQK+KpLz5IugkAlUqZAEChs47eufN/ehSBMXHC95MYtjLUOCtSDbyUN3hxEJerl6GqYoxCxKOqAlBei8CjhFeG/2kxdrhZ1alI4AH6CzX6ClD29/PajB8hFSWrxZ+jtN0dxbLMuppVkkk/HZFe35h2Hv9xUJIEydsqL0mM52pMJO7xZK5ys7Zq9OOor/8FN1wD8J5XXYMAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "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"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACxElEQVR42n2TS2hdVRSGv7X32ec+c5JLQxtCFKIZSFELVjqQVrRoJz4Gwpk5F0QoGEGl4OkVpAMppMWBBcGqsxuhIOKgwU4CLQShKFYTkaZ20KBJ0xtzc1/nnL0c5GETaP/JZq+91zdY//phrxqx5UHafJP7S7suJBjq+MfePzxIVj6q8LTirYj5XTSbvXn22j/39eluQJIY6nU/PnnsnaDoTpWGyiOuUgCBtN2n22zfS7v984vl4x9zuq5bnbp5xLFlejofn3z+8+po9NZALUKcyQuBU6+KV5U8zWyr2WL9zup3h58deWP6xkGlXldLI7bUp/PxyaNvV0eHPqqN1FLrAolc1S5vrBqLMVaMEREtDZRSAnNw8cZysXnm65m4EVsBmEiORPTKt/Y/MTroQken1zHnTpziz9W/uHC9QTvrEoUVPKp57v3yH3eku5ZO3P5sdtEAZM3ghdK+ai1wTjVX41GK1vHmk6/x5aufcGzsGVa7/9LL+uLCQMsHBo11/hUAAyDWPBVWCopsT1bI1ZOrZ6L2KFMvf8jUSx8wNnCANM8olELUcGgHoKhBdjsqyJZXCsBIdZiCDfEom3/FAAQApCyk7Z4QVXYoChgxrHTuceF6g0sLP2LFUCmWaHY7ivfzO4CeC650VlrtgeGoGNhAUSQwlsuLV5ma+4qljRWisIoImqa5dFbWRX3wPYClEdvWuz9sDB0Zc1IMXixUi6kzgfn573n5dv4y/bxPNSzjAQlMurHWcq2ltYu3pma/iONNG4UkkQT4pnPlUjS27/VKVMFbsmLgAMhV8Wlu2622rN2+O1cZDo//0prpcHp7E7dWOm7E5qe5pTOuVDhZ3R+FQdEBQtbr015uaa/dvRiSn1z49Oo6iiD/A3YF5JH3nnvcYU6omEOq3orwm/h85ubZa79uTVi2Ld8rIX5InJPE7E3wfzE6IlCS7TpyAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAE6klEQVR42p2WW4iV1xXHf2vv/X3nzDnKXJhqTEyaCEmTqX2o1gdp9cTWhkKN5CFHCU2hD3nIQy95KEgq5XB6M708tKWE4lOl0IIjCMWENLSJJ1AoBDUheBKrhCYYxcjoeJlz+/Zeqw9nxhntxDRdT991XfZ/rf9/CR9nDVyNmgNotVcZU1NW4+jwnoeVZlP5v8wQ6nX/8Qk0HA3cR72WZZ/W657p6QTwwN6v3mekR1JKm0j2aQMnXs4650/kGS+3m6+0b/3n9gEO1j27ptODz2xZkyrhxynpE2Ekq4Q84LwHAU1KGkRiZ1C44P7iBuw99ctXT9UP1v30rpuDyHKZ379n21Z19qcwkt1VrpQZGavGUMpwIgKCmVocRHqzc6E71yP2BleI9tSZX7QO1Rq10Gq24n8HaDQczaY+sLf2JVX5a14tVUbXjBf5SClgCAZqi3iKCOKEol/EK+cuh36nB0l3nXmuNb30uGShUwDWD778qa6mN0sry6sn7lmVnHceVfqpIFliRVZBzTBsvhEMcQ5AZ96/KL2rnYGI33Bm3ytv02gIzaY6gHq7LjTRrsZ9oZqvHr1jPA6dG93Y58n1j7Jl7UZmurNES3jnF8rA1ADc2J0TKauWSprS72AhA/A0cO3n2zrV2H5PLNL+6vgKV51Y6SypeOeYK7p8c/1Ont6wm4mRMU5ePM1Md5aRUEZEhtUY+Mw7i6r9Tn/d5LZ7X7r0owNnqdf9jSEa9OOOUMlLldGqmpksoCMidIouALsf+hoHHt3Hzvu3MVd06MYewc13lhojY1XNKrmlgT4OsHH8XXdjQEx1U8gz86Vsoewb5mT42SAV3FGdpLnl2/x6+7PcO3oXFzuXUTPEDB+8hDwTUzYAHFuzI7kWDyuAKne74GTYisubdx4zQ0354trPc2DHz3h281OUQz4M4kS8d4jZnYhwA+T5Gtz/RCGyiGA5lFhdncSLW+ys+aIXLkKNo64FKk7OaVKGACxvyRQvAS/CqUv/5jev/5F/nD3OyryKF4+pWVIFuIAZNBouXD9/XYZguhNpEL+RBpGsfDMOw2MxchfoFD3+8NZh/nzyRbqxx0R5DDXFxNCkFgfR8PImwMbzR7w7tmZHAgiZHCnm+ql3teNEZMksGaWQ40Q4+v7rfOvID9h/YhoRYWVeJVnCzHDO0bvaldgdSAj+MMCx7etUlnLQuj1bD+fV8mMTd0/GkIcgCteLLt/9wpN8cO0CB995iZLPqWRlot5MnGakmfc+9P1r3ePvjmzbBCwBeWrKMMQF//2i05+7cu6yx1ATqIQy+984yKFTLzNaWkE55IvOzQDBBadXzl+i6PTJMv8dmk2l3ZbhJAO0Wka77i/9/oWZyS3r3okx7i46A8lXlKPPvBOEks9RtQWfw1YJHlVLsx/MSG+u56VI3/vXc61DS8luUbHabas1auH4T46eHN9839sxFl/vd/sli6o+D0mcM/EgTkxwqqramb3O1Quzvn+ta5LsmdM/b/221qiF955/MX204DRqgWYrfmbP1s9F736F8UhWyQl5hvfDE9WkxCJSdAeY8k/n2HP6p6++tiBWn0gyH/zhVzYXKe20ZBtJuhbE4TgvmXvDBf/C6ebf/3Y7ybztNoHdkoAMKXpZ4f9Eon9LNbWpD+WmFWV+lWl9dpWxa1qX8v+t9h+QknXDARvSAQAAAABJRU5ErkJggg=="
+                            },
+                            {
+                              "png": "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"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

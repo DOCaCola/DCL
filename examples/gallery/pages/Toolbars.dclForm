@@ -1,0 +1,484 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "Toolbars",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "Toolbars",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 235,
+            "height": 32
+          },
+          "Caption": "Toolbars and control bars",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 32
+          },
+          "Caption": "<a id=\"Commands\">#Commands</a>   <a id=\"Layout\">#Layout</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "Toolbars",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Edit the draft with the band commands, drag a band by its grip, or float a toolbar and dock it back. A narrowed band’s chevron offers the buttons that no longer fit.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "Toolbars",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Editing tools"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Flat drawing style"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "ShowChevron",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Show the band chevron",
+                      "State": "Checked"
+                    },
+                    "events": {
+                      "OnClick": "ShowChevronClick"
+                    },
+                    "parent": "Views.Example.Options"
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "LinesOnRight",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 98,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Line tools on the right"
+                    },
+                    "events": {
+                      "OnClick": "LinesOnRightClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client",
+                  "Padding": {
+                    "left": 16,
+                    "right": 16,
+                    "top": 12,
+                    "bottom": 12
+                  }
+                },
+                "components": [
+                  {
+                    "class": "TCoolBar",
+                    "name": "Bands",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 12,
+                        "width": 468,
+                        "height": 30
+                      },
+                      "Align": "Top",
+                      "LayoutOrder": 0,
+                      "ShowChevron": true
+                    },
+                    "components": [
+                      {
+                        "class": "TToolBar",
+                        "name": "DocumentTools",
+                        "parent": "Views.Example.Demo.Bands",
+                        "properties": {
+                          "TabStop": true,
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 190,
+                            "height": 26
+                          },
+                          "ShowCaptions": true,
+                          "Align": "None"
+                        }
+                      },
+                      {
+                        "class": "TSearchBox",
+                        "name": "FindText",
+                        "parent": "Views.Example.Demo.Bands",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 170,
+                            "height": 24
+                          },
+                          "TextHint": "Find in draft"
+                        },
+                        "events": {
+                          "OnInvokeSearch": "FindInvoked"
+                        }
+                      },
+                      {
+                        "class": "TCoolBand",
+                        "name": "DocumentBand",
+                        "properties": {
+                          "Text": "Document",
+                          "Control": {
+                            "$ref": "Views.Example.Demo.Bands.DocumentTools"
+                          },
+                          "MinWidth": 60
+                        }
+                      },
+                      {
+                        "class": "TCoolBand",
+                        "name": "FindBand",
+                        "properties": {
+                          "Text": "Find",
+                          "Control": {
+                            "$ref": "Views.Example.Demo.Bands.FindText"
+                          },
+                          "MinWidth": 170,
+                          "Break": false
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TControlBar",
+                    "name": "Tray",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 12,
+                        "width": 468,
+                        "height": 30
+                      },
+                      "RowSize": 28,
+                      "Align": "Top",
+                      "LayoutOrder": 1
+                    },
+                    "components": [
+                      {
+                        "class": "TToolBar",
+                        "name": "Commands",
+                        "parent": "Views.Example.Demo.Tray",
+                        "properties": {
+                          "TabStop": true,
+                          "Geometry": {
+                            "x": 0,
+                            "y": 0,
+                            "width": 220,
+                            "height": 26
+                          },
+                          "ShowCaptions": true,
+                          "Align": "None"
+                        }
+                      },
+                      {
+                        "class": "TToolBar",
+                        "name": "History",
+                        "parent": "Views.Example.Demo.Tray",
+                        "properties": {
+                          "TabStop": true,
+                          "Geometry": {
+                            "x": 232,
+                            "y": 0,
+                            "width": 160,
+                            "height": 26
+                          },
+                          "ShowCaptions": true,
+                          "Align": "None"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TToolBar",
+                    "name": "LineTools",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 48,
+                        "width": 32,
+                        "height": 200
+                      },
+                      "TabStop": true,
+                      "ShowCaptions": false,
+                      "Align": "Left",
+                      "LayoutOrder": 2,
+                      "AlignWithMargins": true,
+                      "Margins": {
+                        "left": 0,
+                        "top": 6,
+                        "right": 6,
+                        "bottom": 0
+                      }
+                    }
+                  },
+                  {
+                    "class": "TPanel",
+                    "name": "Footer",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Geometry": {
+                        "x": 0,
+                        "y": 0,
+                        "width": 468,
+                        "height": 30
+                      },
+                      "ShowCaption": false,
+                      "Align": "Bottom"
+                    },
+                    "components": [
+                      {
+                        "class": "TLabel",
+                        "name": "Result",
+                        "parent": "Views.Example.Demo.Footer",
+                        "properties": {
+                          "Geometry": {
+                            "x": 0,
+                            "y": 10,
+                            "width": 460,
+                            "height": 20
+                          },
+                          "Caption": "Choose an editing command.",
+                          "TextColor": "GrayText"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TTextEdit",
+                    "name": "Draft",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Multiline": true,
+                      "VerticalScroll": true,
+                      "Caption": "The harbour lights came on one by one as the ferry rounded the point.\r\nGulls followed the wake towards the pier.\r\nSelect a word and cut, copy or paste it with the band commands. Undo restores the last change.\r\nThe line tools on the side indent, outdent and move the line that holds the caret.",
+                      "Align": "Client",
+                      "AlignWithMargins": true,
+                      "Margins": {
+                        "left": 0,
+                        "top": 6,
+                        "right": 0,
+                        "bottom": 0
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

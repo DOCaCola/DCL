@@ -1,0 +1,40 @@
+{
+    "version": 10,
+    "root": {
+        "class": "TDataModule",
+        "name": "Shared",
+        "components": [
+            {
+                "class": "TImageList",
+                "name": "Icons",
+                "properties": {
+                    "SourceWidth": 1,
+                    "SourceHeight": 1,
+                    "Images": [{"variants": [{"kind": "monoIcon", "width": 1, "height": 1, "and": "AA==", "xor": "gA=="}]}]
+                }
+            },
+            {
+                "class": "TActionList", "name": "Commands",
+                "properties": {"Images": {"$ref": "Icons"}},
+                "components": [
+                    {"class": "TAction", "name": "Apply", "properties": {"Caption": "Apply", "Shortcut": "Ctrl+Q", "ImageIndex": 0},
+                     "events": {"OnExecute": "ApplyChanges"}}
+                ]
+            },
+            {
+                "class": "TMainMenu", "name": "Menu",
+                "components": [
+                    {"class": "TMenuItem", "name": "ApplyItem", "properties": {"Action": {"$ref": "Commands.Apply"}}}
+                ]
+            },
+            {
+                "class": "TContextMenu", "name": "Popup",
+                "components": [
+                    {"class": "TMenuItem", "name": "PopupItem", "properties": {"Action": {"$ref": "Commands.Apply"}}}
+                ]
+            },
+            {"class": "TOpenDialog", "name": "Open"},
+            {"class": "TTimer", "name": "Clock", "properties": {"Enabled": false}, "events": {"OnTimer": "Pulse"}}
+        ]
+    }
+}

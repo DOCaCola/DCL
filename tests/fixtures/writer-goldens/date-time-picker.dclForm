@@ -1,0 +1,14 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "AppointmentForm",
+    "components": [
+      {
+        "class": "TDateTimePicker",
+        "name": "Appointment",
+        "parent": "AppointmentForm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "version": 10,
+    "modules": {"Shared": "Shared.dclForm"},
+    "root": {
+        "class": "TForm",
+        "name": "CommandHost",
+        "properties": {
+            "ActionList": {"$ref": "Commands", "module": "Shared"},
+            "MainMenu": {"$ref": "Menu", "module": "Shared"}
+        },
+        "components": [
+            {
+                "class": "TCheckBox", "name": "Check", "parent": "CommandHost",
+                "properties": {
+                    "Geometry": {"x": 16, "y": 64, "width": 120, "height": 26}, "Action": {"$ref": "Commands.Apply", "module": "Shared"},
+                    "ContextMenu": {"$ref": "Popup", "module": "Shared"}
+                }
+            },
+            {
+                "class": "TToolBar", "name": "Tools", "parent": "CommandHost",
+                "properties": {"Images": {"$ref": "Icons", "module": "Shared"}, "ShowCaptions": true},
+                "components": [
+                    {"class": "TToolBarButton", "name": "Tool", "properties": {"Action": {"$ref": "Commands.Apply", "module": "Shared"}}}
+                ]
+            }
+        ]
+    }
+}

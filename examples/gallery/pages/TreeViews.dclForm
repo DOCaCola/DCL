@@ -1,0 +1,998 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TFrame",
+    "name": "TreeViews",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "right": 8,
+        "top": 6,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "TreeViews",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false,
+          "Align": "Top",
+          "LayoutOrder": 0
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 96,
+            "height": 32
+          },
+          "Caption": "Tree view",
+          "Align": "Client",
+          "Layout": "Center",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          }
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 113,
+            "height": 32
+          },
+          "Caption": "<a id=\"Lists\">#Lists</a>   <a id=\"Navigation\">#Navigation</a>",
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "TreeViews",
+        "properties": {
+          "Geometry": {
+            "x": 0,
+            "y": 0,
+            "width": 930,
+            "height": 20
+          },
+          "Caption": "Select a branch, check a file, open the archive that loads its folders on demand and mark the review folder with a color.",
+          "Align": "Top",
+          "LayoutOrder": 1,
+          "EllipsisPosition": "End",
+          "Layout": "Center",
+          "AlignWithMargins": true,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "TreeViews",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Project files"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Geometry": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 184,
+                    "height": 240
+                  },
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Right"
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      },
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Highlight review folder"
+                    },
+                    "events": {
+                      "OnClick": "OptionClick"
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "RefuseExpansion",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 70,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Caption": "Refuse the next expansion"
+                    },
+                    "events": {
+                      "OnClick": "RefuseExpansionClick"
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "BevelOuter": "None",
+                  "ShowCaption": false,
+                  "Align": "Client"
+                },
+                "components": [
+                  {
+                    "class": "TTreeView",
+                    "name": "Files",
+                    "properties": {
+                      "Geometry": {
+                        "x": 16,
+                        "y": 14,
+                        "width": 706,
+                        "height": 428
+                      },
+                      "CheckBoxes": true,
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "Images": {
+                        "$ref": "Views.Example.Demo.Icons"
+                      }
+                    },
+                    "events": {
+                      "OnSelectionChange": "FileSelected",
+                      "OnCheckStateChanged": "FileChecked",
+                      "OnExpanding": "FolderExpanding"
+                    },
+                    "components": [
+                      {
+                        "class": "TTreeNode",
+                        "name": "Project",
+                        "properties": {
+                          "Text": "Project",
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Sources",
+                        "properties": {
+                          "Text": "Sources",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Project"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Artwork",
+                        "properties": {
+                          "Text": "Artwork.svg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Sources"
+                          },
+                          "Checked": true,
+                          "CheckState": "Checked",
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Proofs",
+                        "properties": {
+                          "Text": "Review",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Project"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Layout",
+                        "properties": {
+                          "Text": "Layout.pdf",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Proofs"
+                          },
+                          "ImageIndex": 3,
+                          "SelectedImageIndex": 3
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Notes",
+                        "properties": {
+                          "Text": "Notes.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Proofs"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Coverphoto",
+                        "properties": {
+                          "Text": "Cover photo.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Sources"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Trailmap",
+                        "properties": {
+                          "Text": "Trail map.svg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Sources"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Specieslist",
+                        "properties": {
+                          "Text": "Species list.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Sources"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Interviewnotes",
+                        "properties": {
+                          "Text": "Interview notes.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Sources"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Glossary",
+                        "properties": {
+                          "Text": "Glossary.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Sources"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Proofround1",
+                        "properties": {
+                          "Text": "Proof round 1.pdf",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Proofs"
+                          },
+                          "ImageIndex": 3,
+                          "SelectedImageIndex": 3
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Proofround2",
+                        "properties": {
+                          "Text": "Proof round 2.pdf",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Proofs"
+                          },
+                          "ImageIndex": 3,
+                          "SelectedImageIndex": 3
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Editorcomments",
+                        "properties": {
+                          "Text": "Editor comments.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Proofs"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Printerchecklist",
+                        "properties": {
+                          "Text": "Printer checklist.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Proofs"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapters",
+                        "properties": {
+                          "Text": "Chapters",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Project"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter01Beforeyougo",
+                        "properties": {
+                          "Text": "01 Before you go.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter02Readingtheforest",
+                        "properties": {
+                          "Text": "02 Reading the forest.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter03Beechandoak",
+                        "properties": {
+                          "Text": "03 Beech and oak.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter04Conifers",
+                        "properties": {
+                          "Text": "04 Conifers.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter05Fungi",
+                        "properties": {
+                          "Text": "05 Fungi.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter06Mossesandlichens",
+                        "properties": {
+                          "Text": "06 Mosses and lichens.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter07Birdsonthemove",
+                        "properties": {
+                          "Text": "07 Birds on the move.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter08Mammaltracks",
+                        "properties": {
+                          "Text": "08 Mammal tracks.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter09Wetlands",
+                        "properties": {
+                          "Text": "09 Wetlands.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter10Weathersigns",
+                        "properties": {
+                          "Text": "10 Weather signs.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter11Nightwalks",
+                        "properties": {
+                          "Text": "11 Night walks.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Chapter12Fieldnotes",
+                        "properties": {
+                          "Text": "12 Field notes.txt",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Chapters"
+                          },
+                          "ImageIndex": 4,
+                          "SelectedImageIndex": 4
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Photography",
+                        "properties": {
+                          "Text": "Photography",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Project"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "BirdsPhotos",
+                        "properties": {
+                          "Text": "Birds",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Photography"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoJay",
+                        "properties": {
+                          "Text": "Jay.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.BirdsPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoNuthatch",
+                        "properties": {
+                          "Text": "Nuthatch.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.BirdsPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoCraneflock",
+                        "properties": {
+                          "Text": "Crane flock.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.BirdsPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoWoodpecker",
+                        "properties": {
+                          "Text": "Woodpecker.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.BirdsPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoGoldcrest",
+                        "properties": {
+                          "Text": "Goldcrest.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.BirdsPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "TreesPhotos",
+                        "properties": {
+                          "Text": "Trees",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Photography"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoBeechcanopy",
+                        "properties": {
+                          "Text": "Beech canopy.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.TreesPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoOakacorns",
+                        "properties": {
+                          "Text": "Oak acorns.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.TreesPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoLarchneedles",
+                        "properties": {
+                          "Text": "Larch needles.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.TreesPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoRowanberries",
+                        "properties": {
+                          "Text": "Rowan berries.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.TreesPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoBirchbark",
+                        "properties": {
+                          "Text": "Birch bark.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.TreesPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "FungiPhotos",
+                        "properties": {
+                          "Text": "Fungi",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Photography"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoFlyagaric",
+                        "properties": {
+                          "Text": "Fly agaric.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.FungiPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoChanterelle",
+                        "properties": {
+                          "Text": "Chanterelle.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.FungiPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoBracketfungus",
+                        "properties": {
+                          "Text": "Bracket fungus.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.FungiPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "PhotoPuffball",
+                        "properties": {
+                          "Text": "Puffball.jpg",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.FungiPhotos"
+                          },
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Translations",
+                        "properties": {
+                          "Text": "Translations",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Project"
+                          },
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Germanedition",
+                        "properties": {
+                          "Text": "German edition.pdf",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Translations"
+                          },
+                          "ImageIndex": 3,
+                          "SelectedImageIndex": 3
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Frenchedition",
+                        "properties": {
+                          "Text": "French edition.pdf",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Translations"
+                          },
+                          "ImageIndex": 3,
+                          "SelectedImageIndex": 3
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Swedishedition",
+                        "properties": {
+                          "Text": "Swedish edition.pdf",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Translations"
+                          },
+                          "ImageIndex": 3,
+                          "SelectedImageIndex": 3
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Dutchedition",
+                        "properties": {
+                          "Text": "Dutch edition.pdf",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Translations"
+                          },
+                          "ImageIndex": 3,
+                          "SelectedImageIndex": 3
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Archive",
+                        "properties": {
+                          "Text": "Archive",
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.Files.Project"
+                          },
+                          "HasChildren": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 1
+                        }
+                      }
+                    ],
+                    "parent": "Views.Example.Demo"
+                  },
+                  {
+                    "class": "TImageList",
+                    "name": "Icons",
+                    "properties": {
+                      "Images": [
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABvElEQVR42qVTzWqTQRQ9996ZzyBNgtWAYG1EBVfixkWX7ty41Y0P4EN0UUR8CPEN4kP4B67cliJojBhpjNp+0ebn6/fNHBdJmkTaguTCwMxwz7nncLjAkiUAwAbs1fb4Pq07QJTHiEuxcws6N2jhcDLcNRqw9dbqw1AEyw4lqoLVsyz1MtmRzfQtCREBj5UOwK19rVQh+vz6lXJShPG3MwDd/vD1k+o9oPeycR/24AXCHJbvn8HffoRc3m1VVn25tH3r5qULVCUjRVTZPxj4j59+5DGyOS9BAKpAikhEKe46ACBooyx3gUKZqDPneO1qzZvyxrxsAlARNFt72D8Ylh0qQAgRn1s/EagLNkWE+Me/ACSjZKMit+RMdJXKGtLv33C+fhm19TqKvIDMAhVi9iQJc557nY40dz7oykoJbtppziFJEogIROT4WEl47+H8EWxGEGNEiBExxlMJpj0LBASoarTEk2PzJxJY4qlmExjg+qNU1NRlgz/yq92WGMLpBM5k8DuFiHoJFJcPskMzTbudrra/7PJE9FEKpJqKOYuhGI4EAN48vVirn0uK3n/sSX9/lGxsdrvLbjP+AsBsydDSiRrlAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACH0lEQVR42u2VPU+UURCFn5l730VZ5DOYSCKVHaE1MbGwtLOjteIPqLEzK6XRv2Bjqb/AxlAYJdHKxESs/IqQDRBwF1zYe2csVr4XkEWsPMlbvMmde2bmnJkL/3EEBKBSQe+PIdPvW/87cW0MfwZMTJBPNRP3/eR/ggjw+tHw1XLkTr1hi2DqAI44WHdJyxuZjyKL9/wpoV2V7TANNjWFRQBxuz7UG290nYkE3R2fzelOiZmHQ90ysXi7owok+8/VdfKFi+ebIUh03yGSwNzcMt2pdmvmwdA5F38ljrpgB4hqZ7t0cG09vbhyd/ldBDBQEYKZu+puAncYGRngm2Pu9ckYdRLftMd+pAzD54TPjfAEuBl3lROVWCi+JzcRGB0d0kajNwv4obYUSdXv1WjWbG61aDPT+fkV9JAbVCQcbXzBzKNIq8YWgSpmzkL1BxrCiexsOdNfFkR1W2RVJadE32A/l8bHsZxafTnWnDgxFnz6MMv68jwqkV0t2vRALApMpDOCokD2xMV2B929g0lvH6envey03dI5ycJqO8k7LaYhtA52oIGGcIAGjoO4peyrtbpbzscmwJ0QIyklB/HWnb8JnFwqSkGWarVi9u0bOlvMgEMyioGeQH0jl7aXncvXZvKGO/VkBD/J6wUpZ+9xly9bBJdXFx6/tIHnfW41+oCVzgjqJZe8Id60UO5dW6r+28e5UkHdkb/xVSroZsd+AYjKFRyKj3soAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAChUlEQVR42u1Xu24TQRQ9Z2Z2NyaChCjiIR5CwlCkQAGK/AASgooqv4FoqJDiVBT8iSVaaiQkSiCFCUUSkIKUYIeQkBivd2fmUviBE28UHGzc+EgjrWbu3jn33HncAUYYoQMCsPnJjNYa5/CJSn9JtJ3Jq3x0SIkDykhxJmzZLyxA9WVyEfB1ATo3Pv1yzGA2tqgKMpwLJDCIQFQqv/DowbOtjWIRen4eroe0iABkO67mj28XzkzxVLiRixh6/8fiMKwT5EKinkrJOt6be1rZFAHJhrMTKC8EgDfPJ84aZVbCUE9euTotWqtMl94L19e/Oy3WpJ4lpPbh3dqPrwUAi4vwxy1wAiLFmbBQ+mhb9p0E1qJQT17PX5QwVBTp1k4pIkksVlbKDj7VqeO2eFRAIUj5i5C90cilDpuM/P25x9t7JiNKOCc4TIAErPUIAo18/pxeXSt75e1UEHGql50pAuQCXKvVcInAchcBpRpNMuIhFbwXBIHGzRsXVFy3ophpmq0AIV8+V1irWzjSA0AXAWt9M1lHO3IOIIko1L0eTEI2lnjY7DCdGXLOY3W13NohAwDhvYcikTQj7FbAeRijwQGcuM7Zrj7TucggAhMEmLkzCxMEEOmvEp/eLyGuVkGt2zk2WYYmCAZCIHOu7K0i7TZoKAwZIwIjAkMnYDoubC+keOtk+d3SkUXJvyCpxwIqQEQC3bi+DQDoUCgWOa1AeKGNq4ORWylSAUaB+7E3AGBEwFLh5/7e+PSSIm4lghqhBpMaD2+URIlDOWL6TdAoY0hAPrw4Px6N2YmtfVvTsdCNHV/h9IIJALsALp8Oo500iW8/2d2RIb8xePBNIP+XzQkr6f7jNx06HFt7qlCjAAAAAElFTkSuQmCC"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACA0lEQVR42q1TTWtTQRQ9d2beSxqbvLSmFW0oVAURQVy6bMGN4NZu/Af+AqGLEF2qv8Cdy6crca8idaNuxChFbYsppR+xJjbJ63tv5l4XSazWSBf1wmFmMXPPuR8HOGIQAEgI/bzWuw9iFmCqgo+UXSpQvxH9gmCfzIQh9PTq+A2xTkcJsVKQICfZVkwfaaH5UgREBPlL9iBBuV4IBPRgZjrwnfQIjQaw1Yle3AmuAa1n4XXo+Udw/b8SVuDPV5EIQPTqfmGcnPf+4oWpCS/ji3NMSinptLve5y/bKbMsDyQQ+geLEeHZy7d21oyOhdjAs9YayyQiQoBAe56cPTPpaZJzf7YXqNd30Nho58MKfJNqP9GgeHmlsZukMqoU7ZdKJAfrBwBrHTKF7NNpZD2Tdr9F5lhppb3beVc6Wb5ZPn9J2FnqyybIQX6BNp64TuN07c3bhgEAIjJKq6vHT5UxWhyDTRKQouGjZYHJZHh7e5XSeO+hmqvCMnMhyOdmRooltklMzA7O2qFgdkiirtpYWxfnECoigktTzhVLnMsHwiJCSg0FiMT4GeeiJn60WrW529Fr02+XHpuYUGITwCUA0T9WU+AAHX9fB9vkCRHYLN6bGiG3R18/LTXjD0tCAB3iHtFije9lHgNR7/Hi3ROTbDfTVutwfwQA4vykf2Vha/O/OPknHu0HJQMOMsAAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAC9ElEQVR42u2VzYtcRRTFf/dWvf54M9Odns4kTHp05yqLIOJCUDDgwp0rZyXugjsRdSGItNkpyR/hQhCSheI/oAs/IqKIQYWIEBjH+ch0pz9mOt39XtV10ZnJdJJBO5KsPFCLehT3nHveuVXwP/4BAtBsou+fRr78ZbI/jOdPY5eB1VXCQ1Vidi/5v4EH+Pbi0rNznrd3h7EFUQ3AEIOYFnRuHLgm0nrPLuHu1+XdOHuefIpAjBfrFX2pUPQkTrBDh0M00jznyoV6Kquttx6oAzG71RtYOLlSz0qlxMd4h0IENjY6pHn/zSsf1hdM7Bsx1IQ4ZWHESgVNhhmMBjsfnT1PAMwDRFARXIxmZnizKe85darGn0Y02z3nvZ7D9uMxfU4FEgdii19/0Wz/vgTqp9rxat4rhzvYz9rjj9V1OKoEMex+xb0Xa7f3ZG2tLbXifOeZd9r5HYtAAW7c6CdJ4u4lOLBL3FFeq4oNBiMREfph79XvLxzfCWYlf1thD2B7q7djQkWwAkeExY4YJjNEVVAV0qJ+4HTycUKQx1aWC4Vy8vLo1vDjkyuNxvITZyzmmSAy47wYIpJd//k76Xd7f9zuQJPB2BBnZxKVxvzxhqWVquTjMTIDgWE45+l3WmrZwKlzl/ctMhXIx/kraVqmsrhk+XgkFiM2o3pVZzc3111/d5wVK5VLOiGI+XzZEUN4slipU0xTjTFOhmCGJarEEOK4tw3oj0+/vn5V7xZx7MQys/p+oN45dns3LQx6+GLymR38ZBwxBpJSiYVanZBlYDazPSJq3a0N193LIuXy5wdzoE5iyDOrnWhYemzRwniMeJ2l/CSsQhh2t1we5afn3tj81QzZH7S5xDvJsyzZuHaVGGa/+kWU4XDkNdvDOf+pGfzwGt4D5CHGiA47m3/tttbX3IPc/AbmnGihUMgTkU8AeWqZIADWRL8q11aqlYV+tVql252xehXoQr06cr9d77gX3t3eevSvX7OJmiH/dTWbTKXjb/kZfJTyyLrjAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAECUlEQVR42u1Xz28bVRD+Zt7bXduJ7cR1Q0vLj0oBQQUSqIdyQOJQDsAJCdF/gkPVS7lUcnJCAvE3cERKFMGFcuBABRGqxIVLwoGQUDU0aZzEduLWXu97Mxxip46TtA4x9NKRVlrtvn37zTcz38wDntpT6zIFqH1LB1yd9/TkgepgQexupjfGox4m9jCjU+fDzvpSCTyQn6uCbk7ApIeKMymLN5oO9xUHbK7QwCICoVx+gA/fv76+MjUFc/kyfB9hUQWIdv3p8f6XUq5AmXAlHVEo8nBlrzmvSIeEONE55+ndi9fKq6ogor2b9sG47gHw82f5UcvBQmAwcub5okaRJZX9X4oo3bmz4Y06mwjNIXEfXGhUlicATE5CDktsAlSnzocTc/Oud103gMXAYOTc+GkdygQkovs4ZCa0Wg4LC2sekpjE06YKyiAlEOkjXBZrkHYOK0jJexevbG63n6vdHyyF94peAESAc4IgMBgfHzN/Lq4JiysEERX6qUxVIArxYlzHWQLm9WMYnYbsA0C04ykOCCsRQ0QRBAYvv3SKm7FTJujjEoAI+tdSmRpNBxOxAwCahgeAfQC8F02ch4oe6pZv530Umn6FSYl2UttAGQCWvnoh9euN28lOFXyZK5APFy0jz8wgArz0I0gK6lOTvEjnmyUCxcxIedGaBYDc1lZ9e6hYM0z5ZuIrAAwT5US0XZL0aAHvp/baW0QBn2OmnVDaLvi3Pi/+nonolVaMcWF8krHuqs2fcc+9+rr1SXKoNhyhz0BVYYNQVpf+kMryAjuEt7pyQI3zBHIgCfRSyynGnj3LmWwertUCEQ2k3REbfrBVU2uI1dPXtusdx4k6CvAOQV8Tm9HsaJGTuAmoHknqDmPAGIPtyoY2tjaNqNlGlHzLXWpBBE2I+COjnrOFkxqm09COih/3AsDGYmv9noTsAfDsW1c2l3cBCOCDgNMqeqnlgNGx03xst3sk13uH6tqqWsuAkRkFyD5si1BDQCwShOkMsoUixLvBxF4VbC3u16rarNcslBtO9XtCWxS6a0W809yJkwjTaYgIBjRpgdmgVl6VgBMIaPbtTzfuagnMB3E1MnYKjxfYf0d/YA3I0HT7Mds9Lct7pNLDyBXHoCJg5kGwDxNY1KtVbdarVpUaVv13AHQCXc2IwF58osMnCkrEGjebA4m/qkIRonLvbx+y56aEP124tnZXS2CabAP4sYQUVAomtFSvlM387A99S2y/QYjjxI4OB4jrMgMAN3fGPrHtmRAKug1FtpUkDepNzuObWENRpU5rlpvfKECYgMckQJ2R6bcvnhmKUi6/Xh9qmFBoOM0Do6BWA85mG1E1aTXfvFqrdv75pA8/PWcC/X9OPEecoP97+wfRX+9CZx/1sQAAAABJRU5ErkJggg=="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACFklEQVR42p2TP0iUcRjHP8/v/Xf3ep2IhNIQFRUOCS1B0FCLODTU4hYR0dboFA1yQUENTVE01ODSmgYhRAgODYnSVeRQhmdBGaWcnufd+97v9zScnlkS2Xd+Pl++z5fnETYlqPJPEgDZHFZVYYfaYHwAEdGBgYEc5MNqsKbt2wDtvAGgTC9pmjoRKbfCXLh8pS+M24ad0wCQ7RIl5FAMkanYwBiqK5XB4Xs3hn2A2kr55KET/d2dPcew9RpizBbY4dHDGIFWeBdeZHl+ltejD/uBpoGqXVNEozhu1BUf0wxgsNTI0csTTnEdNKEjjhojctwXTaqtDkAMIM4hzlkx4uFJgKBY5wikAloHtfhuWbS5uvnFYL1ZwBgPp5bx0h2Odp2lq+0wxcZpsqaGr8tMc56Ij9h19DcDR2AiJj7f5/3SBIu1En37BunOHWBs9Qyqyp44Rkg3+qfVllNH1jcUv40y8+M5+aiLSvKdZ3O3KZWneVG6xuSnmxjdgjUTWE004+3SufIML7880shrw7qUwGSopks8nb2FZ3zq6SpTCyMc9I6oc9a1DLJBPlqqz8vU/DhGPBExqDoUxRMfT3xAyPg5Xi08JnSJZMN8tmXgZ3PFr2+nkk4Nvd3sVWXrIQmCogiiimPRK1oTBpOtSwS4dO7q/kzcETUa1b9+VEREKlV790Hhwx//9T9qgUNDQ2YnYKFQcAA/AWU+4DA9LCKEAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADHUlEQVR42t2VTWhcVRTHf+fe+968TD7aSIR24cYP1EZdiCK4EhQUXLhzKYi4yc6NLmcGl34hWj8QhBZ34q6LpoJGsBAqBE2JiFKHxk6ar8aYSZPMzL3nuJix5NMUFEUPPLg87vn//+f8zzsP/ush28+VSsX/HaC1ajUhYv9YBQLY2FhlYCOkF4jxqKreZLriUMChOJwDl+Ub7ZY/9ckHtUUzk1CpVHytVosb0npzcGjkxZQUEdnZvH10CUoiECnwtAjWRnF4J2i89gTwZLValQAoQGy3TmRDt8QTjz+btNPyyP4M1tPbpo9+Vhjhe1a5g1U7Rrnk9NLXZ9zKwpW7xDlqtZqGG4mqLSc+hKJP1LkDCQQjknOMOk/zMgNcpsWtnLVXWSge1uCdM9X2H/fdjUQRAcM07XoUTRFN3bNpJKrjEf2QAf2JqMOUdJ5H9R1QMAPZps4d7Lv09CrBlXDOYxiCIECgDfjevUCg052WXWjuz6w0UzLXx7XNOluxSZAcNUVIfMNztBkmsICScYHnST1/tkc4EBwluJyNzgrj9dc4UjrOU7e/gnMlgm7SkAf5jI84Lt+xbHdzlXvpJ6H4wyvotsJhGF/OnmQrrjF//QfO1V9HLXZJbI01uZOp9AyLMkrOOrbPbO9PYEbuy0w2TtNoTpP7MiXfT6N5kXP1N4jaopwdYXF9irM/jnF96xJeypjZ4QRmiSIMMrM8zszyOEUYQi2hvfdXmt8yMXuSn1cv8MXld1ltL3G+cYpkne4HusvmHQRqSu5LNJoXmWycJvc7VaklCj9EoznN5/W3iNqmHIa52pxhav5TSt5hdoDJamqZL1jv/MpXv7zX9UH2JhiKlwykq1UtUoRBppfOcNvIQxRhEEVtD4FzIetoK07Mvp/W2otWCoMkS/uuJNvVBhMBcZyf+1jvaT3gvOSBXuVhdHRUALK8mGv9thjKk81wn7t/D8jha1mI2mHLNchKxZKZUalUXJiZmTGAdsZL0lyfK1LpaIoJxOSmOaS7InLnLWadzUh6+1/4ZZpJpVr1E38R8LHezNRqNeV/Eb8DH+CM7Q7px4EAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEPklEQVR42u2WTWxUVRTHf+fe++ar0ynaGqMmKIEYTXQhKwy6cMXGhZuJcUNMTFzIzsRoXDDTjZq4IRIwGuVDohE3gm7AhSlRCgEXhcQojRHbdAoMUPs105npu/e46MxYocVOLeqC83LyXt7Nved/zv3f/z1wx/5jkyX/qS498k9MAZHW19JWKBTM7c44n8/b5SoggObzedu3+ZkcU1NrG7mnh4vjP1WP7d5db8VqAygUCqa/vz+8uOPNbTZyu3wc3xOCF2nWrHMLzbdpVl/VYNQmopm40dh5cO87h1oxpQUiXyhEmeuN4VQ686APijEWVe2IToIiBDwOECzzKAYVAQ2ggflarSaG9ft3v30VVXELhBPNTZONg67znvD4cy/hkmnR4OmEjYowT4YMEwiBCn045jB4RKyeP/oxoVJJRS7bB1wtFIviWpMTyZTG9boXI8Yl0xqluzoEICiwlX08zHEMnt/Yykl24OlC8BhjBFTFOt+a5ZY6lhp82/8egCB4amR5mr08wXtALyA8yn4cVY5TIKLenhB83F7ULC8PK3UlENHFFI9wDKUXJUKxKPeykRPcxRieVLNGfzXTuZ4sPDdD9gihDUoWEdPgl1Uf02lwKxGRSS6WNyzzVOjlIk8hXFs0UmaMzUywHke9DWtVAIJ6Uq6L4YkBBksHSNhMG0TAEFHjJK8wzPN4DAEYYRvf8jqGsCyT3Ioy10DSZrg8O8yZ8U+Zi6dwkmDLA9up+woCGDwxSb6hyDpGMHh+5yEMoa0HqwKgKNZEzMXTDIzuIQ4NMtHdDJWPoMCTTRAtHkRUqJoNBAWns215YrUcEAQjhhOj7zNZKxHZFEFjUi7HufIRTpU+IWm7UCBoIOW6OX/5MD9f/ZKUy+I13HJ9d+t9D6RdN6dKhxiZ/oG06yGob29LCwQoW+7fjhFh6MrXnL38BQmb4b7sY/RlNjAfakinWxDUk3bdXJgY4Fz5K1Iu1w6+mBspl2PoyhEikyTlehgsHSDtcsz7Ob4f+4hnN+3EYFHCyrcgtEl3gZNj+4hsatmLSTWQdjmGykc5XTpI0nYR1BPZNOXqL5y9dJiETRN0hQAUxZmIuXiKgdE9+DCPEXvLRkZRnCRwbX1oHlvbzY/XjvHr5GlStpuwRBXMDQupEYOI5cToB0zWx5vZh9UppChWHIOlA8w0ykQmuRDDOr0JQCOZENVgLJGeGf+MkamzmrRZDeq1mX7HrqpqJaGzjes6WNpPCH7h7vex/ZOEC02PxExXjYnqsa/K3HeXdJPdKGvX+QpxKGvNZ8TaSK3UJgH6i0U1zT7QHOzvr2HkNQ1hoqueDYlKpIlKxFp4VHGaqWWCYGZV9I0Pd711qVAoGET0pqb0hZdf7evpWdc705gBkmtUgzrJRDfV6szM53veHV/clP7rbfmNMWSJgy2FYlFuR/Bisagiotyx/5P9AT53H+cC+k1HAAAAAElFTkSuQmCC"
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAACfElEQVR42nVTy0uUURT/3cc3L2t8h2MzRpEFBSlGtGhaCFHSQ2inpFQEQ2GLHot0M9e7qT9AcilEFFQQkUGRtLWNiwgpcBFjQqOEDhmjM993Hy1mvulT8Lc59xzO/d3zO+dcoAprLclkMk7VJUErhOCowRIEQIQQXEqpro6M3gxHovfcUnkTBKyWDhjHcULK9eaeTD4aymazVI6PWxBiAYDn83kCAKuFP6kbQ32d6ZPd0NaAEQpjDSihmPsyj1dvZw4P3xpjUspBSOlXZ2ulua7n1sXCpqWpXgHgwTIjIQf7Uu060Z4Y2CzfQdux/dea1tY8KeX/REIIUUpTAFRpTRml0MbAtz9yi7S4UXRbmvcM/F1Y+Tnx+OEDIQTnVZ3kkrWUWlthMwYAKo0wBukTXTh0oAOMc/ptIWcmp54n/Yd5VYztYuGirttVCTpOUAHC0ShSySgAYPl3gWql3BpBIpHQ82dOdXwv5s41f3pn13JfqTEGlBBfG0yphNjpXsQOdkJ5HgghtVFyKaUZPJu+ftEWexdfTqlfnserDa7cZxxWazStLCM2mgV8mUEJVGuzHgqZhtv3wSiFtaa2SzQSwerTKewEv4nWAgjtTSLU0lrxqlWacrl6JjsTEEbC9dbQ3Nhdo5TakkAYh1EKMeX5K7+VQAhB1ezHF7M2dL6x73J3R7JNa2Oo3ydCKPTGBuIX+gHAMs4sCbDwfD7Pjsx8nj8+OPJa9F/pOZrugfF3IABtgFLZdTxtAEqc4BitAOhSQ115Zvp94cOb6dL2VfbHSShVlPFwPL57Fdu+LTJCxAq5Ynwpv+hq7RHGnC1i/VhrKuHEY42bzybkOgDyD5ORDOh1cCUxAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAADbElEQVR42rVVTWhcVRT+zr1v3sybSWfalFJ/KLa1iKabLqrgD1bFulQRX7QuWg0aF9KUbArRyONBBAURCVVwNhWKTejbiAtR0RYriKA7S4UiLS2xi6CGZObNvOTde46LSeJkeDMTKR44i/tz+O75vnPOBW7RgiBQvc6pfTE+Pu4tpN4rAjTEgqG7BDGLUygMrCTJ9TMfv/vloSBwvg9D0xXA930dRZEdOT7xeKFUPm/SFESE3i8jWGtg0vSl06femRkdHc1Vq9W0857TvlDapXqtZl4/5vPdu3cpZoZSGxlY24u++Fp++PEXXRoonR0Zm5Tq9NRsFojTiSgCZ8f2Qd65Y3tPbvO5HMqVsuy683a+8vu1mZGxSVSnp2Z9/5yOomG7/uis4DRNISKw1kJENnj7nlfI0wvPP0P37NvLAsyMjE28GEXDtl34TAAi6uu1eoxr1+dw6pPTNPfHTYrrMSvlzhw98dajYRiy7/s6k6J+tib+oYcfgOd50IoAIkqNMZd+u6ooSe8FcHF+aIhuCeDggf04eGD/+v5SLaaT4QdClpc3FM66uEGgcjCKIIAIwNzT2VpYY2CtBTMjbjQAgEQpygSgMOSrhUq8ohwgXwCUgnIcQKlMV1pDOw6UUuueZc4539fDUcRXDj/0lP31q6kb2mP1fkhzRQ8ikt1wRJDlZVSefg7lJw73pHRNA4HQ5B3E9+fjv6y5NK9i4dVGl84+aQHU6zB//4ktjz0JUrR6kAHgDw3JamC6ZIWbqYGytsV1lmkF0i5UpQJy3b5F8W8VOYrQbKjyg4/YQf8IzOIiSOu2DAhiDHSlgtqFb7EQnQX6zKuNANRKg4pFuLv3wiUCdQgnzAAR4p9/grS42jwApZapWOKl775B/eKFntNUjIUe2AIIbx6AiYpFBZW4OWuNgbB0j9IaHDcgSdIfILp8mQBAlHy0IHTbvFu6a3DnVnHdHPVoZ0iSoPKsDxBaw68bwHAUWd/39X1R9NnR42/fhLXn3xx/lffs20P/ZYRorXtTJEGgXlsELVtrmknKzSRRzIKOzm8TApDVXiEiNJPEiABEJNkihyG//MZJXS5vcz6d/bzri7p96WyNk/c8rKRJLusGAZBjJ4KtxOmEsdywxjCU2jRFCkA+n9+WysqHZ6bfuwERQkc2/4v9A7UZo+iL2ZwBAAAAAElFTkSuQmCC"
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAEZ0lEQVR42rWXz2tcVRTHv+fe8968mWQmmcSkqbG0K4WISBe6cOOiIoqbSo1Yag0oqGmbim2q4sI340JdtGgXVtGFRCtFUgUVBLEVsxCkf0ArqIhiGhuTJpOYzJs3797jYiaJSSYzb5L2wt0M9537ued8z48BbsLyfV9t2cjQ0OkEAIgINTq7dMb3fRcANQPxf+MkIsjlcvqP6fLnmnm3KYcLQkoBAtg6VhQBIqKVToBoshTM7/30g3cm+vv79ejoqIkJIASQ9D/zYkeLl7zquE5CRNYw1l/WGrDjIorKl025uGfkzMm/G0GsAxh85c3sQmHml9Z0Jjt8eECSnkciAqLGIKfOfETjE5OmtaWVrTWXoxgQXDOmgFKKVO/2bnEdN7YLmBnMzMw6KgZRH7upiwOHhutC1BVKGJYhIrDWQkQabyuAAPv2PsJdt2Sjchj1sZu8OHBouGd0dNTUEmZdACJqamutYUyETCaNg/v7ubOzPYJQHzupCweefXV7Pp+3ayHUjcr9yBgsFosgpXD23HmcPXceURRxGAaRZr6TXXx7YMjP5HK5Vcq+IQBLIejsyEJEMDtbwPjVCczOFsDs6FJQtKz1XZ4yvUQkvu9TXRE2u4gIDjNeOvI0pq7PQCtdFXMF7O33P1bjE9dsJpO2sbJgs8t1Hdza073ud4d5Q2+vA/BKAS2s+HZlxwnFBt6ROt+vohIf6reeHWUDBUsEMANEIKUAooabiEBrsqdh7VhFm4cdOXgp+2MyTclyCFuYhUmmqm+j+gVdKhyqNd1U2Ljycl9RnuzPD9z3WvKfK0d3C7UKKVx7/iciqkSg4WNIwQYB2h58GN1Hjq14phGAAET5vJ166N7MVEQvE5DyTCQEwM4FccO/rJmZLz5D+779cHt7Y5Evh2DRKiZCMTSStEoBIiAokFYbi5AIEFuJgVo65wImis28LEJxWEREkSKSKAJZC3JdwNp6/RfETuX7MKwasrFcXzsNqeJG0hq9b5xCYucu2MVFQHPtJLMWlPBg5gr468RRmPk5EHPzIlzvFwXOdoC7tsWrhMyVi5sSTC0AqYxXEob484Xn4HRtg0BAG6Tg0qASzUzDFAqVkDUJsSYEZEVEyHFggwCl339dSfI6BYDYWbmc1OYALGtBKUopAkFESGtA69jpt/RyKRWbEmFlnvV9tevLsQIRRpjIkMCu6gONdlU3EoZI378HTk9PzOpV9QDl8xYQwnc0eOHxRz/8Jn3b9y3pdNuxwackmfQorjEAcHfsXNYHYgyzvEaDRI+duPLED1+b9lQGydvvQGLzQ0LzIiRADo99lfrXWmFTlrmpaUl5HuKO5csX06p2LLZSzERrloZ1YNJNSKocJoNSmV4/+R41q+paSMViAC/h0eLCPNf9awYR9OdyTstUOKbZuTsMS0XZ4txIgGV2EmLNpIHc88m7b12vtndBjSZPAOTJ48dbXNXalk5hMSx5tDUHFEBRIrFQRjByOj/boLDc9LXuMf8BuYUlE8o5KCkAAAAASUVORK5CYII="
+                            }
+                          ]
+                        },
+                        {
+                          "variants": [
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAB60lEQVR42qWTvW6TMRSGn2M7/r6AlJRQaEs7IJYiJAagc8VNMPCz9xqgQhGXwcbAUCGuASQmBgYQAgGVEFTQqGqqNlGbH/uLD0NKm7QFCeHN9jmv3/exDf85BODZLezcjdq9Qa9DCCjmzw0WyE+Xc1fLny4sNToOYOZ6tWKdezJ/bZ6BGgT9y5HCdmODn832K+CTA2i1WkxPzWzV5q9WyTIl6XENAUBRlcb6C3o7QQHc731VrIbgdKBKSiLGcCAioEkBVTFGdER8REAR79laW+fbh4/4LEP3K0WE0A/MXLrI7JXLB+tjAiICMTI5d4HK5Fk4gYP3HmIc1h4VAAVr2Wu1aTebWO8h6X52YRAjp6oVqlPnTnagOiRcxIKdzSbWujHyg6LA5znI+B2PRygKqtPnqc5OH0mgw7kqhKgiIuKG3tyxoEWBRh0BW2Jj9Ss/Pq/iy7lawYRul6xS7kEYf3Oj2Q7tG/qdLr6UtDZh6O+2iTHevXm/9V3rmNEIhWRZQcmrJB2iU4U8w/pMjWB3Wz2z1ze3F5ebK1rHyCOSA3BZRTQNJjtrX0jYUUvgLLa3RewVbId0Z3G5ufLmMSVZIh4wyGi3i+Aevnv93vTjIT4RRFNKZyayPKh/u/hg8/nLOm5hv/mfh9aP/9NfRzPdWPQgOJoAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAACmUlEQVR42r2WS2sUQRDHf9XdM8k+3E2Ij4iIIHjQePDg6yoKfgMhN8+exetuTp70Y0jwmygKigZFMIlgQMlKEjebndmZ7vKweRl2kl1FC4Y5VHVX/f/1amGfPH+OPbGA8BeyOoPeu0cAlP8hAqCK0MS+KB9/GttwopOGxKAjIhGNIhN5TDjWkQeX51Y7CjhVRAR9/6RW01wf1OolW3cxMipCEXwvI+kmpME/Bj7QwLgdfZg+p/nil7XKqQsT0zOXlLQnyJAgVGEs1tbnZfn48rXUKpWwo3IHLC3gCKqqKujwKCSogsrBmFwxYoEoGi6LvaxQ7Yr4zLOM1tIy1jkQGVx0AnnaY+rMaeI4Hs6BqoIxpFtdFt8uoBq2w9SBKIP3lKoV4snJ/tmjHIgIeE+5XuPq3dt4nyMFvaeAMYa4NA55jgwoCncYtfFEnSMrSRV6vRFzsE3R0otXWGd3+nFQquglKedmLlI5dXI4ivYCCySdDj73xSC0T1PwfkQEITBerXLlzi2O7AWRvo33o+VAQxh4YP+lGgJibf+/ByoM5aCYOkWcY/nNO1pfV3DxGKoBYy15loVqOTKZT3cjM386fjsbG+RpQmQzxpwn2WznZZOaNNP5dru6rA2MzKHuj4e8GMbLMWfPT9H6vpnZkEftrs7ffNSahR/odneawtoe5gNa39pZst6ONjp+/trD1dlGA6O6N1wOIBAvRjxxpKI6eFyrgnMYa9jaykLJbUWbic7fePRjVhsYmqjsWya7Dsy3NbGRq29+X7HJz3VkdwYNKH4RfLfN1DFrN7rFl++yqQoLTaJO9fgzS5judvMUU7z8BUKlFJUzlU/XH7buq/ZtRf7RolcODeY3eqXZRJrD3NpEaSIyhx72RPkFZAdOAqrXF/wAAAAASUVORK5CYII="
+                            },
+                            {
+                              "png": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADOklEQVR42u1XTWscRxB9VT2f8uoj2CBICMklYJJDyCGWA8YgbIwOvtp/w3cbst5zfkTucv5DfAg2Jgr4Iikhh9jItmRhybvS7M7uTHdVDrujrLKSZla7xJcULMzsdFe9fvW6q5owaqQACNM1LZz/8/jBrHxtf/34WQQAqpMTUfjQ1S+Deh18KhpV0OOHMNHMpZ9iH990crSJRiecc8niGcTWYhuRrCzd2z8s0uEVwYmgT+pzcwSsgCmMfICmKARVIAzwuaT4hIBNrYPRGAAorLa4oMlBkggF/hdXv1Xj+wSdXDNE0N+frVF6mMCLYhn+5p1AFxMRx7M1NWE4FQAAlJlP5NM7bYZYB2MsoHrufVMlg95ZvBUioOK9KhtjjOVKzoggzlXnuxjLPAEDR+pV/PFsDe3WAfwwgIqezq0CRARnLfwwwOXvrsDzfUD0nACIoCLIexm67Taybrf8ICVARQBc6IOdiAFVMDO+unYVvU4HRIwqCFQFQRTBBAEgcqYaS1MAEbAxiBfmq5cRAuAEcK70NCsHwAyoQnoZ2JhydRNBnIANA8b0GfhfhNMRYQoqrU46KsISHXhVyhgbg3h+rrzcDQcSGeyASUVYOLf27HUPAolzfbGe7EYD73gSPYxRU8/adUqEP3/9DYf7zb5YVY/0QgR0ko4GgaFut+udD0AJOJdlaO2+g81zZGl69D8TYJ3K7IwxaYbXZPO3gzZN0ZgWgOLIMB6MCj7+9CMYj6Ci2H594EKIcQ7bIHdr6f7hXr0HbjQg02Ng6MwAgDAyYCa8etl0LM4IYafdlZvXH+xvrN6BuduAq16Ox+z+iQBxiq0X753rZUYJO+1Ublx/sL/xcx3e3UdwlTRAQw1JFQ0Mj3+z1XJw1hDTTjIUfLkBW2UbiirU5lmf0CqdDRFcngEK5LmKb2yf9pLgIwCStEnEfqzO0uYvT/vVd4y7lziLWszGilYKPnIxWX8IP5m59Dj08XWaSUrjaUQ9j30m7DXb7vaN79+vlwU/DmDQSj7/YfFCzPnCblbrmECoFnNpDpJUyGWsF8NO9LaVp8uNVnP1Dsy/Bfef2Ul3wLEuk/U6WBU07q+YN068vwHbN9OOtsBsOQAAAABJRU5ErkJggg=="
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "ReadOnly": true,
+                  "PlainText": true,
+                  "WordWrap": false,
+                  "ScrollBars": "Both",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

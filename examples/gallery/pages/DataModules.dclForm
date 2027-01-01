@@ -1,0 +1,636 @@
+{
+  "version": 10,
+  "modules": {
+    "SharedImages": "SharedImages.dclForm"
+  },
+  "root": {
+    "class": "TFrame",
+    "name": "DataModules",
+    "properties": {
+      "Geometry": {
+        "width": 946,
+        "height": 558
+      },
+      "Padding": {
+        "left": 8,
+        "top": 6,
+        "right": 8,
+        "bottom": 8
+      }
+    },
+    "components": [
+      {
+        "class": "TPanel",
+        "name": "Header",
+        "parent": "DataModules",
+        "properties": {
+          "Align": "Top",
+          "Geometry": {
+            "width": 930,
+            "height": 32
+          },
+          "ShowCaption": false
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Title",
+        "parent": "Header",
+        "properties": {
+          "Align": "Client",
+          "Caption": "Data modules",
+          "EllipsisPosition": "End",
+          "Font": {
+            "family": "Segoe UI",
+            "pointSize": 14,
+            "weight": 600
+          },
+          "Geometry": {
+            "width": 125,
+            "height": 32
+          },
+          "Layout": "Center"
+        }
+      },
+      {
+        "class": "TLinkLabel",
+        "name": "Tags",
+        "parent": "Header",
+        "properties": {
+          "Align": "Right",
+          "AlignWithMargins": true,
+          "Caption": "<a id=\"Commands\">#Commands</a>   <a id=\"Dialogs\">#Dialogs</a>   <a id=\"Nonvisual\">#Nonvisual</a>",
+          "Geometry": {
+            "width": 206,
+            "height": 32
+          },
+          "Margins": {
+            "left": 12,
+            "top": 9,
+            "right": 0,
+            "bottom": 0
+          }
+        }
+      },
+      {
+        "class": "TLabel",
+        "name": "Description",
+        "parent": "DataModules",
+        "properties": {
+          "Align": "Top",
+          "AlignWithMargins": true,
+          "Caption": "Keep pictures, dialogs, actions and menus that several forms need in one data module, and use them from every form.",
+          "EllipsisPosition": "End",
+          "Geometry": {
+            "width": 930,
+            "height": 20
+          },
+          "Layout": "Center",
+          "LayoutOrder": 1,
+          "Margins": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 6
+          }
+        }
+      },
+      {
+        "class": "TPageControl",
+        "name": "Views",
+        "parent": "DataModules",
+        "properties": {
+          "Align": "Client",
+          "LayoutOrder": 2
+        },
+        "components": [
+          {
+            "class": "TTabSheet",
+            "name": "Example",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Repair tickets"
+            },
+            "components": [
+              {
+                "class": "TPanel",
+                "name": "Options",
+                "parent": "Views.Example",
+                "properties": {
+                  "Align": "Right",
+                  "Geometry": {
+                    "width": 184,
+                    "height": 240
+                  },
+                  "ShowCaption": false
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "OptionsTitle",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Caption": "Options",
+                      "Font": {
+                        "family": "Segoe UI",
+                        "pointSize": 9,
+                        "weight": 600
+                      },
+                      "Geometry": {
+                        "x": 8,
+                        "y": 8,
+                        "width": 160,
+                        "height": 22
+                      }
+                    }
+                  },
+                  {
+                    "class": "TCheckBox",
+                    "name": "Option",
+                    "parent": "Views.Example.Options",
+                    "properties": {
+                      "Geometry": {
+                        "x": 8,
+                        "y": 42,
+                        "width": 175,
+                        "height": 25
+                      },
+                      "Action": {
+                        "$ref": "FlagCommands.LargerFlags",
+                        "module": "SharedImages"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "class": "TPanel",
+                "name": "Demo",
+                "parent": "Views.Example",
+                "properties": {
+                  "Align": "Client",
+                  "ShowCaption": false
+                },
+                "components": [
+                  {
+                    "class": "TLabel",
+                    "name": "ByPriorityLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Caption": "Tickets by priority",
+                      "Geometry": {
+                        "x": 16,
+                        "y": 8,
+                        "width": 220,
+                        "height": 18
+                      }
+                    }
+                  },
+                  {
+                    "class": "TTreeView",
+                    "name": "ByPriority",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Bottom"
+                      ],
+                      "Geometry": {
+                        "x": 16,
+                        "y": 28,
+                        "width": 250,
+                        "height": 290
+                      },
+                      "Images": {
+                        "$ref": "PriorityFlags",
+                        "module": "SharedImages"
+                      },
+                      "ContextMenu": {
+                        "$ref": "FlagMenu",
+                        "module": "SharedImages"
+                      }
+                    },
+                    "components": [
+                      {
+                        "class": "TTreeNode",
+                        "name": "Urgent",
+                        "properties": {
+                          "Expanded": true,
+                          "ImageIndex": 2,
+                          "SelectedImageIndex": 2,
+                          "Text": "Urgent"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Lift",
+                        "properties": {
+                          "ImageIndex": 2,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Urgent"
+                          },
+                          "SelectedImageIndex": 2,
+                          "Text": "Lift stuck on floor 3"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Leak",
+                        "properties": {
+                          "ImageIndex": 2,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Urgent"
+                          },
+                          "SelectedImageIndex": 2,
+                          "Text": "Water leak in the archive"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Alarm",
+                        "properties": {
+                          "ImageIndex": 2,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Urgent"
+                          },
+                          "SelectedImageIndex": 2,
+                          "Text": "Smoke alarm beeps"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Normal",
+                        "properties": {
+                          "Expanded": true,
+                          "ImageIndex": 1,
+                          "SelectedImageIndex": 1,
+                          "Text": "Normal"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Heating",
+                        "properties": {
+                          "ImageIndex": 1,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Normal"
+                          },
+                          "SelectedImageIndex": 1,
+                          "Text": "Radiator cold in room 214"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Door",
+                        "properties": {
+                          "ImageIndex": 1,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Normal"
+                          },
+                          "SelectedImageIndex": 1,
+                          "Text": "Side door does not lock"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Blind",
+                        "properties": {
+                          "ImageIndex": 1,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Normal"
+                          },
+                          "SelectedImageIndex": 1,
+                          "Text": "Window blind is stuck"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Low",
+                        "properties": {
+                          "Expanded": true,
+                          "ImageIndex": 0,
+                          "SelectedImageIndex": 0,
+                          "Text": "Low"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Shelf",
+                        "properties": {
+                          "ImageIndex": 0,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Low"
+                          },
+                          "SelectedImageIndex": 0,
+                          "Text": "New shelf for the kitchen"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Lamp",
+                        "properties": {
+                          "ImageIndex": 0,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Low"
+                          },
+                          "SelectedImageIndex": 0,
+                          "Text": "Desk lamp flickers"
+                        }
+                      },
+                      {
+                        "class": "TTreeNode",
+                        "name": "Sign",
+                        "properties": {
+                          "ImageIndex": 0,
+                          "ParentNode": {
+                            "$ref": "Views.Example.Demo.ByPriority.Low"
+                          },
+                          "SelectedImageIndex": 0,
+                          "Text": "Room sign is missing"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "ByArrivalLabel",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Caption": "Tickets by arrival",
+                      "Geometry": {
+                        "x": 278,
+                        "y": 8,
+                        "width": 220,
+                        "height": 18
+                      }
+                    }
+                  },
+                  {
+                    "class": "TListView",
+                    "name": "ByArrival",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Anchors": [
+                        "Left",
+                        "Top",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "Columns": [
+                        {
+                          "text": "Ticket",
+                          "width": 178
+                        },
+                        {
+                          "text": "Opened",
+                          "width": 58
+                        },
+                        {
+                          "text": "Assigned to",
+                          "width": 105
+                        }
+                      ],
+                      "Geometry": {
+                        "x": 278,
+                        "y": 28,
+                        "width": 444,
+                        "height": 290
+                      },
+                      "Items": [
+                        {
+                          "key": "Lift",
+                          "text": "Lift stuck on floor 3",
+                          "imageIndex": 2,
+                          "subItems": [
+                            "08:10",
+                            "Marta Lindner"
+                          ]
+                        },
+                        {
+                          "key": "Heating",
+                          "text": "Radiator cold in room 214",
+                          "imageIndex": 1,
+                          "subItems": [
+                            "08:25",
+                            "Ömer Kaya"
+                          ]
+                        },
+                        {
+                          "key": "Leak",
+                          "text": "Water leak in the archive",
+                          "imageIndex": 2,
+                          "subItems": [
+                            "08:40",
+                            "Jonas Weber"
+                          ]
+                        },
+                        {
+                          "key": "Door",
+                          "text": "Side door does not lock",
+                          "imageIndex": 1,
+                          "subItems": [
+                            "09:05",
+                            "Ömer Kaya"
+                          ]
+                        },
+                        {
+                          "key": "Shelf",
+                          "text": "New shelf for the kitchen",
+                          "imageIndex": 0,
+                          "subItems": [
+                            "09:20",
+                            "Marta Lindner"
+                          ]
+                        },
+                        {
+                          "key": "Lamp",
+                          "text": "Desk lamp flickers",
+                          "imageIndex": 0,
+                          "subItems": [
+                            "09:45",
+                            "Jonas Weber"
+                          ]
+                        },
+                        {
+                          "key": "Alarm",
+                          "text": "Smoke alarm beeps",
+                          "imageIndex": 2,
+                          "subItems": [
+                            "10:10",
+                            "Marta Lindner"
+                          ]
+                        },
+                        {
+                          "key": "Blind",
+                          "text": "Window blind is stuck",
+                          "imageIndex": 1,
+                          "subItems": [
+                            "10:30",
+                            "Ömer Kaya"
+                          ]
+                        },
+                        {
+                          "key": "Sign",
+                          "text": "Room sign is missing",
+                          "imageIndex": 0,
+                          "subItems": [
+                            "10:55",
+                            "Jonas Weber"
+                          ]
+                        }
+                      ],
+                      "SmallImages": {
+                        "$ref": "PriorityFlags",
+                        "module": "SharedImages"
+                      },
+                      "ContextMenu": {
+                        "$ref": "FlagMenu",
+                        "module": "SharedImages"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "UrgentColor",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ],
+                      "Geometry": {
+                        "x": 16,
+                        "y": 330,
+                        "width": 134,
+                        "height": 28
+                      },
+                      "Action": {
+                        "$ref": "FlagCommands.UrgentColor",
+                        "module": "SharedImages"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "OriginalColor",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ],
+                      "Geometry": {
+                        "x": 160,
+                        "y": 330,
+                        "width": 112,
+                        "height": 28
+                      },
+                      "Action": {
+                        "$ref": "FlagCommands.OriginalColor",
+                        "module": "SharedImages"
+                      }
+                    }
+                  },
+                  {
+                    "class": "TButton",
+                    "name": "OpenGuide",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Anchors": [
+                        "Left",
+                        "Bottom"
+                      ],
+                      "Caption": "Open priority &guide",
+                      "Geometry": {
+                        "x": 282,
+                        "y": 330,
+                        "width": 150,
+                        "height": 28
+                      }
+                    },
+                    "events": {
+                      "OnClick": "OpenGuideClick"
+                    }
+                  },
+                  {
+                    "class": "TLabel",
+                    "name": "Explanation",
+                    "parent": "Views.Example.Demo",
+                    "properties": {
+                      "Anchors": [
+                        "Left",
+                        "Right",
+                        "Bottom"
+                      ],
+                      "Caption": "The flags, the color dialog, three actions and a context menu exist once in the program, in the data module SharedImages. Open the guide and use the buttons or right-click a list in either window. A new color or size shows in both windows, and Original color becomes available in every button and menu at once.",
+                      "Geometry": {
+                        "x": 16,
+                        "y": 372,
+                        "width": 706,
+                        "height": 54
+                      },
+                      "WordWrap": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "FormSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "Form"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "FormText",
+                "parent": "Views.FormSource",
+                "properties": {
+                  "Align": "Client",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  },
+                  "PlainText": true,
+                  "ReadOnly": true,
+                  "ScrollBars": "Both",
+                  "WordWrap": false
+                }
+              }
+            ]
+          },
+          {
+            "class": "TTabSheet",
+            "name": "CodeSource",
+            "parent": "Views",
+            "properties": {
+              "Caption": "C++"
+            },
+            "components": [
+              {
+                "class": "TRichEdit",
+                "name": "CppText",
+                "parent": "Views.CodeSource",
+                "properties": {
+                  "Align": "Client",
+                  "Font": {
+                    "family": "Consolas",
+                    "pointSize": 9
+                  },
+                  "PlainText": true,
+                  "ReadOnly": true,
+                  "ScrollBars": "Both",
+                  "WordWrap": false
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

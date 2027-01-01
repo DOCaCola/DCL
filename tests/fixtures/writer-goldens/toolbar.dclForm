@@ -1,0 +1,185 @@
+{
+  "version": 10,
+  "root": {
+    "class": "TForm",
+    "name": "ActionForm",
+    "properties": {
+      "ActionList": {
+        "$ref": "Actions"
+      },
+      "MainMenu": {
+        "$ref": "MainMenu"
+      },
+      "Visible": false
+    },
+    "components": [
+      {
+        "class": "TMainMenu",
+        "name": "MainMenu",
+        "components": [
+          {
+            "class": "TMenuItem",
+            "name": "File",
+            "properties": {
+              "Caption": "&File",
+              "Kind": "Submenu"
+            },
+            "components": [
+              {
+                "class": "TMenuItem",
+                "name": "RunItem",
+                "properties": {
+                  "Action": {
+                    "$ref": "Actions.FirstAction"
+                  },
+                  "Caption": "Local run",
+                  "Checked": true,
+                  "Enabled": false
+                }
+              },
+              {
+                "class": "TMenuItem",
+                "name": "Separator",
+                "properties": {
+                  "Kind": "Separator"
+                }
+              }
+            ]
+          },
+          {
+            "class": "TMenuItem",
+            "name": "Empty",
+            "properties": {
+              "Kind": "Submenu"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TActionList",
+        "name": "Actions",
+        "properties": {
+          "Images": {
+            "$ref": "ToolbarImages"
+          }
+        },
+        "components": [
+          {
+            "class": "TAction",
+            "name": "FirstAction",
+            "properties": {
+              "Caption": "Run",
+              "ImageIndex": 1,
+              "Shortcut": "Ctrl+Shift+S"
+            }
+          },
+          {
+            "class": "TAction",
+            "name": "SecondAction",
+            "properties": {
+              "Caption": "Run",
+              "Shortcut": "Ctrl+Num +"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TToolBar",
+        "name": "Toolbar",
+        "parent": "ActionForm",
+        "properties": {
+          "Images": {
+            "$ref": "ToolbarImages"
+          },
+          "ShowCaptions": true
+        },
+        "components": [
+          {
+            "class": "TToolBarButton",
+            "name": "LocalTool",
+            "properties": {
+              "Caption": "Local tool",
+              "Hint": "Local hint",
+              "ImageIndex": 0
+            },
+            "events": {
+              "OnClick": "LocalToolClick"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "BoundTool",
+            "properties": {
+              "Action": {
+                "$ref": "Actions.FirstAction"
+              },
+              "Caption": "Dormant tool",
+              "Enabled": false,
+              "Hint": "Dormant hint",
+              "ImageIndex": 2
+            },
+            "events": {
+              "OnClick": "DormantToolClick"
+            }
+          },
+          {
+            "class": "TToolBarButton",
+            "name": "Separator",
+            "properties": {
+              "Style": "Separator"
+            }
+          }
+        ]
+      },
+      {
+        "class": "TButton",
+        "name": "LinkedButton",
+        "parent": "ActionForm",
+        "properties": {
+          "Action": {
+            "$ref": "Actions.FirstAction"
+          },
+          "Caption": "Dormant button",
+          "Enabled": false,
+          "Geometry": {
+            "x": 50,
+            "y": 70
+          },
+          "Hint": "Dormant button hint"
+        },
+        "events": {
+          "OnClick": "DormantButtonClick"
+        }
+      },
+      {
+        "class": "TImageList",
+        "name": "ToolbarImages",
+        "properties": {
+          "Images": [
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            },
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAAYagMeiWXwAAAPtpQ0NQRENMIGxpbmVhciBSR0IAAHicY2Bg/OPi7KPAJMDAkJtXUhTk7qQQERmlwP6KgYuBhwEMEpOLC3yD3UJAbJDaktTiEgYU8O0aAyOIvqwLkmcgDXCmpBYnA+kPQFyYXFAENJsxBcgWKy8pALFrgGyRIqCjgOwJIHY6hL0ExE6CsHeA1YQEOQPZZ4BsvnQI+w6InQRhvwGxoXaBgDjIrTmZeamJRQogb6dlVpSUFqWS6HoiQElqBTi8YGGnkJJYkgjkg8IZogIRfgix/MUMDBbfGBiYJyLEkqYwMGxvZWCQuIMQU1nIwMAPFNt2Jbm0qAxqJSPIOEJ8AABESjQPLdEAAAAAKnpUWHRDb21tZW50AAB4nHNx9lFIrUhMLlFIzEvOzMlJLKpUSKosSS0GAHAQCS938l1qAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            },
+            {
+              "variants": [
+                {
+                  "png": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAD5ElEQVR4nAXBCTQXBhgA8M/DmHlJzhRGMpRCJA/5wlJCU8+as0hyPhNJiG8SYTrkyDIpmRyFjMwcyciRUfvPbMhVGWJmIaJvvx9IuxrBTt9T5Hq6jCnuDRZc1oaOHB/6pyifZauH0aRZGTx6XOj8YBbfnRRg16I0zIk4kIJ0CpuptCFsTDCjPdfOsk9eNabc+w/Ka/Xo9ydBvCwoRtWRcbCe0SC/9558STwXK+X6oU9dkVa3O7G6WRra7O8G+KzCiu0aCEM66yGzb5l+fmXMw3NhKMoVoCM5QwfXb+EwTV/M3lEADThKY/aqLO7ihrons+FQWC+BwYAtHplIhOiFX+iWsBC3rt2NU8pRsFanhoyM59nF2gBjHYPhjkcptQdM8EyEJspcOA670vLI/eYgg7mYI3jJXqJEtU4u3SaOz0w/h4V9cbTBqZHRawVPBJtAcnQ4lSVVsiBzFpfydUGl3J+s6gvZt+Mlwj6DryjIIoPT7J7jQ2cpGPCxI6HQJNakVjyQKgxff4eUUXiOa3+sxaGmRRD51ZC0+0PY4e/7GDo/BXDY/ShH+Ofg92f+hMfx8jR+9TBL5l5B/ZIu+LJGgqJabDjveTy2DDXB5JsPJLVkyoYfRaCzTBXEfDpH4HHRB89n5MPd28PUVabMc3UuqNCeBWa9AvIck+aEWQcsWU2BHok2mlcQZSUNS7TQjwXv3XWUdGCJwa8yCC49KqbKrnHu+0sDV8c9Qf1tLtkI9XPgGkW8usEJqrXSqN+om8FSEjcf3A+2bgkU7NfM6eGAEPYijLKnKrjh3QyOiW4B8XW+pKtawIe2juIZE1XI2etGTYez+fWxXvwkSAb0Ir8gp8RUjkzvwJu3xABiP47iO/I12L5pHmb0DEjGPJh32Zai+5EJiPPWpMKQ4/w0Jg//TRkE+etKZFpwhI89SMcLjc+g+OkagmTDOCzb0wgChxVacjVhFd9wtDpdCb5xs5R6WZcf5PjjH0WFsFL9ktSa1XhvjwcGDN6AK5N9VLUox5BxNAlqA1tp6KwwiyQgal87Bw55tRR6b5Gv1xpi/ZMQGBXcJ7GRKd46o4WO709AuPhtuiE3xI/UNyLkJV+hlqwunrwjgVIVNmDYEE/OnU0c0/cB81+ZQttcBE1zFa+TnEPj9dvBTTOQvtlRxD/ga+y03wRQUpXFPY8FON8tDUoDDmQxkcLeC22YJCwK99da0m/KsfxOpw6VjZfA0nonnXQM5W89yrEiYBp6I3QIqodzsX+6H2BZkTaLObGtbBoGq3VD+jZJ+sl0P7/Yl4DCTs2g5QVkH2zOp6IjMSvpIdRlvqWRfH3+Hxex8NAmB0GMAAAAAElFTkSuQmCC"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
