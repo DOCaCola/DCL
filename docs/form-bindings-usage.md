@@ -5,7 +5,12 @@ The generator `dcl_form_bindings` turns a `.dclForm` file into a C++ header. The
 ## Add a form to a CMake project
 
 ```cmake
-find_package(Dcl 0.1.0 EXACT CONFIG REQUIRED)
+include(FetchContent)
+FetchContent_Declare(Dcl
+    GIT_REPOSITORY https://github.com/DOCaCola/DCL.git
+    GIT_TAG v0.1.0
+    EXCLUDE_FROM_ALL)
+FetchContent_MakeAvailable(Dcl)
 add_executable(my_app WIN32 main.cpp)
 dcl_use_static_runtime(my_app)
 set(generated "${CMAKE_CURRENT_BINARY_DIR}/generated/$<CONFIG>")
@@ -14,6 +19,8 @@ dcl_generate_form_header(my_app
     FORM Main.dclForm
     OUTPUT "${generated}/Main.hpp")
 ```
+
+This builds DCL together with your application. With an installed SDK, replace the `FetchContent` lines with `find_package(Dcl 0.1.0 EXACT CONFIG REQUIRED)`.
 
 `dcl_use_static_runtime` links DCL into the program and selects the static C++ runtime, so the result is a single executable.
 

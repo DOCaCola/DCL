@@ -3,6 +3,13 @@ add_library(Dcl::FormBindings ALIAS dcl_form_bindings_private)
 dcl_private_compile_settings(dcl_form_bindings_private)
 target_link_libraries(dcl_form_bindings_private PUBLIC Dcl::FormFiles Dcl::Forms)
 target_include_directories(dcl_form_bindings_private SYSTEM PRIVATE "${PROJECT_SOURCE_DIR}/third_party")
+# Generated headers depend on this file and are rebuilt when DCL or the compiler changes.
+set(identity "")
+foreach(name DCL_PACKAGE_ABI_REVISION DCL_PACKAGE_SDK_BUILD DCL_PACKAGE_COMPILER DCL_PACKAGE_COMPILER_FULL
+    DCL_PACKAGE_COMPILER_BUILD DCL_PACKAGE_STL_VERSION DCL_PACKAGE_STL_UPDATE DCL_PACKAGE_MACHINE)
+    string(APPEND identity "set(${name} \"${${name}}\")\n")
+endforeach()
+file(CONFIGURE OUTPUT "${PROJECT_BINARY_DIR}/generated/sdk/DclSdkIdentity.cmake" CONTENT "${identity}" @ONLY)
 add_executable(dcl_form_bindings main.cpp)
 add_executable(Dcl::FormBindingsTool ALIAS dcl_form_bindings)
 set_target_properties(dcl_form_bindings PROPERTIES EXPORT_NAME FormBindingsTool

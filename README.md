@@ -44,14 +44,27 @@ Debug and Release share the build tree at `../build/msvc-x64`, outside the repos
 
 [From the designer to an application](docs/generated-form-example-usage.md) walks through the C++ code for the example above. The [Component Workbench](docs/designer-shell-usage.md#try-it-with-the-component-workbench) is a larger form to explore.
 
-After building the full project, you can install the SDK for use in other CMake projects. Install both configurations into the same directory.
+The simplest way to use DCL in your own CMake project is to let CMake download and build it with your application. This needs CMake 3.28 or newer.
+
+```cmake
+include(FetchContent)
+FetchContent_Declare(Dcl
+    GIT_REPOSITORY https://github.com/DOCaCola/DCL.git
+    GIT_TAG v0.1.0
+    EXCLUDE_FROM_ALL)
+FetchContent_MakeAvailable(Dcl)
+```
+
+The first build takes several minutes because it compiles DCL. To get the matching designer, run `cmake --build <build directory>/_deps/dcl-build --config Release --target dcl_designer`. It is written to the `Release` folder there. To work with a local copy of DCL, configure with `-DFETCHCONTENT_SOURCE_DIR_DCL=C:/path/to/DCL`.
+
+If you use DCL in several projects, you can install an SDK instead. Build the full project, then install both configurations into the same directory.
 
 ```sh
 cmake --install ../build/msvc-x64 --config Debug --prefix ../build/dcl-sdk
 cmake --install ../build/msvc-x64 --config Release --prefix ../build/dcl-sdk
 ```
 
-Use the same MSVC version and x64 architecture in your application. Set `CMAKE_PREFIX_PATH` to the absolute path of the installed SDK when configuring it. The [form bindings guide](docs/form-bindings-usage.md) shows how to use `find_package`, link DCL and compile a form.
+An installed SDK works only with the exact MSVC version that built it. Set `CMAKE_PREFIX_PATH` to its absolute path when configuring your application, and call `find_package(Dcl 0.1.0 EXACT CONFIG REQUIRED)`. The [form bindings guide](docs/form-bindings-usage.md) shows how to link DCL and compile a form.
 
 ## Guides
 

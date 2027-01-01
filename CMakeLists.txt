@@ -165,6 +165,13 @@ target_include_directories(dcl_designer PRIVATE "${PROJECT_SOURCE_DIR}/designer/
 dcl_bootstrap_compile_settings(dcl_designer)
 target_link_libraries(dcl_designer PRIVATE dcl_designer_shell Dcl::Forms Dcl::FormFiles Dcl::DesignerCore)
 
+# A project that includes DCL gets the library, the form bindings generator and the designer.
+if(NOT PROJECT_IS_TOP_LEVEL)
+    set(BUILD_TESTING OFF)
+    add_subdirectory(tools/form-bindings)
+    return()
+endif()
+
 add_executable(dcl_form_codec_example examples/form-codec.cpp)
 dcl_private_compile_settings(dcl_form_codec_example)
 dcl_use_static_runtime(dcl_form_codec_example)

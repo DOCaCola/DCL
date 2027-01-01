@@ -41,12 +41,6 @@ configure_package_config_file("${PROJECT_SOURCE_DIR}/tools/DclConfig.cmake.in"
     "${PROJECT_BINARY_DIR}/generated/sdk/DclConfig.cmake" INSTALL_DESTINATION lib/cmake/Dcl)
 write_basic_package_version_file("${PROJECT_BINARY_DIR}/generated/sdk/DclConfigVersion.cmake"
     VERSION ${PROJECT_VERSION} COMPATIBILITY ExactVersion)
-set(identity "")
-foreach(name DCL_PACKAGE_ABI_REVISION DCL_PACKAGE_SDK_BUILD DCL_PACKAGE_COMPILER DCL_PACKAGE_COMPILER_FULL
-    DCL_PACKAGE_COMPILER_BUILD DCL_PACKAGE_STL_VERSION DCL_PACKAGE_STL_UPDATE DCL_PACKAGE_MACHINE)
-    string(APPEND identity "set(${name} \"${${name}}\")\n")
-endforeach()
-file(CONFIGURE OUTPUT "${PROJECT_BINARY_DIR}/generated/sdk/DclSdkIdentity.cmake" CONTENT "${identity}" @ONLY)
 install(FILES "${PROJECT_BINARY_DIR}/generated/sdk/DclConfig.cmake"
     "${PROJECT_BINARY_DIR}/generated/sdk/DclConfigVersion.cmake"
     "${PROJECT_BINARY_DIR}/generated/sdk/DclSdkIdentity.cmake"
