@@ -37,7 +37,7 @@ jobs:
       - name: Build
         run: cmake --build --preset msvc-release --target dcl_gallery --parallel
         env:
-          CL: /MP
+          CL: -MP
 
       - name: Collect the program and its licenses
         run: |
