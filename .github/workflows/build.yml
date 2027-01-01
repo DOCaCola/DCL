@@ -36,10 +36,8 @@ jobs:
 
       - name: Build
         run: cmake --build --preset msvc-release --target dcl_gallery --parallel
-
-      - name: Check all pages
-        run: ../build/msvc-x64/Release/dcl_gallery.exe --verify
-        timeout-minutes: 15
+        env:
+          CL: /MP
 
       - name: Collect the program and its licenses
         run: |
@@ -56,6 +54,18 @@ jobs:
           name: DCL-Gallery
           path: package
           if-no-files-found: error
+
+      # The Gallery window is wider than the 1024 x 768 screen the runner starts with.
+      - name: Enlarge the screen
+        shell: powershell
+        run: |
+          Set-DisplayResolution -Width 1920 -Height 1080 -Force
+          Add-Type -AssemblyName System.Windows.Forms
+          [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+
+      - name: Check all pages
+        run: ../build/msvc-x64/Release/dcl_gallery.exe --verify
+        timeout-minutes: 15
 
   release:
     name: Publish the release
