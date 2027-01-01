@@ -92,5 +92,4 @@ jobs:
           git archive --format=zip --prefix="DCL-$version/" --output="DCL-$version-source.zip" HEAD
           sed "s/@VERSION@/$version/g" .github/release-notes.md > notes.md
           gh release create "$GITHUB_REF_NAME" --verify-tag --title "DCL $version" --notes-file notes.md \
-            "DCL-Gallery-$version-x64.zip#DCL Gallery, ready to run (Windows x64)" \
-            "DCL-$version-source.zip#DCL source code"
+            "DCL-Gallery-$version-x64.zip" "DCL-$version-source.zip"
