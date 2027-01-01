@@ -1,0 +1,86 @@
+name: Build
+
+# Every push to main compiles and checks the Gallery. A version tag also publishes a release.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gallery:
+    name: Gallery (Windows x64)
+    runs-on: windows-2025
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compare the tag with the project version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(sed -n 's/^project(DirectComponentLibrary VERSION \([0-9.]*\).*/\1/p' CMakeLists.txt)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::CMakeLists.txt has version $version, but the tag is $GITHUB_REF_NAME."
+            exit 1
+          fi
+
+      - name: Configure
+        run: cmake --preset msvc-x64 -DBUILD_TESTING=OFF
+
+      - name: Build
+        run: cmake --build --preset msvc-release --target dcl_gallery --parallel
+
+      - name: Check all pages
+        run: ../build/msvc-x64/Release/dcl_gallery.exe --verify
+        timeout-minutes: 15
+
+      - name: Collect the program and its licenses
+        run: |
+          mkdir -p package/licenses
+          cp ../build/msvc-x64/Release/dcl_gallery.exe .github/gallery/README.txt package/
+          cp LICENSE package/licenses/DCL.txt
+          cp third_party/nlohmann_json/LICENSE.MIT package/licenses/nlohmann-json.txt
+          cp third_party/zlib/LICENSE package/licenses/zlib.txt
+          cp ../build/msvc-x64/_deps/webview2_sdk-src/LICENSE.txt package/licenses/WebView2.txt
+          cp ../build/msvc-x64/_deps/webview2_sdk-src/NOTICE.txt package/licenses/WebView2-notices.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: DCL-Gallery
+          path: package
+          if-no-files-found: error
+
+  release:
+    name: Publish the release
+    if: github.ref_type == 'tag'
+    needs: gallery
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: DCL-Gallery
+          path: gallery
+
+      - name: Package and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          mv gallery "DCL-Gallery-$version"
+          zip -r "DCL-Gallery-$version-x64.zip" "DCL-Gallery-$version"
+          git archive --format=zip --prefix="DCL-$version/" --output="DCL-$version-source.zip" HEAD
+          sed "s/@VERSION@/$version/g" .github/release-notes.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --verify-tag --title "DCL $version" --notes-file notes.md \
+            "DCL-Gallery-$version-x64.zip#DCL Gallery, ready to run (Windows x64)" \
+            "DCL-$version-source.zip#DCL source code"

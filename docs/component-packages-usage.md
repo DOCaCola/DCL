@@ -14,7 +14,7 @@ This guide covers the package. [Custom controls](custom-controls-usage.md) shows
 Build the class once for each use:
 
 ```cmake
-find_package(Dcl 0.1.0 EXACT CONFIG REQUIRED)
+find_package(Dcl 0.1.1 EXACT CONFIG REQUIRED)
 
 # For applications
 add_library(my_controls STATIC meter.cpp)

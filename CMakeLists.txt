@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.25)
 
-project(DirectComponentLibrary VERSION 0.1.0 LANGUAGES C CXX RC)
+project(DirectComponentLibrary VERSION 0.1.1 LANGUAGES C CXX RC)
 
 if(NOT WIN32 OR NOT MSVC)
     message(FATAL_ERROR "DCL currently requires Windows and MSVC.")
@@ -166,7 +166,8 @@ dcl_bootstrap_compile_settings(dcl_designer)
 target_link_libraries(dcl_designer PRIVATE dcl_designer_shell Dcl::Forms Dcl::FormFiles Dcl::DesignerCore)
 
 # A project that includes DCL gets the library, the form bindings generator and the designer.
-if(NOT PROJECT_IS_TOP_LEVEL)
+option(DCL_BUILD_ALL "Also build the examples and tests and add the install rules" ${PROJECT_IS_TOP_LEVEL})
+if(NOT DCL_BUILD_ALL)
     set(BUILD_TESTING OFF)
     add_subdirectory(tools/form-bindings)
     return()

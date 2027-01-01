@@ -3,7 +3,7 @@ dcl_private_compile_settings(dcl_gallery)
 dcl_use_static_runtime(dcl_gallery)
 target_link_libraries(dcl_gallery PRIVATE gdiplus)
 target_compile_definitions(dcl_gallery PRIVATE DCL_GALLERY_VERSION=L\"${PROJECT_VERSION}\"
-    DCL_GALLERY_CONFIGURATION=L\"$<CONFIG>\" DCL_GALLERY_SOURCE_DIR=L\"${PROJECT_SOURCE_DIR}\")
+    DCL_GALLERY_CONFIGURATION=L\"$<CONFIG>\")
 set(generated "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_include_directories(dcl_gallery PRIVATE "${generated}" "${generated}/$<CONFIG>")
 dcl_generate_form_header(dcl_gallery FORM Gallery.dclForm OUTPUT "${generated}/$<CONFIG>/Gallery.hpp")

@@ -3,6 +3,10 @@ function(dcl_package_fixture target kind)
     cmake_parse_arguments(F "" "ABI_REVISION;SDK;MANIFEST_CASE;COMPILER_FULL" "REQUIRES" ${ARGN})
     add_library(${target} SHARED "${PROJECT_SOURCE_DIR}/tests/package_fixture.cpp")
     dcl_private_compile_settings(${target})
+    # The fixtures only test loading and refusal, so Debug builds them without debug information.
+    set_target_properties(${target} PROPERTIES
+        MSVC_DEBUG_INFORMATION_FORMAT "$<$<NOT:$<CONFIG:Debug>>:ProgramDatabase>")
+    target_link_options(${target} PRIVATE "$<$<CONFIG:Debug>:/DEBUG:NONE>")
     target_link_libraries(${target} PRIVATE dcl_runtime_test)
     target_compile_definitions(${target} PRIVATE DCL_PACKAGE_FIXTURE_KIND=${kind} DCL_PACKAGE_FIXTURE_ID="${target}")
     if(NOT F_ABI_REVISION)

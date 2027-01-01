@@ -16,13 +16,12 @@ namespace Gallery
 
 			void Handle_OpenDocument(TComponent&, const std::wstring& link, TSysLinkType)
 			{
-				const std::filesystem::path source(DCL_GALLERY_SOURCE_DIR);
-				const auto document =
-					(link == L"Guide" ? source / "examples/gallery/README.md" : source / "docs/designer-component-coverage.md").make_preferred();
+				const auto document = link == L"Guide" ? L"https://github.com/DOCaCola/DCL/blob/main/examples/gallery/README.md"
+													   : L"https://github.com/DOCaCola/DCL/blob/main/docs/designer-component-coverage.md";
 				SHELLEXECUTEINFOW request{ sizeof(request) };
 				request.fMask = SEE_MASK_NOASYNC;
 				request.hwnd = GetHandle();
-				request.lpFile = document.c_str();
+				request.lpFile = document;
 				request.nShow = SW_SHOWNORMAL;
 				if (!ShellExecuteExW(&request))
 					throw std::system_error(GetLastError(), std::system_category(), "Open Gallery document");

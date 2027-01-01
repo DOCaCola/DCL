@@ -16,6 +16,12 @@ CTest runs the same `dcl_tests` executable in independent groups for Windows beh
 
 Use a small hidden scenario for each new behavior. Drive native controls with messages and synchronize through events. Keep the physical cursor and desktop available to the person using the machine. Visible scenarios run separately when the user schedules them. Use owned-window memory rendering for capture and root-scoped hit tests. Test file operations with explicit paths. Keep system file pickers outside the automated suite.
 
+## Checks on GitHub
+
+`.github/workflows/build.yml` compiles the Release Gallery and runs its full check for every push to `main` and every pull request. The complete test suite runs locally.
+
+To publish a version, set it in `CMakeLists.txt` and in the samples of the README and the guides, describe the changes in `.github/release-notes.md`, and push a tag such as `v0.1.1`. The workflow then creates the release with the Gallery and the source package.
+
 ## Silent UI checks
 
 A private desktop keeps windows off the screen but Windows still plays notification sounds. Before starting UI threads, `dcl_tests` (including designer scenarios) and Gallery verification and capture install the private `TDialogTestAccess` presentation hooks from `tests/quiet_dialogs.hpp`. Message boxes omit the icon flag. Task dialogs receive the corresponding shared icon handle so Windows draws the icon without playing its associated sound. Interactive applications leave the hooks unset.

@@ -4,6 +4,10 @@ Direct Component Library (DCL) is a C++20 library for building native Windows de
 
 The form bindings generator checks those files at build time and creates typed C++ fields and event connections. Applications can embed their forms and link DCL and custom components statically into one executable. The designer, bindings generator and design packages share a runtime DLL.
 
+## Try it
+
+The [latest release](https://github.com/DOCaCola/DCL/releases/latest) has the Gallery as a ready-made program. It shows the controls and five sample applications, runs without installation and needs 64-bit Windows 10 or 11.
+
 ## Build and run
 
 On Windows x64, install Visual Studio 2026 with the **Desktop development with C++** workload, MSVC and a Windows SDK. The supplied presets require CMake 4.2 or newer.
@@ -50,7 +54,7 @@ The simplest way to use DCL in your own CMake project is to let CMake download a
 include(FetchContent)
 FetchContent_Declare(Dcl
     GIT_REPOSITORY https://github.com/DOCaCola/DCL.git
-    GIT_TAG v0.1.0
+    GIT_TAG v0.1.1
     EXCLUDE_FROM_ALL)
 FetchContent_MakeAvailable(Dcl)
 ```
@@ -64,7 +68,7 @@ cmake --install ../build/msvc-x64 --config Debug --prefix ../build/dcl-sdk
 cmake --install ../build/msvc-x64 --config Release --prefix ../build/dcl-sdk
 ```
 
-An installed SDK works only with the exact MSVC version that built it. Set `CMAKE_PREFIX_PATH` to its absolute path when configuring your application, and call `find_package(Dcl 0.1.0 EXACT CONFIG REQUIRED)`. The [form bindings guide](docs/form-bindings-usage.md) shows how to link DCL and compile a form.
+An installed SDK works only with the exact MSVC version that built it. Set `CMAKE_PREFIX_PATH` to its absolute path when configuring your application, and call `find_package(Dcl 0.1.1 EXACT CONFIG REQUIRED)`. The [form bindings guide](docs/form-bindings-usage.md) shows how to link DCL and compile a form.
 
 ## Guides
 

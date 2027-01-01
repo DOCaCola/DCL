@@ -145,7 +145,9 @@ if(BUILD_TESTING)
     target_link_libraries(dcl_form_bindings_consumer PRIVATE Dcl::Forms)
     target_include_directories(dcl_form_bindings_consumer PRIVATE "${binding_output_root}" "${PROJECT_SOURCE_DIR}/tests")
     add_dependencies(dcl_form_bindings_consumer dcl_form_bindings_generate)
-    # Keep the shared compiler state independent of each negative target's PDB.
+    # Embedded debug information keeps the shared precompiled header independent of any compiler PDB.
+    # /Z7 also replaces the /Zi that Release adds for every target.
+    set_target_properties(dcl_form_bindings_consumer PROPERTIES MSVC_DEBUG_INFORMATION_FORMAT Embedded)
     target_compile_options(dcl_form_bindings_consumer PRIVATE /Z7)
     target_precompile_headers(dcl_form_bindings_consumer PRIVATE <GeneratedExample.hpp>)
     foreach(kind RANGE 1 22)
@@ -159,6 +161,7 @@ if(BUILD_TESTING)
         dcl_private_compile_settings(dcl_form_bindings_negative_${kind})
         target_link_libraries(dcl_form_bindings_negative_${kind} PRIVATE Dcl::Forms)
         target_include_directories(dcl_form_bindings_negative_${kind} PRIVATE "${binding_output_root}" "${PROJECT_SOURCE_DIR}/tests")
+        set_target_properties(dcl_form_bindings_negative_${kind} PROPERTIES MSVC_DEBUG_INFORMATION_FORMAT Embedded)
         target_compile_options(dcl_form_bindings_negative_${kind} PRIVATE /Z7)
         target_precompile_headers(dcl_form_bindings_negative_${kind} REUSE_FROM dcl_form_bindings_consumer)
     endforeach()
